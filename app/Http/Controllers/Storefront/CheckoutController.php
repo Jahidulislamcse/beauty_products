@@ -132,6 +132,7 @@ class CheckoutController extends Controller
                 'currency_symbol' => $currencySymbol,
                 'items' => $order->items->map(fn ($item) => [
                     'id' => $item->id,
+                    'product_id' => $item->product_id,
                     'product_name' => $item->product_name,
                     'product_sku' => $item->product_sku,
                     'variant_attributes' => $item->variant_attributes,
