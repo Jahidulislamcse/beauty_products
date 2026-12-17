@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\HomepageBentoController;
 use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\OrderController;
+use App\Http\Controllers\Admin\PixelTrackingController;
 use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\Admin\PurchaseOrderController;
 use App\Http\Controllers\Admin\SettingsController;
@@ -251,6 +252,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
         Route::post('/settings', [SettingsController::class, 'update'])->name('settings.update');
         Route::post('/settings/clear-cache', [SettingsController::class, 'clearCache'])->name('settings.clear-cache');
+
+        // Pixel & Marketing Tracking Suite (GA4, GTM, Google Ads, Meta Pixel & CAPI, TikTok)
+        Route::get('/pixels', [PixelTrackingController::class, 'index'])->name('pixels.index');
+        Route::post('/pixels', [PixelTrackingController::class, 'update'])->name('pixels.update');
+        Route::post('/pixels/test-capi', [PixelTrackingController::class, 'testCapi'])->name('pixels.test-capi');
 
         // Staff & Role-Based Access Control (Super Admin Exclusive)
         Route::middleware('role:super_admin')->group(function () {

@@ -73,9 +73,18 @@ class SettingService
         'meta_keywords' => 'fashion, clothing, luxury, men formal shirts, bangladesh ecommerce',
         'meta_pixel_enabled' => false,
         'meta_pixel_id' => '',
+        'facebook_domain_verification' => '',
+        'meta_capi_enabled' => false,
+        'meta_capi_token' => '',
+        'meta_capi_test_code' => '',
         'google_analytics_id' => '',
+        'ga4_api_secret' => '',
+        'gtm_container_id' => '',
+        'google_ads_id' => '',
+        'google_ads_conversion_label' => '',
         'tiktok_pixel_id' => '',
         'custom_header_scripts' => '',
+        'custom_body_scripts' => '',
         'custom_footer_scripts' => '',
 
         // 8. Quick Links & Public Page URLs
@@ -151,8 +160,11 @@ class SettingService
         ],
         'seo' => [
             'meta_title', 'meta_description', 'meta_keywords',
-            'meta_pixel_enabled', 'meta_pixel_id', 'google_analytics_id', 'tiktok_pixel_id',
-            'custom_header_scripts', 'custom_footer_scripts'
+            'meta_pixel_enabled', 'meta_pixel_id', 'facebook_domain_verification',
+            'meta_capi_enabled', 'meta_capi_token', 'meta_capi_test_code',
+            'google_analytics_id', 'ga4_api_secret', 'gtm_container_id',
+            'google_ads_id', 'google_ads_conversion_label', 'tiktok_pixel_id',
+            'custom_header_scripts', 'custom_body_scripts', 'custom_footer_scripts'
         ],
         'pages' => [
             'link_track_order', 'link_store_locator', 'link_about_us', 'link_blogs', 'link_terms', 'link_privacy', 'link_refund',

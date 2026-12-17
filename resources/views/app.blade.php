@@ -60,11 +60,36 @@
             }
             $metaPixelEnabled = filter_var($trackingSettings['meta_pixel_enabled'] ?? false, FILTER_VALIDATE_BOOLEAN);
             $metaPixelId = preg_replace('/[^0-9]/', '', (string) ($trackingSettings['meta_pixel_id'] ?? ''));
+            $fbDomainVerify = trim((string) ($trackingSettings['facebook_domain_verification'] ?? ''));
             $gaId = preg_replace('/[^A-Za-z0-9\-]/', '', (string) ($trackingSettings['google_analytics_id'] ?? ''));
+            $gtmId = preg_replace('/[^A-Za-z0-9\-]/', '', (string) ($trackingSettings['gtm_container_id'] ?? ''));
+            $googleAdsId = preg_replace('/[^A-Za-z0-9\-]/', '', (string) ($trackingSettings['google_ads_id'] ?? ''));
             $tiktokPixelId = preg_replace('/[^A-Za-z0-9_\-]/', '', (string) ($trackingSettings['tiktok_pixel_id'] ?? ''));
             $customHeaderScripts = (string) ($trackingSettings['custom_header_scripts'] ?? '');
+            $customBodyScripts = (string) ($trackingSettings['custom_body_scripts'] ?? '');
             $customFooterScripts = (string) ($trackingSettings['custom_footer_scripts'] ?? '');
+            $primaryGtagId = $gaId !== '' ? $gaId : $googleAdsId;
         @endphp
+
+        @if($fbDomainVerify !== '')
+            @if(str_contains($fbDomainVerify, '<meta'))
+                {!! $fbDomainVerify !!}
+            @else
+                <meta name="facebook-domain-verification" content="{{ $fbDomainVerify }}" />
+            @endif
+        @endif
+
+        @if($gtmId !== '')
+            <!-- Google Tag Manager -->
+            <script>
+                (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+                new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+                j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+                'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+                })(window,document,'script','dataLayer','{{ $gtmId }}');
+            </script>
+            <!-- End Google Tag Manager -->
+        @endif
 
         @if($metaPixelEnabled && $metaPixelId !== '')
             <!-- Meta Pixel Code -->
@@ -87,14 +112,19 @@
             <!-- End Meta Pixel Code -->
         @endif
 
-        @if($gaId !== '')
+        @if($primaryGtagId !== '')
             <!-- Google tag (gtag.js) -->
-            <script async src="https://www.googletagmanager.com/gtag/js?id={{ $gaId }}"></script>
+            <script async src="https://www.googletagmanager.com/gtag/js?id={{ $primaryGtagId }}"></script>
             <script>
                 window.dataLayer = window.dataLayer || [];
                 function gtag(){dataLayer.push(arguments);}
                 gtag('js', new Date());
-                gtag('config', '{{ $gaId }}');
+                @if($gaId !== '')
+                    gtag('config', '{{ $gaId }}');
+                @endif
+                @if($googleAdsId !== '')
+                    gtag('config', '{{ $googleAdsId }}');
+                @endif
             </script>
             <!-- End Google tag -->
         @endif
@@ -117,6 +147,18 @@
     @endunless
 </head>
 <body class="{{ (request()->is('admin*') || request()->is('login') || request()->is('register')) ? 'h-full font-sans antialiased bg-[#F4F7FB] text-slate-800 dark:bg-[#071324] dark:text-slate-100 selection:bg-[#D4AF37] selection:text-[#071324] transition-colors duration-200' : 'sb-default' }}">
+    @unless(request()->is('admin*'))
+        @if(!empty($gtmId))
+            <!-- Google Tag Manager (noscript) -->
+            <noscript><iframe src="https://www.googletagmanager.com/ns.html?id={{ $gtmId }}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+            <!-- End Google Tag Manager (noscript) -->
+        @endif
+
+        @if(!empty($customBodyScripts))
+            {!! $customBodyScripts !!}
+        @endif
+    @endunless
+
     @inertia
 
     @unless(request()->is('admin*'))

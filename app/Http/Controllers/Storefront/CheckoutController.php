@@ -84,6 +84,12 @@ class CheckoutController extends Controller
             $request->user()
         );
 
+        try {
+            app(\App\Services\Tracking\MetaConversionsService::class)->sendPurchaseEvent($order, $request);
+        } catch (\Throwable $e) {
+            report($e);
+        }
+
         return redirect()->route('checkout.success', $order->order_number)->with(
             'success',
             "Thank you! Your order #{$order->order_number} has been placed successfully."

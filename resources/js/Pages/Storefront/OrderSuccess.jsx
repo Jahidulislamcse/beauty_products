@@ -20,6 +20,8 @@ export default function OrderSuccess({
                 items: order.items || [],
                 total: order.total_amount || order.subtotal || 0,
                 currency: settings.currency_code || 'BDT',
+                googleAdsId: settings.google_ads_id || '',
+                googleAdsConversionLabel: settings.google_ads_conversion_label || '',
             });
         }
     }, [order?.order_number]);

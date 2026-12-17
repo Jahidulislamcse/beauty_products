@@ -27,7 +27,8 @@ import {
     Bell,
     AlertTriangle,
     ChevronDown,
-    User
+    User,
+    Activity
 } from 'lucide-react';
 import ToastContainer from '@/Components/Common/ToastContainer';
 import Badge from '@/Components/Common/Badge';
@@ -420,6 +421,7 @@ export default function AdminLayout({ title = '', children }) {
             group: 'System & Intelligence',
             items: [
                 { name: 'Analytics & Profit BI', href: '/admin/analytics', icon: BarChart3, current: isItemActive('/admin/analytics') },
+                { name: 'Pixel & Marketing', href: '/admin/pixels', icon: Activity, current: isItemActive('/admin/pixels') },
                 { name: 'Dynamic Settings', href: '/admin/settings', icon: Settings, current: isItemActive('/admin/settings') },
                 ...(user?.role === 'super_admin' ? [
                     { name: 'Staff & Access Control', href: '/admin/staff', icon: Shield, current: isItemActive('/admin/staff') },

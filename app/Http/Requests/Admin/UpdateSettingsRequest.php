@@ -110,9 +110,18 @@ class UpdateSettingsRequest extends FormRequest
             'meta_keywords' => ['nullable', 'string', 'max:500'],
             'meta_pixel_enabled' => ['nullable', 'boolean'],
             'meta_pixel_id' => ['nullable', 'string', 'max:50', 'regex:/^[0-9]*$/'],
+            'facebook_domain_verification' => ['nullable', 'string', 'max:255'],
+            'meta_capi_enabled' => ['nullable', 'boolean'],
+            'meta_capi_token' => ['nullable', 'string', 'max:1000'],
+            'meta_capi_test_code' => ['nullable', 'string', 'max:50'],
             'google_analytics_id' => ['nullable', 'string', 'max:50', 'regex:/^[A-Za-z0-9\-]*$/'],
+            'ga4_api_secret' => ['nullable', 'string', 'max:255'],
+            'gtm_container_id' => ['nullable', 'string', 'max:50', 'regex:/^[A-Za-z0-9\-]*$/'],
+            'google_ads_id' => ['nullable', 'string', 'max:50', 'regex:/^[A-Za-z0-9\-]*$/'],
+            'google_ads_conversion_label' => ['nullable', 'string', 'max:100'],
             'tiktok_pixel_id' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z0-9_\-]*$/'],
             'custom_header_scripts' => ['nullable', 'string', 'max:10000'],
+            'custom_body_scripts' => ['nullable', 'string', 'max:10000'],
             'custom_footer_scripts' => ['nullable', 'string', 'max:10000'],
 
             // Quick Links URLs & Dynamic Public Pages

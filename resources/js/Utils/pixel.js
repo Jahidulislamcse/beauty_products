@@ -163,7 +163,14 @@ export function trackInitiateCheckout({ items = [], total = 0, currency = 'BDT' 
     }
 }
 
-export function trackPurchase({ orderNumber, items = [], total = 0, currency = 'BDT' }) {
+export function trackPurchase({
+    orderNumber,
+    items = [],
+    total = 0,
+    currency = 'BDT',
+    googleAdsId = '',
+    googleAdsConversionLabel = '',
+}) {
     if (typeof window === 'undefined' || !orderNumber) return;
 
     // Deduplicate Purchase events per order number in this browser session
@@ -210,6 +217,15 @@ export function trackPurchase({ orderNumber, items = [], total = 0, currency = '
                     quantity: Math.max(1, safeNumber(item.quantity, 1)),
                 })),
             });
+
+            if (googleAdsId && googleAdsConversionLabel) {
+                window.gtag('event', 'conversion', {
+                    send_to: `${googleAdsId}/${googleAdsConversionLabel}`,
+                    value,
+                    currency,
+                    transaction_id: String(orderNumber),
+                });
+            }
         }
         if (window.ttq && typeof window.ttq.track === 'function') {
             window.ttq.track('CompletePayment', {
