@@ -108,6 +108,10 @@ class UpdateSettingsRequest extends FormRequest
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string', 'max:1000'],
             'meta_keywords' => ['nullable', 'string', 'max:500'],
+            'meta_pixel_enabled' => ['nullable', 'boolean'],
+            'meta_pixel_id' => ['nullable', 'string', 'max:50', 'regex:/^[0-9]*$/'],
+            'google_analytics_id' => ['nullable', 'string', 'max:50', 'regex:/^[A-Za-z0-9\-]*$/'],
+            'tiktok_pixel_id' => ['nullable', 'string', 'max:100', 'regex:/^[A-Za-z0-9_\-]*$/'],
             'custom_header_scripts' => ['nullable', 'string', 'max:10000'],
             'custom_footer_scripts' => ['nullable', 'string', 'max:10000'],
 

@@ -130,6 +130,10 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
         meta_title: settings.meta_title || '',
         meta_description: settings.meta_description || '',
         meta_keywords: settings.meta_keywords || '',
+        meta_pixel_enabled: parseBoolean(settings.meta_pixel_enabled, false),
+        meta_pixel_id: settings.meta_pixel_id || '',
+        google_analytics_id: settings.google_analytics_id || '',
+        tiktok_pixel_id: settings.tiktok_pixel_id || '',
         custom_header_scripts: settings.custom_header_scripts || '',
         custom_footer_scripts: settings.custom_footer_scripts || '',
 
@@ -1060,6 +1064,63 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                 placeholder="fashion, clothing, luxury, men formal shirts, bangladesh ecommerce"
                                 error={errors.meta_keywords}
                             />
+
+                            {/* Native Pixel & Analytics Integration */}
+                            <div className="pt-4 border-t border-slate-100 dark:border-[#1C3E63]/60 space-y-4">
+                                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                                    <div>
+                                        <h4 className="text-sm font-extrabold text-[#0E2038] dark:text-white">
+                                            Conversion Pixel &amp; Analytics Integration
+                                        </h4>
+                                        <p className="text-xs text-slate-500 dark:text-[#8EB0CF]">
+                                            Automatically tracks PageView, ViewContent, AddToCart, InitiateCheckout, and Purchase events across Inertia SPA navigation.
+                                        </p>
+                                    </div>
+                                    <label className="inline-flex items-center gap-2.5 cursor-pointer select-none px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-[#071324] border border-slate-200 dark:border-[#1C3E63]">
+                                        <input
+                                            type="checkbox"
+                                            checked={Boolean(data.meta_pixel_enabled)}
+                                            onChange={(e) => setData('meta_pixel_enabled', e.target.checked)}
+                                            className="w-4 h-4 rounded border-slate-300 dark:border-[#1C3E63] text-[#D4AF37] focus:ring-[#D4AF37]/40"
+                                        />
+                                        <span className="text-xs font-bold text-[#0E2038] dark:text-white">
+                                            Enable Meta Pixel
+                                        </span>
+                                    </label>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    <FormInput
+                                        id="meta_pixel_id"
+                                        label="Meta (Facebook) Pixel ID"
+                                        value={data.meta_pixel_id}
+                                        onChange={(e) => setData('meta_pixel_id', e.target.value)}
+                                        placeholder="e.g. 123456789012345"
+                                        error={errors.meta_pixel_id}
+                                        helpText="Numeric Pixel ID from Meta Events Manager."
+                                    />
+
+                                    <FormInput
+                                        id="google_analytics_id"
+                                        label="Google Analytics 4 (GA4) ID"
+                                        value={data.google_analytics_id}
+                                        onChange={(e) => setData('google_analytics_id', e.target.value)}
+                                        placeholder="e.g. G-XXXXXXXXXX"
+                                        error={errors.google_analytics_id}
+                                        helpText="Measurement ID from Google Analytics."
+                                    />
+
+                                    <FormInput
+                                        id="tiktok_pixel_id"
+                                        label="TikTok Pixel ID"
+                                        value={data.tiktok_pixel_id}
+                                        onChange={(e) => setData('tiktok_pixel_id', e.target.value)}
+                                        placeholder="e.g. CXXXXXXXXXXXXXXX"
+                                        error={errors.tiktok_pixel_id}
+                                        helpText="Optional TikTok Events Manager Pixel ID."
+                                    />
+                                </div>
+                            </div>
 
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                                 <div>

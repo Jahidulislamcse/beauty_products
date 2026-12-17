@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import StorefrontLayout from '@/Layouts/StorefrontLayout';
 import { sanitizeImageUrl } from '@/Utils/image';
+import { trackInitiateCheckout } from '@/Utils/pixel';
 
 export default function Checkout({
     cart = { items: [] },
@@ -40,6 +41,16 @@ export default function Checkout({
         : (data.delivery_zone === 'inside_dhaka' ? insideCharge : outsideCharge);
 
     const grandTotal = Math.max(0, (cartSubtotal - cartDiscount) + activeShippingCharge);
+
+    useEffect(() => {
+        if (cart?.items?.length > 0) {
+            trackInitiateCheckout({
+                items: cart.items,
+                total: grandTotal,
+                currency: settings.currency_code || 'BDT',
+            });
+        }
+    }, []);
 
     const handleSubmit = (e) => {
         e.preventDefault();

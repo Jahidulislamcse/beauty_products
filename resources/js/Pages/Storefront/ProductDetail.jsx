@@ -5,6 +5,7 @@ import ProductCard from '@/Components/Storefront/ProductCard';
 import VariantSelector from '@/Components/Storefront/VariantSelector';
 import FrequentlyBoughtTogether from '@/Components/Storefront/FrequentlyBoughtTogether';
 import { sanitizeImageUrl } from '@/Utils/image';
+import { trackViewContent, trackAddToCart } from '@/Utils/pixel';
 
 export default function ProductDetail({
     product,
@@ -64,6 +65,16 @@ export default function ProductDetail({
     useEffect(() => {
         setIsWishlisted(Array.isArray(wishlistProductIds) && wishlistProductIds.includes(product.id));
     }, [wishlistProductIds, product.id]);
+
+    useEffect(() => {
+        trackViewContent({
+            id: product.id,
+            name: product.name,
+            category: product.category?.name || '',
+            price: parseFloat(product.effective_price || product.base_price || 0),
+            currency: settings.currency_code || 'BDT',
+        });
+    }, [product.id]);
 
     const handleToggleWishlist = () => {
         const next = !isWishlisted;
@@ -153,6 +164,13 @@ export default function ProductDetail({
                     setIsAddingToCart(false);
                     setAddedNotice(true);
                     setTimeout(() => setAddedNotice(false), 3500);
+                    trackAddToCart({
+                        id: product.id,
+                        name: product.name,
+                        price: currentPrice,
+                        quantity,
+                        currency: settings.currency_code || 'BDT',
+                    });
                     window.dispatchEvent(new CustomEvent('open-cart'));
                 },
                 onError: () => {

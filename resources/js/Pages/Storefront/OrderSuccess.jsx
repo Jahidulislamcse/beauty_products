@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Head, Link, usePage } from '@inertiajs/react';
 import StorefrontLayout from '@/Layouts/StorefrontLayout';
 import { sanitizeImageUrl } from '@/Utils/image';
+import { trackPurchase } from '@/Utils/pixel';
 
 export default function OrderSuccess({
     order = {},
@@ -11,6 +12,17 @@ export default function OrderSuccess({
     const currencySymbol = order.currency_symbol || settings.default_currency_symbol || '৳';
     const siteName = settings.site_name || 'ORIO STYLE';
     const supportPhone = settings.support_phone || '01XXXXXXXXX';
+
+    useEffect(() => {
+        if (order?.order_number) {
+            trackPurchase({
+                orderNumber: order.order_number,
+                items: order.items || [],
+                total: order.total_amount || order.subtotal || 0,
+                currency: settings.currency_code || 'BDT',
+            });
+        }
+    }, [order?.order_number]);
 
     return (
         <StorefrontLayout headerSolid={true}>

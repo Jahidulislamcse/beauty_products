@@ -71,6 +71,10 @@ class SettingService
         'meta_title' => 'ORIO STYLE | Premium Fashion & Lifestyle',
         'meta_description' => 'Discover luxury formal wear, designer shirts, and tailored fashion crafted with premium fabrics and impeccable craftsmanship.',
         'meta_keywords' => 'fashion, clothing, luxury, men formal shirts, bangladesh ecommerce',
+        'meta_pixel_enabled' => false,
+        'meta_pixel_id' => '',
+        'google_analytics_id' => '',
+        'tiktok_pixel_id' => '',
         'custom_header_scripts' => '',
         'custom_footer_scripts' => '',
 
@@ -146,7 +150,9 @@ class SettingService
             'facebook_url', 'instagram_url', 'youtube_url', 'tiktok_url', 'twitter_url', 'linkedin_url', 'whatsapp_chat_enabled'
         ],
         'seo' => [
-            'meta_title', 'meta_description', 'meta_keywords', 'custom_header_scripts', 'custom_footer_scripts'
+            'meta_title', 'meta_description', 'meta_keywords',
+            'meta_pixel_enabled', 'meta_pixel_id', 'google_analytics_id', 'tiktok_pixel_id',
+            'custom_header_scripts', 'custom_footer_scripts'
         ],
         'pages' => [
             'link_track_order', 'link_store_locator', 'link_about_us', 'link_blogs', 'link_terms', 'link_privacy', 'link_refund',
