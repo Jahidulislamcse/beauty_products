@@ -105,12 +105,6 @@ export default function HeroSlider({ banners = [] }) {
                     </div>
                 )}
             </div>
-
-            {/* Dual-tone Accent Bar matching reference design (Gold Left, Green Right) */}
-            <div className="oubd-hero-accent-bar">
-                <div className="bar-left" />
-                <div className="bar-right" />
-            </div>
         </div>
     );
 }
