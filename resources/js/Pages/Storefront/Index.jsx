@@ -2,7 +2,7 @@ import React from 'react';
 import { Head, Link } from '@inertiajs/react';
 import StorefrontLayout from '@/Layouts/StorefrontLayout';
 import HeroSlider from '@/Components/Storefront/HeroSlider';
-import CategoryLookbookSection from '@/Components/Storefront/CategoryLookbookSection';
+import CategoryCircleStrip from '@/Components/Storefront/CategoryCircleStrip';
 import ProductCard from '@/Components/Storefront/ProductCard';
 import SplitPromoBanners from '@/Components/Storefront/SplitPromoBanners';
 import TrustFeaturesSection from '@/Components/Storefront/TrustFeaturesSection';
@@ -58,8 +58,8 @@ export default function Index({
             {/* 1. Full-Width Hero Slider */}
             <HeroSlider banners={heroBanners} />
 
-            {/* 2. High-Impact Collection Lookbook Grid (4/3-col desktop, 2-col mobile) */}
-            <CategoryLookbookSection bentoSlots={bentoSlots} categories={lookbookCategories} />
+            {/* 2. Circular Category Strip */}
+            <CategoryCircleStrip categories={lookbookCategories} />
 
             {/* 3. New Arrivals Product Grid Section (6-col desktop, 2-col mobile) */}
             {newArrivals && newArrivals.length > 0 && (
