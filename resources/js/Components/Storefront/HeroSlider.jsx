@@ -35,7 +35,7 @@ export default function HeroSlider({ banners = [] }) {
         if (isHovered || slides.length <= 1) return;
         const timer = setInterval(() => {
             setCurrentSlide((prev) => (prev + 1) % slides.length);
-        }, 5500);
+        }, 3500);
         return () => clearInterval(timer);
     }, [isHovered, slides.length]);
 

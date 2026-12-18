@@ -880,7 +880,7 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
             )}
 
             {/* --- Main Body Content --- */}
-            <main className="flex-grow-1" style={{ width: '100%', paddingTop: '0' }}>
+            <main className="flex-grow-1 oubd-main-container" style={{ width: '100%', paddingTop: '0' }}>
                 {children}
             </main>
 
