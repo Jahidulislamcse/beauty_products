@@ -280,25 +280,6 @@ header.oubd-header.scrolled,
     .oubd-mobile-header {
         display: flex !important;
     }
-    .oubd-mobile-header.is-home:not(.scrolled) {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        background-color: transparent !important;
-        border-bottom: none !important;
-        box-shadow: none !important;
-        z-index: 1000;
-    }
-    .oubd-mobile-header.is-home:not(.scrolled) .oubd-mobile-toggle,
-    .oubd-mobile-header.is-home:not(.scrolled) .oubd-action-btn,
-    .oubd-mobile-header.is-home:not(.scrolled) .brand-text {
-        color: #ffffff !important;
-        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6) !important;
-    }
-    .oubd-mobile-header.is-home:not(.scrolled) .oubd-brand-logo img {
-        filter: brightness(0) invert(1) drop-shadow(0 1px 3px rgba(0, 0, 0, 0.5));
-    }
 }
 
 /* --- Main Container Left/Right Margin --- */
@@ -447,17 +428,18 @@ header.oubd-header.scrolled,
 
 @media (max-width: 767px) {
     .oubd-cat-circle-section {
-        padding: 18px 0 14px;
+        padding: 14px 0 12px;
     }
     .oubd-cat-circle-track {
-        gap: 16px;
+        gap: 12px;
     }
     .oubd-cat-circle-thumb {
-        width: 68px;
-        height: 68px;
+        width: 56px;
+        height: 56px;
     }
     .oubd-cat-circle-label {
-        font-size: 12px;
+        margin-top: 6px;
+        font-size: 11px;
     }
 }
 
