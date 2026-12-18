@@ -297,7 +297,7 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
                     {/* Left Brand Logo */}
                     <Link href="/" className="oubd-brand-logo">
                         {siteLogo ? (
-                            <img src={siteLogo} alt={siteName} style={{ maxHeight: '48px', width: 'auto', objectFit: 'contain' }} />
+                            <img src={siteLogo} alt={siteName} style={{ maxHeight: '32px', width: 'auto', objectFit: 'contain' }} />
                         ) : (
                             <span className="brand-text">{siteName}</span>
                         )}
@@ -554,9 +554,9 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
 
                 <Link href="/" className="oubd-brand-logo mx-auto">
                     {siteLogo ? (
-                        <img src={siteLogo} alt={siteName} style={{ maxHeight: '30px' }} />
+                        <img src={siteLogo} alt={siteName} style={{ maxHeight: '24px' }} />
                     ) : (
-                        <span className="brand-text" style={{ fontSize: '20px' }}>{siteName}</span>
+                        <span className="brand-text" style={{ fontSize: '18px' }}>{siteName}</span>
                     )}
                 </Link>
 
