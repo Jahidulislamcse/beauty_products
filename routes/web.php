@@ -256,6 +256,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Pixel & Marketing Tracking Suite (GA4, GTM, Google Ads, Meta Pixel & CAPI, TikTok)
         Route::get('/pixels', [PixelTrackingController::class, 'index'])->name('pixels.index');
         Route::post('/pixels', [PixelTrackingController::class, 'update'])->name('pixels.update');
+        Route::post('/pixels/update', [PixelTrackingController::class, 'update']);
         Route::post('/pixels/test-capi', [PixelTrackingController::class, 'testCapi'])->name('pixels.test-capi');
 
         // Staff & Role-Based Access Control (Super Admin Exclusive)
