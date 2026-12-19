@@ -496,26 +496,21 @@ export default function ProductDetail({
                                             </div>
                                         </div>
 
-                                        {/* Bottom Horizontal Thumbnails Strip */}
+                                        {/* Bottom Thumbnails Grid */}
                                         {allImages.length > 1 && (
-                                            <div className="d-flex flex-row gap-2 overflow-auto py-1">
+                                            <div className="oubd-pd-thumb-grid">
                                                 {allImages.map((imgSrc, idx) => (
                                                     <button
                                                         key={idx}
                                                         type="button"
                                                         onClick={() => setActiveImageIndex(idx)}
-                                                        className={`btn p-0 rounded-2 overflow-hidden flex-shrink-0 ${
-                                                            activeImageIndex === idx
-                                                                ? 'border border-2 border-dark shadow-xs'
-                                                                : 'border border-light-subtle opacity-75'
+                                                        className={`oubd-pd-thumb-btn ${
+                                                            activeImageIndex === idx ? 'active' : ''
                                                         }`}
-                                                        style={{ width: '68px', height: '68px' }}
                                                     >
                                                         <img
                                                             src={imgSrc}
                                                             alt={`Thumbnail ${idx + 1}`}
-                                                            className="w-100 h-100"
-                                                            style={{ objectFit: 'cover' }}
                                                         />
                                                     </button>
                                                 ))}
