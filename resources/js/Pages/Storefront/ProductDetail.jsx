@@ -53,6 +53,9 @@ export default function ProductDetail({
     // Quantity state
     const [quantity, setQuantity] = useState(1);
     const [addedNotice, setAddedNotice] = useState(false);
+    const [activeTab, setActiveTab] = useState('description');
+    const [isOrderingNow, setIsOrderingNow] = useState(false);
+    const [addingRecId, setAddingRecId] = useState(null);
 
     // Wishlist & Stock Alert state
     const { wishlistProductIds = [], auth = {} } = usePage().props;
@@ -181,6 +184,59 @@ export default function ProductDetail({
                     clearTimeout(safetyTimer);
                     setIsAddingToCart(false);
                 },
+            }
+        );
+    };
+
+    const handleOrderNow = () => {
+        if (isOutOfStock || isOrderingNow) return;
+        setIsOrderingNow(true);
+        router.post(
+            route('cart.items.store'),
+            {
+                product_id: product.id,
+                product_variant_id: selectedVariant ? selectedVariant.id : null,
+                quantity: quantity,
+            },
+            {
+                onSuccess: () => {
+                    trackAddToCart({
+                        id: product.id,
+                        name: product.name,
+                        price: currentPrice,
+                        quantity,
+                        currency: settings.currency_code || 'BDT',
+                    });
+                    router.visit('/checkout');
+                },
+                onFinish: () => setIsOrderingNow(false),
+            }
+        );
+    };
+
+    const handleQuickAddRecommended = (recProduct) => {
+        if (!recProduct || addingRecId === recProduct.id) return;
+        setAddingRecId(recProduct.id);
+        router.post(
+            route('cart.items.store'),
+            {
+                product_id: recProduct.id,
+                product_variant_id: null,
+                quantity: 1,
+            },
+            {
+                preserveScroll: true,
+                onSuccess: () => {
+                    trackAddToCart({
+                        id: recProduct.id,
+                        name: recProduct.name,
+                        price: parseFloat(recProduct.effective_price || recProduct.sale_price || recProduct.base_price || 0),
+                        quantity: 1,
+                        currency: settings.currency_code || 'BDT',
+                    });
+                    window.dispatchEvent(new CustomEvent('open-cart'));
+                },
+                onFinish: () => setAddingRecId(null),
             }
         );
     };
@@ -368,382 +424,456 @@ export default function ProductDetail({
                 </div>
             </div>
 
-            {/* --- Main Product Section --- */}
-            <section className="py-3 py-md-5">
-                <div className="container-fluid px-3 px-md-4" style={{ maxWidth: '1600px' }}>
-                    <div className="row g-4 g-lg-5">
-                        
-                        {/* --- Left Column: Interactive High-Res Gallery --- */}
-                        <div className="col-lg-6 col-12">
-                            <div className="d-flex flex-column-reverse flex-md-row gap-3">
-                                {/* Thumbnails Column */}
-                                {allImages.length > 1 && (
-                                    <div className="d-flex flex-row flex-md-column gap-2 overflow-auto pb-1" style={{ maxWidth: '100%', maxHeight: '550px' }}>
-                                        {allImages.map((imgSrc, idx) => (
-                                            <button
-                                                key={idx}
-                                                type="button"
-                                                onClick={() => setActiveImageIndex(idx)}
-                                                className={`btn p-0 border rounded overflow-hidden transition-all flex-shrink-0 ${
-                                                    activeImageIndex === idx ? 'border-dark shadow-sm ring-2' : 'border-light opacity-75 hover-opacity-100'
-                                                }`}
-                                                style={{ width: '60px', height: '75px' }}
-                                            >
-                                                <img
-                                                    src={imgSrc}
-                                                    alt={`Thumbnail ${idx + 1}`}
-                                                    className="w-100 h-100"
-                                                    style={{ objectFit: 'cover', objectPosition: 'top center' }}
-                                                />
-                                            </button>
-                                        ))}
-                                    </div>
-                                )}
+            {/* --- Main Product Section (Main Content + Right Recommended Sidebar) --- */}
+            <section className="py-3 py-md-4">
+                <div className="container-fluid px-0" style={{ maxWidth: '1600px' }}>
+                    <div className="row g-4 align-items-start">
 
-                                {/* Main Active Showcase Preview (Desktop Hover Loupe + Click to Lightbox) */}
-                                <div
-                                    className={`oubd-product-showcase-wrap flex-grow-1 border shadow-xs ${isHoverZooming ? 'is-zooming' : ''}`}
-                                    onMouseMove={handleShowcaseMouseMove}
-                                    onMouseEnter={handleShowcaseMouseEnter}
-                                    onMouseLeave={handleShowcaseMouseLeave}
-                                    onClick={() => {
-                                        setIsZoomOpen(true);
-                                        setLightboxScale(1);
-                                        setPanOffset({ x: 0, y: 0 });
-                                    }}
-                                >
-                                    {/* Badges Overlay */}
-                                    <div className="position-absolute top-0 start-0 m-2 m-md-3 d-flex flex-column gap-1 pointer-events-none" style={{ zIndex: 10 }}>
-                                        {hasDiscount && discountPercent && (
-                                            <span className="badge bg-danger font-size-11 font-size-md-12 px-2 py-1 text-uppercase fw-bold shadow-xs">
-                                                -{discountPercent}% OFF
-                                            </span>
-                                        )}
-                                        {product.is_new_arrival && (
-                                            <span className="badge bg-dark font-size-10 font-size-md-11 px-2 py-1 text-uppercase fw-semibold shadow-xs">
-                                                New Edition
-                                            </span>
-                                        )}
-                                    </div>
+                        {/* === LEFT / CENTER MAIN COLUMN === */}
+                        <div className="col-xl-9 col-lg-8 col-12">
+                            <div className="row g-4">
 
-                                    {/* Zoom Hint Icon */}
-                                    <button
-                                        type="button"
-                                        onClick={(e) => {
-                                            e.stopPropagation();
-                                            setIsZoomOpen(true);
-                                            setLightboxScale(1);
-                                            setPanOffset({ x: 0, y: 0 });
-                                        }}
-                                        className="btn btn-light btn-sm rounded-circle position-absolute top-0 end-0 m-2 m-md-3 shadow-sm d-flex align-items-center justify-content-center"
-                                        title="Click to expand"
-                                        style={{ width: '36px', height: '36px', zIndex: 10 }}
-                                    >
-                                        <i className="ri-zoom-in-line font-size-16" />
-                                    </button>
-
-                                    {/* Image with Interactive Desktop Hover Loupe Zoom */}
-                                    <div className="w-100 h-100 overflow-hidden position-relative">
-                                        <img
-                                            src={activeImageSrc}
-                                            alt={product.name}
-                                            className="w-100 h-100"
-                                            style={{
-                                                objectFit: 'cover',
-                                                objectPosition: 'top center',
-                                                transformOrigin: `${hoverPosition.x}% ${hoverPosition.y}%`,
-                                                transform: isHoverZooming ? 'scale(2.2)' : 'scale(1)',
-                                                transition: isHoverZooming ? 'transform 0.08s ease-out' : 'transform 0.25s ease-out',
-                                                pointerEvents: 'none',
+                                {/* --- Product Gallery (Main Image + Bottom Thumbnails) --- */}
+                                <div className="col-md-6 col-12">
+                                    <div className="d-flex flex-column gap-2">
+                                        {/* Main Active Showcase Preview */}
+                                        <div
+                                            className={`oubd-product-showcase-wrap border rounded-3 shadow-xs ${isHoverZooming ? 'is-zooming' : ''}`}
+                                            onMouseMove={handleShowcaseMouseMove}
+                                            onMouseEnter={handleShowcaseMouseEnter}
+                                            onMouseLeave={handleShowcaseMouseLeave}
+                                            onClick={() => {
+                                                setIsZoomOpen(true);
+                                                setLightboxScale(1);
+                                                setPanOffset({ x: 0, y: 0 });
                                             }}
-                                        />
-                                    </div>
+                                        >
+                                            {/* Badges Overlay */}
+                                            <div className="position-absolute top-0 start-0 m-2 m-md-3 d-flex flex-column gap-1 pointer-events-none" style={{ zIndex: 10 }}>
+                                                {hasDiscount && discountPercent && (
+                                                    <span className="badge bg-danger font-size-11 px-2 py-1 text-uppercase fw-bold shadow-xs">
+                                                        -{discountPercent}% OFF
+                                                    </span>
+                                                )}
+                                                {product.is_new_arrival && (
+                                                    <span className="badge bg-dark font-size-10 px-2 py-1 text-uppercase fw-semibold shadow-xs">
+                                                        New Edition
+                                                    </span>
+                                                )}
+                                            </div>
 
-                                    {/* Desktop Hover Hint Pill */}
-                                    <div className="oubd-zoom-prompt d-none d-md-flex align-items-center gap-1.5 position-absolute bottom-0 start-50 translate-middle-x mb-3 px-3 py-1 rounded-pill bg-dark bg-opacity-75 text-white font-size-11 fw-semibold backdrop-blur-xs shadow-sm">
-                                        <i className="ri-zoom-in-line text-warning font-size-13" />
-                                        <span>Hover to zoom • Click to expand</span>
+                                            {/* Zoom Hint Icon */}
+                                            <button
+                                                type="button"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setIsZoomOpen(true);
+                                                    setLightboxScale(1);
+                                                    setPanOffset({ x: 0, y: 0 });
+                                                }}
+                                                className="btn btn-light btn-sm rounded-circle position-absolute bottom-0 end-0 m-2 m-md-3 shadow-sm d-flex align-items-center justify-content-center"
+                                                title="Click to expand"
+                                                style={{ width: '34px', height: '34px', zIndex: 10 }}
+                                            >
+                                                <i className="ri-fullscreen-line font-size-15" />
+                                            </button>
+
+                                            {/* Image with Interactive Desktop Hover Loupe Zoom */}
+                                            <div className="w-100 h-100 overflow-hidden position-relative">
+                                                <img
+                                                    src={activeImageSrc}
+                                                    alt={product.name}
+                                                    className="w-100 h-100"
+                                                    style={{
+                                                        objectFit: 'cover',
+                                                        objectPosition: 'center',
+                                                        transformOrigin: `${hoverPosition.x}% ${hoverPosition.y}%`,
+                                                        transform: isHoverZooming ? 'scale(2.1)' : 'scale(1)',
+                                                        transition: isHoverZooming ? 'transform 0.08s ease-out' : 'transform 0.25s ease-out',
+                                                        pointerEvents: 'none',
+                                                    }}
+                                                />
+                                            </div>
+                                        </div>
+
+                                        {/* Bottom Horizontal Thumbnails Strip */}
+                                        {allImages.length > 1 && (
+                                            <div className="d-flex flex-row gap-2 overflow-auto py-1">
+                                                {allImages.map((imgSrc, idx) => (
+                                                    <button
+                                                        key={idx}
+                                                        type="button"
+                                                        onClick={() => setActiveImageIndex(idx)}
+                                                        className={`btn p-0 rounded-2 overflow-hidden flex-shrink-0 ${
+                                                            activeImageIndex === idx
+                                                                ? 'border border-2 border-dark shadow-xs'
+                                                                : 'border border-light-subtle opacity-75'
+                                                        }`}
+                                                        style={{ width: '68px', height: '68px' }}
+                                                    >
+                                                        <img
+                                                            src={imgSrc}
+                                                            alt={`Thumbnail ${idx + 1}`}
+                                                            className="w-100 h-100"
+                                                            style={{ objectFit: 'cover' }}
+                                                        />
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+
+                                {/* --- Product Info & Purchase Controls --- */}
+                                <div className="col-md-6 col-12">
+                                    <div className="product-summary">
+                                        {/* Title */}
+                                        <h1 className="fw-bold text-dark mb-2" style={{ fontSize: '24px', lineHeight: 1.3 }}>
+                                            {product.name}
+                                        </h1>
+
+                                        {/* Stock & Rating/Category Row */}
+                                        <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
+                                            {isOutOfStock ? (
+                                                <span className="badge bg-danger text-white px-2 py-1 font-size-11">
+                                                    Out of Stock
+                                                </span>
+                                            ) : isLowStock ? (
+                                                <span className="badge bg-warning text-dark px-2 py-1 font-size-11">
+                                                    Only {currentStock} In Stock
+                                                </span>
+                                            ) : (
+                                                <span className="badge px-2 py-1 font-size-11" style={{ backgroundColor: '#ecfdf5', color: '#0b8253', border: '1px solid #a7f3d0' }}>
+                                                    {currentStock} In Stock
+                                                </span>
+                                            )}
+                                            {product.category && (
+                                                <Link
+                                                    href={`/shop?category=${product.category.slug}`}
+                                                    className="font-size-12 text-muted text-decoration-none"
+                                                >
+                                                    {product.category.name}
+                                                </Link>
+                                            )}
+                                        </div>
+
+                                        {/* Price + Quantity Row */}
+                                        <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
+                                            <div className="d-flex align-items-baseline gap-2">
+                                                <span className="fw-bold" style={{ fontSize: '24px', color: '#0b8253' }}>
+                                                    {currencySymbol}{Number(currentPrice).toLocaleString()}
+                                                </span>
+                                                {originalPrice && (
+                                                    <span className="text-muted text-decoration-line-through font-size-16">
+                                                        {currencySymbol}{Number(originalPrice).toLocaleString()}
+                                                    </span>
+                                                )}
+                                            </div>
+
+                                            {/* Quantity Stepper */}
+                                            <div className="d-inline-flex align-items-center border rounded-pill bg-white px-1">
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleQuantityChange(-1)}
+                                                    disabled={quantity <= 1 || isOutOfStock}
+                                                    className="btn btn-sm btn-link text-dark p-1 text-decoration-none"
+                                                    style={{ width: '30px', height: '30px' }}
+                                                >
+                                                    <i className="ri-subtract-line font-size-14" />
+                                                </button>
+                                                <span className="px-2 fw-bold font-size-14 text-center" style={{ minWidth: '28px' }}>
+                                                    {quantity}
+                                                </span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => handleQuantityChange(1)}
+                                                    disabled={quantity >= currentStock || isOutOfStock}
+                                                    className="btn btn-sm btn-link text-dark p-1 text-decoration-none"
+                                                    style={{ width: '30px', height: '30px' }}
+                                                >
+                                                    <i className="ri-add-line font-size-14" />
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        {/* Interactive Variant Selector */}
+                                        <VariantSelector
+                                            variants={variants}
+                                            selectedVariant={selectedVariant}
+                                            onVariantSelect={handleVariantChange}
+                                            currencySymbol={currencySymbol}
+                                        />
+
+                                        {/* Dual Action Buttons: Add To Cart + Order Now + Wishlist */}
+                                        <div className="d-flex align-items-center gap-2 my-3">
+                                            <button
+                                                type="button"
+                                                onClick={handleAddToCart}
+                                                disabled={isOutOfStock || isAddingToCart}
+                                                className={`btn flex-grow-1 py-2.5 px-3 fw-semibold font-size-13 d-flex align-items-center justify-content-center gap-2 rounded-2 ${
+                                                    isOutOfStock ? 'btn-secondary disabled' : 'btn-outline-dark'
+                                                }`}
+                                            >
+                                                <i className="ri-shopping-cart-2-line font-size-15" />
+                                                <span>{isAddingToCart ? 'Adding...' : (isOutOfStock ? 'Sold Out' : 'Add To Cart')}</span>
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                onClick={handleOrderNow}
+                                                disabled={isOutOfStock || isOrderingNow}
+                                                className={`btn flex-grow-1 py-2.5 px-3 fw-semibold font-size-13 d-flex align-items-center justify-content-center gap-2 rounded-2 ${
+                                                    isOutOfStock ? 'btn-secondary disabled' : 'btn-dark'
+                                                }`}
+                                            >
+                                                <i className="ri-shopping-bag-3-line font-size-15" />
+                                                <span>{isOrderingNow ? 'Processing...' : 'Order Now'}</span>
+                                            </button>
+
+                                            <button
+                                                type="button"
+                                                onClick={handleToggleWishlist}
+                                                className={`btn py-2.5 px-3 d-flex align-items-center justify-content-center rounded-2 ${
+                                                    isWishlisted
+                                                        ? 'btn-danger text-white border-danger'
+                                                        : 'btn-outline-secondary'
+                                                }`}
+                                                title={isWishlisted ? 'Remove from Wishlist' : 'Save to Wishlist'}
+                                                aria-label="Wishlist"
+                                            >
+                                                <i className={isWishlisted ? 'ri-heart-fill font-size-16' : 'ri-heart-line font-size-16'} />
+                                            </button>
+                                        </div>
+
+                                        {/* Delivery Highlight */}
+                                        <div className="d-flex align-items-center gap-2 font-size-13 fw-medium mb-3" style={{ color: '#0b8253' }}>
+                                            <i className="ri-truck-line font-size-16" />
+                                            <span>Fast Nationwide Delivery • Cash on Delivery Available</span>
+                                        </div>
+
+                                        {/* Out of Stock Back-In-Stock Alert Form */}
+                                        {isOutOfStock && (
+                                            <div className="mb-3 p-3 bg-light rounded-3 border">
+                                                <div className="d-flex align-items-center justify-content-between mb-2">
+                                                    <span className="font-size-12 fw-bold text-dark text-uppercase tracking-wider d-flex align-items-center gap-1">
+                                                        <i className="ri-notification-3-line text-warning font-size-15" />
+                                                        Notify Me When Back in Stock
+                                                    </span>
+                                                </div>
+                                                {stockNotified ? (
+                                                    <div className="alert alert-success py-2 px-3 font-size-12 mb-0">
+                                                        You're on the list! We'll alert you when this item is restocked.
+                                                    </div>
+                                                ) : (
+                                                    <form onSubmit={handleStockNotificationSubmit} className="d-flex gap-2">
+                                                        <input
+                                                            type="email"
+                                                            required
+                                                            value={notifyEmail}
+                                                            onChange={(e) => setNotifyEmail(e.target.value)}
+                                                            placeholder="Enter your email address"
+                                                            className="form-control form-control-sm font-size-12 bg-white"
+                                                        />
+                                                        <button
+                                                            type="submit"
+                                                            disabled={isSubmittingStockNotify}
+                                                            className="btn btn-sm btn-dark text-uppercase font-size-11 fw-bold px-3 text-nowrap"
+                                                        >
+                                                            {isSubmittingStockNotify ? 'Saving...' : 'Alert Me'}
+                                                        </button>
+                                                    </form>
+                                                )}
+                                            </div>
+                                        )}
+
+                                        {/* Confirmation Toast Feedback */}
+                                        {addedNotice && (
+                                            <div className="alert alert-success d-flex align-items-center gap-2 py-2 font-size-13 mb-3" role="alert">
+                                                <i className="ri-checkbox-circle-fill font-size-16" />
+                                                <span>Added <strong>{quantity}x {product.name}</strong> to cart!</span>
+                                            </div>
+                                        )}
+
+                                        {/* Clean Product Metadata Card (Brand, Type, SKU) */}
+                                        <div className="oubd-pd-meta-card">
+                                            <div className="oubd-pd-meta-row">
+                                                <span className="meta-label">Brand:</span>
+                                                <span className="meta-value">{product.brand?.name || 'ORIO STYLE'}</span>
+                                            </div>
+                                            {product.category && (
+                                                <div className="oubd-pd-meta-row">
+                                                    <span className="meta-label">Category:</span>
+                                                    <span className="meta-value">{product.category.name}</span>
+                                                </div>
+                                            )}
+                                            <div className="oubd-pd-meta-row">
+                                                <span className="meta-label">SKU:</span>
+                                                <span className="meta-value font-mono">{selectedVariant ? selectedVariant.sku : product.sku}</span>
+                                            </div>
+                                            {product.short_description && (
+                                                <p className="font-size-13 text-secondary mb-0 mt-2 pt-2 border-top">
+                                                    {product.short_description}
+                                                </p>
+                                            )}
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        {/* --- Right Column: Details & Dynamic Variant Selector --- */}
-                        <div className="col-lg-6 col-12">
-                            <div className="product-summary ps-lg-4">
-                                {/* Brand Name Watermark */}
-                                <div className="d-flex align-items-center gap-2 mb-2">
-                                    <span className="font-size-12 fw-bold text-uppercase tracking-wider text-muted">
-                                        {product.brand?.name || 'ORIO STYLE SIGNATURE'}
-                                    </span>
-                                    {product.category && (
-                                        <span className="font-size-12 text-muted">
-                                            • <Link href={`/shop?category=${product.category.slug}`} className="text-muted text-decoration-none">{product.category.name}</Link>
-                                        </span>
-                                    )}
+                            {/* --- Tabbed Product Information (Description, Details, Shipping, FAQs) --- */}
+                            <div className="oubd-pd-tabs-wrap mt-4">
+                                <div className="oubd-pd-tab-nav" role="tablist">
+                                    {[
+                                        { key: 'description', label: 'Description' },
+                                        { key: 'details', label: 'Specifications' },
+                                        { key: 'shipping', label: 'Shipping & Returns' },
+                                        { key: 'faqs', label: 'FAQs' },
+                                    ].map((tab) => (
+                                        <button
+                                            key={tab.key}
+                                            type="button"
+                                            role="tab"
+                                            aria-selected={activeTab === tab.key}
+                                            onClick={() => setActiveTab(tab.key)}
+                                            className={`oubd-pd-tab-btn ${activeTab === tab.key ? 'active' : ''}`}
+                                        >
+                                            {tab.label}
+                                        </button>
+                                    ))}
                                 </div>
 
-                                {/* Title */}
-                                <h1 className="fw-bold text-uppercase text-dark mb-3" style={{ fontSize: '28px', letterSpacing: '0.8px', lineHeight: 1.25 }}>
-                                    {product.name}
-                                </h1>
-
-                                {/* Dynamic Price Display */}
-                                <div className="d-flex align-items-baseline gap-3 mb-3">
-                                    <span className="fw-bold text-dark font-size-28" style={{ fontSize: '28px' }}>
-                                        {currencySymbol}{Number(currentPrice).toLocaleString()}
-                                    </span>
-                                    {originalPrice && (
-                                        <span className="text-muted text-decoration-line-through font-size-18">
-                                            {currencySymbol}{Number(originalPrice).toLocaleString()}
-                                        </span>
+                                <div className="oubd-pd-tab-panel">
+                                    {activeTab === 'description' && (
+                                        <div>
+                                            <h5 className="fw-bold text-dark font-size-16 mb-2">Description</h5>
+                                            <div className="font-size-14 text-secondary line-height-24" style={{ whiteSpace: 'pre-line' }}>
+                                                {product.description || product.short_description || 'Authentic quality product curated for everyday care and style.'}
+                                            </div>
+                                        </div>
                                     )}
-                                    {hasDiscount && (
-                                        <span className="badge bg-warning text-dark font-size-12 fw-bold px-2 py-1">
-                                            Save {currencySymbol}{Number(originalPrice - currentPrice).toLocaleString()}
-                                        </span>
+                                    {activeTab === 'details' && (
+                                        <div>
+                                            <h5 className="fw-bold text-dark font-size-16 mb-3">Specifications</h5>
+                                            <div className="row g-2 font-size-13">
+                                                <div className="col-sm-6">
+                                                    <span className="text-muted">Brand:</span>{' '}
+                                                    <strong className="text-dark">{product.brand?.name || 'ORIO STYLE'}</strong>
+                                                </div>
+                                                <div className="col-sm-6">
+                                                    <span className="text-muted">Category:</span>{' '}
+                                                    <strong className="text-dark">{product.category?.name || 'General'}</strong>
+                                                </div>
+                                                <div className="col-sm-6">
+                                                    <span className="text-muted">SKU:</span>{' '}
+                                                    <strong className="text-dark font-mono">{selectedVariant ? selectedVariant.sku : product.sku}</strong>
+                                                </div>
+                                                <div className="col-sm-6">
+                                                    <span className="text-muted">Availability:</span>{' '}
+                                                    <strong className="text-dark">{isOutOfStock ? 'Out of Stock' : `${currentStock} Units`}</strong>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )}
+                                    {activeTab === 'shipping' && (
+                                        <div>
+                                            <h5 className="fw-bold text-dark font-size-16 mb-2">Shipping & Returns</h5>
+                                            <p className="font-size-14 text-secondary line-height-24 mb-0">
+                                                Door-to-door delivery across Bangladesh within 24 to 72 hours. Cash on Delivery and 7-day return/exchange available for unopened items in original packaging.
+                                            </p>
+                                        </div>
+                                    )}
+                                    {activeTab === 'faqs' && (
+                                        <div>
+                                            <h5 className="fw-bold text-dark font-size-16 mb-2">Frequently Asked Questions</h5>
+                                            <p className="font-size-13 text-secondary mb-2">
+                                                <strong>Are all products 100% authentic?</strong><br />
+                                                Yes, every item is sourced directly from verified distributors and brands.
+                                            </p>
+                                            <p className="font-size-13 text-secondary mb-0">
+                                                <strong>How can I track my order?</strong><br />
+                                                Use the <Link href="/track-order" className="text-dark fw-semibold">Track Order</Link> page with your order number anytime.
+                                            </p>
+                                        </div>
                                     )}
                                 </div>
+                            </div>
 
-                                {/* Live SKU & Stock Availability Alert */}
-                                <div className="d-flex align-items-center gap-3 py-2 border-top border-bottom mb-4">
-                                    <div className="font-size-12 text-muted">
-                                        SKU: <strong className="text-dark font-mono">{selectedVariant ? selectedVariant.sku : product.sku}</strong>
-                                    </div>
-                                    <div className="vr my-1" />
-                                    <div className="d-flex align-items-center gap-2 font-size-12">
-                                        {isOutOfStock ? (
-                                            <span className="badge bg-danger text-white px-2 py-1">
-                                                <i className="ri-close-circle-line me-1" /> Out of Stock
-                                            </span>
-                                        ) : isLowStock ? (
-                                            <span className="badge bg-warning text-dark px-2 py-1 d-inline-flex align-items-center gap-1 animate-pulse">
-                                                <i className="ri-fire-fill text-danger" /> Only {currentStock} Left in Stock!
-                                            </span>
-                                        ) : (
-                                            <span className="badge bg-success-subtle text-success px-2 py-1 border border-success-subtle">
-                                                <i className="ri-checkbox-circle-line me-1" /> In Stock ({currentStock} available)
-                                            </span>
-                                        )}
-                                    </div>
-                                </div>
-
-                                {/* Short Description */}
-                                {product.short_description && (
-                                    <p className="font-size-14 text-secondary line-height-24 mb-4">
-                                        {product.short_description}
-                                    </p>
-                                )}
-
-                                {/* --- Interactive Variant Selector --- */}
-                                <VariantSelector
-                                    variants={variants}
-                                    selectedVariant={selectedVariant}
-                                    onVariantSelect={handleVariantChange}
+                            {/* --- People Also Purchased / Frequently Bought Together --- */}
+                            <div className="mt-4">
+                                <FrequentlyBoughtTogether
+                                    mainProduct={product}
+                                    bundles={product.bundles || []}
                                     currencySymbol={currencySymbol}
                                 />
-
-                                {/* --- Quantity Selector & Action Buttons --- */}
-                                <div className="d-flex flex-wrap align-items-center gap-3 my-4">
-                                    {/* Quantity Stepper */}
-                                    <div className="d-inline-flex align-items-center border rounded bg-light p-1">
-                                        <button
-                                            type="button"
-                                            onClick={() => handleQuantityChange(-1)}
-                                            disabled={quantity <= 1 || isOutOfStock}
-                                            className="btn btn-sm btn-link text-dark p-2 text-decoration-none"
-                                            style={{ width: '36px', height: '36px' }}
-                                        >
-                                            <i className="ri-subtract-line font-size-14" />
-                                        </button>
-                                        <span className="px-3 fw-bold font-size-15 font-mono text-center" style={{ minWidth: '40px' }}>
-                                            {quantity}
-                                        </span>
-                                        <button
-                                            type="button"
-                                            onClick={() => handleQuantityChange(1)}
-                                            disabled={quantity >= currentStock || isOutOfStock}
-                                            className="btn btn-sm btn-link text-dark p-2 text-decoration-none"
-                                            style={{ width: '36px', height: '36px' }}
-                                        >
-                                            <i className="ri-add-line font-size-14" />
-                                        </button>
-                                    </div>
-
-                                    {/* Add to Cart Button */}
-                                    <button
-                                        type="button"
-                                        onClick={handleAddToCart}
-                                        disabled={isOutOfStock || isAddingToCart}
-                                        className={`btn flex-grow-1 py-3 px-4 text-uppercase fw-bold font-size-13 tracking-wider d-flex align-items-center justify-content-center gap-2 shadow-sm ${
-                                            isOutOfStock ? 'btn-secondary disabled' : 'btn-dark'
-                                        }`}
-                                        style={{ minWidth: '180px' }}
-                                    >
-                                        {isAddingToCart ? (
-                                            <>
-                                                <div className="spinner-border spinner-border-sm text-warning" role="status">
-                                                    <span className="visually-hidden">Loading...</span>
-                                                </div>
-                                                <span>Adding to Cart...</span>
-                                            </>
-                                        ) : (
-                                            <>
-                                                <i className="ri-shopping-bag-3-line font-size-16" />
-                                                <span>{isOutOfStock ? 'Sold Out' : 'Add to Cart'}</span>
-                                            </>
-                                        )}
-                                    </button>
-
-                                    {/* Add to Wishlist Button */}
-                                    <button
-                                        type="button"
-                                        onClick={handleToggleWishlist}
-                                        className={`btn py-3 px-3.5 d-flex align-items-center justify-content-center shadow-sm transition ${
-                                            isWishlisted
-                                                ? 'btn-danger text-white border-danger'
-                                                : 'btn-outline-dark'
-                                        }`}
-                                        title={isWishlisted ? "Remove from Wishlist" : "Save to Wishlist"}
-                                        aria-label="Wishlist"
-                                        style={{ width: '48px', height: '48px' }}
-                                    >
-                                        <i className={isWishlisted ? "ri-heart-fill font-size-18" : "ri-heart-line font-size-18"} />
-                                    </button>
-                                </div>
-
-                                {/* Out of Stock Back-In-Stock Alert Form */}
-                                {isOutOfStock && (
-                                    <div className="mb-4 p-3 bg-light rounded-2 border shadow-xs">
-                                        <div className="d-flex align-items-center justify-content-between mb-2">
-                                            <span className="font-size-12 fw-bold text-dark text-uppercase tracking-wider d-flex align-items-center gap-1.5">
-                                                <i className="ri-notification-3-line text-warning font-size-15" />
-                                                Notify Me When Back in Stock
-                                            </span>
-                                            <span className="badge bg-danger-subtle text-danger font-size-10 px-2 py-0.5">Sold Out</span>
-                                        </div>
-                                        {stockNotified ? (
-                                            <div className="alert alert-success py-2 px-3 font-size-12 mb-0 d-flex align-items-center gap-2">
-                                                <i className="ri-checkbox-circle-fill text-success font-size-15" />
-                                                <span>You're on the priority notification list! We'll alert you the moment this item is restocked.</span>
-                                            </div>
-                                        ) : (
-                                            <form onSubmit={handleStockNotificationSubmit} className="d-flex gap-2">
-                                                <input
-                                                    type="email"
-                                                    required
-                                                    value={notifyEmail}
-                                                    onChange={(e) => setNotifyEmail(e.target.value)}
-                                                    placeholder="Enter your email address"
-                                                    className="form-control form-control-sm font-size-12 bg-white"
-                                                />
-                                                <button
-                                                    type="submit"
-                                                    disabled={isSubmittingStockNotify}
-                                                    className="btn btn-sm btn-dark text-uppercase font-size-11 fw-bold px-3 text-nowrap"
-                                                >
-                                                    {isSubmittingStockNotify ? 'Saving...' : 'Alert Me'}
-                                                </button>
-                                            </form>
-                                        )}
-                                    </div>
-                                )}
-
-                                {/* Confirmation Toast Feedback */}
-                                {addedNotice && (
-                                    <div className="alert alert-success d-flex align-items-center gap-2 py-2 font-size-13 mb-4 shadow-xs" role="alert">
-                                        <i className="ri-checkbox-circle-fill font-size-16" />
-                                        <span>
-                                            Added <strong>{quantity}x {product.name}</strong> to cart successfully!
-                                        </span>
-                                    </div>
-                                )}
-
-                                {/* Trust Highlights Box */}
-                                <div className="bg-light p-3 rounded mb-4 border">
-                                    <div className="row g-2 font-size-12 text-secondary">
-                                        <div className="col-sm-4 d-flex align-items-center gap-2">
-                                            <i className="ri-shield-check-line text-warning font-size-16" />
-                                            <span>100% Genuine</span>
-                                        </div>
-                                        <div className="col-sm-4 d-flex align-items-center gap-2">
-                                            <i className="ri-truck-line text-warning font-size-16" />
-                                            <span>Fast Delivery</span>
-                                        </div>
-                                        <div className="col-sm-4 d-flex align-items-center gap-2">
-                                            <i className="ri-arrow-go-back-line text-warning font-size-16" />
-                                            <span>07-Day Returns</span>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {/* Product Specifications & Details Accordion */}
-                                <div className="accordion border-top pt-3" id="productInfoAccordion">
-                                    {/* Description */}
-                                    {product.description && (
-                                        <div className="border-bottom pb-3 mb-3">
-                                            <h6 className="fw-bold font-size-13 text-uppercase text-dark tracking-wider mb-2">
-                                                Description & Craftsmanship
-                                            </h6>
-                                            <div className="font-size-13 text-muted line-height-24" style={{ whiteSpace: 'pre-line' }}>
-                                                {product.description}
-                                            </div>
-                                        </div>
-                                    )}
-
-                                    {/* Delivery Terms */}
-                                    <div>
-                                        <h6 className="fw-bold font-size-13 text-uppercase text-dark tracking-wider mb-2">
-                                            Shipping & Returns Policy
-                                        </h6>
-                                        <p className="font-size-13 text-muted line-height-22 mb-0">
-                                            Enjoy prompt door-to-door delivery across Bangladesh within 24 to 72 hours. Cash on Delivery and seamless 7-day exchange available for unworn items in original packaging.
-                                        </p>
-                                    </div>
-                                </div>
-
                             </div>
                         </div>
 
-                    </div>
-                </div>
+                        {/* === RIGHT SIDEBAR: RECOMMENDED FOR YOU === */}
+                        {relatedProducts && relatedProducts.length > 0 && (
+                            <aside className="col-xl-3 col-lg-4 col-12">
+                                <div className="oubd-pd-rec-sidebar">
+                                    <div className="oubd-pd-rec-header">
+                                        RECOMMENDED FOR YOU
+                                    </div>
 
-                {/* Frequently Bought Together & Styled Outfit Bundles */}
-                <div className="row mt-4">
-                    <div className="col-12">
-                        <FrequentlyBoughtTogether
-                            mainProduct={product}
-                            bundles={product.bundles || []}
-                            currencySymbol={currencySymbol}
-                        />
+                                    <div className="oubd-pd-rec-list">
+                                        {relatedProducts.map((rec) => {
+                                            const recRawImg =
+                                                rec.primary_image_url ||
+                                                rec.primary_image?.image_url ||
+                                                rec.images?.[0]?.image_url ||
+                                                rec.primary_image?.image_path ||
+                                                rec.images?.[0]?.image_path ||
+                                                rec.image ||
+                                                '/storefront/img/product/1.jpg';
+                                            const recImg = sanitizeImageUrl(recRawImg, '/storefront/img/product/1.jpg');
+                                            const recPrice = parseFloat(rec.sale_price || rec.effective_price || rec.base_price || 0);
+                                            const recStock = rec.stock_quantity ?? 0;
+
+                                            return (
+                                                <div key={rec.id} className="oubd-pd-rec-card">
+                                                    <div className="d-flex gap-2.5 align-items-start">
+                                                        <Link href={`/products/${rec.slug}`} className="oubd-pd-rec-thumb">
+                                                            <img src={recImg} alt={rec.name} loading="lazy" />
+                                                        </Link>
+                                                        <div className="flex-grow-1 min-width-0">
+                                                            <Link
+                                                                href={`/products/${rec.slug}`}
+                                                                className="oubd-pd-rec-title"
+                                                            >
+                                                                {rec.name}
+                                                            </Link>
+                                                            <div className="d-flex align-items-center justify-content-between gap-2 mt-1">
+                                                                <span className="oubd-pd-rec-price">
+                                                                    {currencySymbol}{Number(recPrice).toLocaleString()}
+                                                                </span>
+                                                                <span className="oubd-pd-rec-stock">
+                                                                    {recStock > 0 ? `${recStock} In Stock` : 'Sold Out'}
+                                                                </span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => handleQuickAddRecommended(rec)}
+                                                        disabled={recStock <= 0 || addingRecId === rec.id}
+                                                        className="btn btn-dark btn-sm w-100 mt-2 fw-semibold font-size-12 d-flex align-items-center justify-content-center gap-1.5"
+                                                    >
+                                                        <i className="ri-shopping-cart-2-line font-size-13" />
+                                                        <span>{addingRecId === rec.id ? 'Adding...' : 'Add To Cart'}</span>
+                                                    </button>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            </aside>
+                        )}
+
                     </div>
                 </div>
             </section>
-
-            {/* --- Related Products Showcase Section --- */}
-            {relatedProducts && relatedProducts.length > 0 && (
-                <section className="py-5 border-top" style={{ backgroundColor: '#fcfcfc' }}>
-                    <div className="container-fluid" style={{ maxWidth: '1600px', padding: '0 40px' }}>
-                        <div className="text-center mb-5">
-                            <span className="text-muted font-size-12 fw-bold text-uppercase tracking-wider">Curated Pairings</span>
-                            <h2 className="fw-bold text-uppercase text-dark font-size-24 mt-1" style={{ letterSpacing: '1px' }}>
-                                You May Also Like
-                            </h2>
-                        </div>
-
-                        <div className="oubd-shop-product-grid">
-                            {relatedProducts.map((relProduct) => (
-                                <ProductCard
-                                    key={relProduct.id}
-                                    product={relProduct}
-                                    currencySymbol={currencySymbol}
-                                    isNew={relProduct.is_new_arrival}
-                                />
-                            ))}
-                        </div>
-                    </div>
-                </section>
-            )}
 
             {/* --- Full-Screen Interactive Lightbox Gallery Modal --- */}
             {isZoomOpen && (

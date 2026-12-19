@@ -74,7 +74,7 @@ class ProductDetailController extends Controller
                 }
             })
             ->with(['category:id,name,slug', 'brand:id,name,slug', 'primaryImage', 'images'])
-            ->take(4)
+            ->take(6)
             ->get();
 
         if ($relatedProducts->isEmpty()) {
@@ -82,7 +82,7 @@ class ProductDetailController extends Controller
                 ->active()
                 ->where('id', '!=', $product->id)
                 ->with(['category:id,name,slug', 'brand:id,name,slug', 'primaryImage', 'images'])
-                ->take(4)
+                ->take(6)
                 ->get();
         }
 
