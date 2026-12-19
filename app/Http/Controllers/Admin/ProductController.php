@@ -109,6 +109,8 @@ class ProductController extends Controller
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:500',
             'images.*' => 'nullable|image|mimes:jpeg,png,jpg,webp,svg|max:3072',
+            'removed_image_ids' => 'nullable|array',
+            'removed_image_ids.*' => 'integer',
             'variants' => 'nullable|array',
             'variants.*.size' => 'nullable|string|max:50',
             'variants.*.color' => 'nullable|string|max:50',
@@ -164,6 +166,8 @@ class ProductController extends Controller
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:500',
             'images.*' => 'nullable|image|mimes:jpeg,png,jpg,webp,svg|max:3072',
+            'removed_image_ids' => 'nullable|array',
+            'removed_image_ids.*' => 'integer',
             'variants' => 'nullable|array',
         ]);
 

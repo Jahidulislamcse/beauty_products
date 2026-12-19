@@ -120,11 +120,26 @@ class ProductService
                 $data['slug'] = $this->generateUniqueSlug($data['name'], $product->id);
             }
 
-            $productData = array_diff_key($data, array_flip(['images', 'variants']));
+            $productData = array_diff_key($data, array_flip(['images', 'variants', 'removed_image_ids']));
             $product->update($productData);
+
+            if (!empty($data['removed_image_ids'])) {
+                $imagesToRemove = $product->images()->whereIn('id', $data['removed_image_ids'])->get();
+                foreach ($imagesToRemove as $img) {
+                    $relativePath = Str::after($img->image_path, '/storage/');
+                    if (Storage::disk('public')->exists($relativePath)) {
+                        Storage::disk('public')->delete($relativePath);
+                    }
+                    $img->delete();
+                }
+            }
 
             if (!empty($images)) {
                 $this->syncProductImages($product, $images);
+            }
+
+            if (!$product->primaryImage()->exists()) {
+                $product->images()->orderBy('display_order')->first()?->update(['is_primary' => true]);
             }
 
             if (!empty($variants)) {

@@ -58,6 +58,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
         meta_title: product?.meta_title || '',
         meta_description: product?.meta_description || '',
         images: [],
+        removed_image_ids: [],
         variants: initialVariants,
     });
 
@@ -111,6 +112,14 @@ export default function ProductForm({ product = null, categories = [], brands = 
         updatedPreviews.splice(index, 1);
         setImagePreviews(updatedPreviews);
     };
+
+    const removeExistingImage = (imageId) => {
+        setData('removed_image_ids', [...data.removed_image_ids, imageId]);
+    };
+
+    const visibleExistingImages = isEditing && Array.isArray(product?.images)
+        ? product.images.filter((img) => !data.removed_image_ids.includes(img.id))
+        : [];
 
     // Variant actions
     const addVariantRow = () => {
@@ -473,11 +482,11 @@ export default function ProductForm({ product = null, categories = [], brands = 
                         </div>
 
                         {/* Existing images if editing */}
-                        {isEditing && product.images?.length > 0 && (
+                        {isEditing && visibleExistingImages.length > 0 && (
                             <div className="space-y-3">
                                 <h4 className="text-xs font-semibold text-slate-400 uppercase">Existing Images</h4>
                                 <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4">
-                                    {product.images.map((img) => (
+                                    {visibleExistingImages.map((img) => (
                                         <div
                                             key={img.id}
                                             className="relative aspect-square rounded-xl bg-navy-950 border border-gold-500/20 overflow-hidden group"
@@ -492,6 +501,14 @@ export default function ProductForm({ product = null, categories = [], brands = 
                                                     Primary
                                                 </span>
                                             )}
+                                            <button
+                                                type="button"
+                                                onClick={() => removeExistingImage(img.id)}
+                                                className="absolute top-2 right-2 p-1 rounded-full bg-red-500 text-white opacity-80 group-hover:opacity-100 transition-opacity shadow"
+                                                title="Remove Image"
+                                            >
+                                                <Trash2 className="w-3.5 h-3.5" />
+                                            </button>
                                         </div>
                                     ))}
                                 </div>
