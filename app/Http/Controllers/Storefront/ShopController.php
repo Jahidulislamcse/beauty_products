@@ -62,7 +62,7 @@ class ShopController extends Controller
                 }
 
                 if ($matchedCategories->count() === 1) {
-                    $activeCategory = $matchedCategories->first();
+                    $activeCategory = $matchedCategories->first()->loadMissing(['images', 'featuredImage']);
                 }
             }
         }
@@ -208,9 +208,17 @@ class ShopController extends Controller
         $priceBoundMin = Product::active()->min(DB::raw('CASE WHEN sale_price > 0 AND sale_price < base_price THEN sale_price ELSE base_price END')) ?? 0;
         $priceBoundMax = Product::active()->max('base_price') ?? 10000;
 
+        $stripCategories = Category::active()
+            ->with(['images', 'featuredImage'])
+            ->orderByRaw('CASE WHEN parent_id IS NOT NULL THEN 0 ELSE 1 END')
+            ->orderBy('display_order')
+            ->take(16)
+            ->get();
+
         return Inertia::render('Storefront/Shop', [
             'products' => $products,
             'categoriesTree' => $categoriesTree,
+            'stripCategories' => $stripCategories,
             'brands' => $brands,
             'priceRange' => [
                 'min' => (float) floor($priceBoundMin),

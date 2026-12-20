@@ -3,10 +3,13 @@ import { Head, Link, router } from '@inertiajs/react';
 import StorefrontLayout from '@/Layouts/StorefrontLayout';
 import ProductCard from '@/Components/Storefront/ProductCard';
 import ShopFilterSidebar from '@/Components/Storefront/ShopFilterSidebar';
+import CategoryCircleStrip from '@/Components/Storefront/CategoryCircleStrip';
+import { sanitizeImageUrl } from '@/Utils/image';
 
 export default function Shop({
     products = { data: [], links: [], total: 0, from: 0, to: 0, current_page: 1, last_page: 1 },
     categoriesTree = [],
+    stripCategories = [],
     brands = [],
     priceRange = { min: 0, max: 10000 },
     filters = {},
@@ -16,6 +19,8 @@ export default function Shop({
 }) {
     const currencySymbol = settings.currency_symbol || '৳';
     const [isMobileDrawerOpen, setIsMobileDrawerOpen] = useState(false);
+    const [showDesktopFilters, setShowDesktopFilters] = useState(true);
+    const [viewMode, setViewMode] = useState('grid');
 
     // Apply filter helper: updates URL query params smoothly via Inertia router
     const updateFilters = (keyOrObject, value) => {
@@ -98,49 +103,90 @@ export default function Shop({
         ? `${activeCategory.name} | ORIO STYLE`
         : (filters.search ? `Search: "${filters.search}" | ORIO STYLE` : 'Shop All Collections | ORIO STYLE');
 
+    const bannerImage = sanitizeImageUrl(
+        activeCategory?.banner_url ||
+        activeCategory?.banner ||
+        activeCategory?.image_url ||
+        activeCategory?.images?.[0]?.image_url ||
+        '/storefront/img/hero/1.jpg',
+        '/storefront/img/hero/1.jpg'
+    );
+
+    const mappedStripCategories = (stripCategories || []).map((cat, idx) => {
+        const rawImg =
+            cat.image_url ||
+            cat.featured_image?.image_url ||
+            cat.images?.[0]?.image_url ||
+            cat.images?.[0]?.image_path ||
+            cat.banner_url ||
+            cat.banner ||
+            null;
+        return {
+            id: cat.id,
+            title: cat.name,
+            slug: cat.slug,
+            image_url: sanitizeImageUrl(rawImg, `/storefront/img/category/${(idx % 10) + 1}.jpg`),
+        };
+    });
+
     return (
         <StorefrontLayout navCategories={navCategories} headerSolid={true}>
             <Head title={pageTitle} />
 
-            {/* --- Hero Banner / Breadcrumb Header --- */}
-            <section className="oubd-shop-banner py-3 py-md-4" style={{ backgroundColor: '#0e1c2a', color: '#ffffff', borderBottom: '1px solid #1a2c3f' }}>
-                <div className="container-fluid px-3 px-md-4" style={{ maxWidth: '1600px' }}>
-                    <nav aria-label="breadcrumb" className="mb-2">
-                        <ol className="breadcrumb mb-0 font-size-11 font-size-md-12 text-uppercase tracking-wider flex-nowrap overflow-auto text-nowrap pb-1">
+            {/* --- Breadcrumb + Split Category Hero Banner --- */}
+            <section className="pt-3 pb-2">
+                <div className="container-fluid px-0" style={{ maxWidth: '1600px' }}>
+                    <nav aria-label="breadcrumb" className="mb-3">
+                        <ol className="breadcrumb mb-0 font-size-12 flex-nowrap overflow-auto text-nowrap">
                             <li className="breadcrumb-item">
-                                <Link href="/" className="text-white-50 text-decoration-none hover-text-white">Home</Link>
+                                <Link href="/" className="text-muted text-decoration-none hover-text-dark">Home</Link>
                             </li>
                             <li className="breadcrumb-item">
-                                <Link href="/shop" className="text-white-50 text-decoration-none hover-text-white">Shop</Link>
+                                <Link href="/shop" className="text-muted text-decoration-none hover-text-dark">Collection</Link>
                             </li>
                             {activeCategory && (
-                                <li className="breadcrumb-item active text-warning" aria-current="page">
+                                <li className="breadcrumb-item active text-dark fw-medium" aria-current="page">
                                     {activeCategory.name}
                                 </li>
                             )}
                             {filters.search && (
-                                <li className="breadcrumb-item active text-warning" aria-current="page">
+                                <li className="breadcrumb-item active text-dark fw-medium" aria-current="page">
                                     Search: "{filters.search}"
                                 </li>
                             )}
                         </ol>
                     </nav>
 
-                    <div className="d-flex flex-wrap align-items-center justify-content-between gap-3">
-                        <div>
-                            <h1 className="fw-bold text-uppercase mb-1" style={{ fontSize: 'clamp(20px, 4vw, 28px)', letterSpacing: '0.8px' }}>
-                                {activeCategory?.name || (filters.search ? `Results for "${filters.search}"` : 'All Collections')}
+                    {/* Split Category Hero Card */}
+                    <div className="oubd-shop-split-hero">
+                        <div className="oubd-shop-split-left">
+                            <h1 className="oubd-shop-split-title">
+                                {activeCategory?.name || (filters.search ? `Results for "${filters.search}"` : 'All Products')}
                             </h1>
-                            <p className="font-size-12 font-size-md-13 mb-0" style={{ color: 'rgba(255, 255, 255, 0.85)' }}>
-                                {activeCategory?.description || 'Explore our complete catalog of signature designs, refined casuals, and luxury essentials.'}
+                            <p className="oubd-shop-split-desc">
+                                {activeCategory?.description || 'Explore our curated collection of authentic skincare, beauty essentials, and signature favorites.'}
                             </p>
+                        </div>
+                        <div className="oubd-shop-split-right">
+                            <img src={bannerImage} alt={activeCategory?.name || 'Collection Banner'} />
                         </div>
                     </div>
                 </div>
             </section>
 
+            {/* --- Circular Category Strip --- */}
+            {mappedStripCategories.length > 0 && (
+                <div className="container-fluid px-0" style={{ maxWidth: '1600px' }}>
+                    <CategoryCircleStrip
+                        categories={mappedStripCategories}
+                        variant="strip"
+                        activeSlug={filters.category}
+                    />
+                </div>
+            )}
+
             {/* --- Main Shop Discovery Section --- */}
-            <div className="container-fluid px-3 px-md-4 py-3 py-md-4" style={{ maxWidth: '1600px' }}>
+            <div className="container-fluid px-0 py-3 py-md-4" style={{ maxWidth: '1600px' }}>
                 {/* Mobile Filter & Sort Bar (Clean 2-Column Equal Row) */}
                 <div className="d-lg-none mb-3">
                     <div className="row g-2 align-items-center mb-2">
@@ -182,41 +228,63 @@ export default function Shop({
                     </div>
                 </div>
 
-                {/* Desktop Control Toolbar */}
-                <div className="d-none d-lg-flex flex-wrap align-items-center justify-content-between gap-3 pb-3 mb-3 border-bottom">
-                    {/* Left: Item count */}
+                {/* Desktop Control Toolbar (Filter Pill + Count | Sort By + View As Grid/List) */}
+                <div className="d-none d-lg-flex flex-wrap align-items-center justify-content-between gap-3 pb-3 mb-4">
+                    {/* Left: Filter Pill & Product Count */}
                     <div className="d-flex align-items-center gap-3">
+                        <button
+                            type="button"
+                            onClick={() => setShowDesktopFilters((prev) => !prev)}
+                            className="btn btn-outline-secondary rounded-pill px-3 py-1.5 font-size-13 fw-medium d-inline-flex align-items-center gap-2 text-dark border"
+                        >
+                            <i className="ri-equalizer-line" />
+                            <span>Filter</span>
+                        </button>
                         <span className="text-muted font-size-13">
-                            {products.total > 0 ? (
-                                <>
-                                    Showing <strong className="text-dark">{products.from || 1}–{products.to || products.total}</strong> of <strong className="text-dark">{products.total}</strong> products
-                                </>
-                            ) : (
-                                'No products found'
-                            )}
+                            {products.total} {products.total === 1 ? 'product' : 'products'}
                         </span>
                     </div>
 
-                    {/* Right: Sorting Controls */}
+                    {/* Right: Sort By + View As */}
                     <div className="d-flex align-items-center gap-3">
                         <div className="d-flex align-items-center gap-2">
-                            <label htmlFor="shopSortSelect" className="font-size-13 text-muted text-nowrap mb-0">
-                                Sort By:
+                            <label htmlFor="shopSortSelect" className="font-size-13 text-dark fw-medium text-nowrap mb-0">
+                                Sort by:
                             </label>
                             <select
                                 id="shopSortSelect"
-                                className="form-select form-select-sm font-size-13 cursor-pointer"
+                                className="form-select form-select-sm font-size-13 cursor-pointer rounded-pill px-3"
                                 value={filters.sort || 'newest'}
                                 onChange={(e) => updateFilters('sort', e.target.value)}
-                                style={{ minWidth: '170px' }}
+                                style={{ minWidth: '175px' }}
                             >
                                 <option value="newest">Newest Arrivals</option>
+                                <option value="popular">Most relevant</option>
                                 <option value="price_asc">Price: Low to High</option>
                                 <option value="price_desc">Price: High to Low</option>
-                                <option value="popular">Featured / Popular</option>
                                 <option value="name_asc">Alphabetical: A–Z</option>
                                 <option value="name_desc">Alphabetical: Z–A</option>
                             </select>
+                        </div>
+
+                        <div className="d-flex align-items-center gap-1.5">
+                            <span className="font-size-13 text-dark fw-medium me-1">View as:</span>
+                            <button
+                                type="button"
+                                onClick={() => setViewMode('grid')}
+                                aria-label="Grid View"
+                                className={`oubd-view-btn ${viewMode === 'grid' ? 'active' : ''}`}
+                            >
+                                <i className="ri-layout-grid-line" />
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setViewMode('list')}
+                                aria-label="List View"
+                                className={`oubd-view-btn ${viewMode === 'list' ? 'active' : ''}`}
+                            >
+                                <i className="ri-list-check" />
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -257,34 +325,89 @@ export default function Shop({
                 {/* Main 2-Column Content Layout */}
                 <div className="row g-4">
                     {/* Left Column: Desktop Sticky Filter Sidebar */}
-                    <div className="col-lg-3 d-none d-lg-block">
-                        <div style={{ position: 'sticky', top: '100px' }}>
-                            <ShopFilterSidebar
-                                categoriesTree={categoriesTree}
-                                brands={brands}
-                                priceRange={priceRange}
-                                filters={filters}
-                                currencySymbol={currencySymbol}
-                                onFilterChange={updateFilters}
-                                onResetFilters={handleResetAll}
-                            />
+                    {showDesktopFilters && (
+                        <div className="col-lg-3 d-none d-lg-block">
+                            <div style={{ position: 'sticky', top: '90px' }}>
+                                <ShopFilterSidebar
+                                    categoriesTree={categoriesTree}
+                                    brands={brands}
+                                    priceRange={priceRange}
+                                    filters={filters}
+                                    currencySymbol={currencySymbol}
+                                    onFilterChange={updateFilters}
+                                    onResetFilters={handleResetAll}
+                                />
+                            </div>
                         </div>
-                    </div>
+                    )}
 
-                    {/* Right Column: Products Grid & Pagination */}
-                    <div className="col-lg-9 col-12">
+                    {/* Right Column: Products Grid/List & Pagination */}
+                    <div className={showDesktopFilters ? 'col-lg-9 col-12' : 'col-12'}>
                         {products.data && products.data.length > 0 ? (
                             <>
-                                <div className="oubd-shop-product-grid">
-                                    {products.data.map((product) => (
-                                        <ProductCard
-                                            key={product.id}
-                                            product={product}
-                                            currencySymbol={currencySymbol}
-                                            isNew={product.is_new_arrival}
-                                        />
-                                    ))}
-                                </div>
+                                {viewMode === 'list' ? (
+                                    <div className="d-flex flex-column gap-3">
+                                        {products.data.map((product) => {
+                                            const rawImg =
+                                                product.primary_image_url ||
+                                                product.primary_image?.image_url ||
+                                                product.images?.[0]?.image_url ||
+                                                product.images?.[0]?.image_path ||
+                                                product.image ||
+                                                '/storefront/img/product/1.jpg';
+                                            const imgUrl = sanitizeImageUrl(rawImg, '/storefront/img/product/1.jpg');
+                                            const basePrice = parseFloat(product.base_price || 0);
+                                            const salePrice = product.sale_price ? parseFloat(product.sale_price) : null;
+                                            const hasSale = salePrice !== null && salePrice < basePrice;
+
+                                            return (
+                                                <div key={product.id} className="oubd-shop-list-card">
+                                                    <Link href={`/products/${product.slug}`} className="oubd-shop-list-thumb">
+                                                        <img src={imgUrl} alt={product.name} loading="lazy" />
+                                                    </Link>
+                                                    <div className="flex-grow-1 min-width-0">
+                                                        <div className="font-size-11 text-uppercase text-muted mb-1">
+                                                            {product.brand?.name || 'ORIO STYLE'}
+                                                            {product.category ? ` • ${product.category.name}` : ''}
+                                                        </div>
+                                                        <Link href={`/products/${product.slug}`} className="fw-bold text-dark text-decoration-none font-size-15 d-block mb-1">
+                                                            {product.name}
+                                                        </Link>
+                                                        {product.short_description && (
+                                                            <p className="font-size-13 text-muted mb-2 text-truncate">
+                                                                {product.short_description}
+                                                            </p>
+                                                        )}
+                                                        <div className="d-flex align-items-center gap-2">
+                                                            <span className={`fw-bold font-size-15 ${hasSale ? 'text-danger' : 'text-dark'}`}>
+                                                                {currencySymbol}{Number(hasSale ? salePrice : basePrice).toLocaleString()}
+                                                            </span>
+                                                            {hasSale && (
+                                                                <span className="text-muted text-decoration-line-through font-size-13">
+                                                                    {currencySymbol}{Number(basePrice).toLocaleString()}
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                    </div>
+                                                    <Link href={`/products/${product.slug}`} className="btn btn-dark btn-sm px-3 py-2 text-nowrap">
+                                                        View Product
+                                                    </Link>
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                ) : (
+                                    <div className="oubd-shop-product-grid">
+                                        {products.data.map((product) => (
+                                            <ProductCard
+                                                key={product.id}
+                                                product={product}
+                                                currencySymbol={currencySymbol}
+                                                isNew={product.is_new_arrival}
+                                            />
+                                        ))}
+                                    </div>
+                                )}
 
                                 {/* Custom Pagination Controls */}
                                 {products.last_page > 1 && (
