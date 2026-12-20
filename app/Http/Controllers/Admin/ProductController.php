@@ -79,6 +79,7 @@ class ProductController extends Controller
         $brands = Brand::query()->orderBy('name')->get(['id', 'name']);
         $allProducts = Product::query()
             ->active()
+            ->with(['primaryImage', 'images'])
             ->orderBy('name')
             ->get(['id', 'name', 'sku', 'base_price', 'sale_price']);
 
@@ -144,6 +145,7 @@ class ProductController extends Controller
         $allProducts = Product::query()
             ->active()
             ->where('id', '!=', $product->id)
+            ->with(['primaryImage', 'images'])
             ->orderBy('name')
             ->get(['id', 'name', 'sku', 'base_price', 'sale_price']);
 

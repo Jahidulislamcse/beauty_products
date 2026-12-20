@@ -726,6 +726,12 @@ export default function ProductForm({ product = null, categories = [], brands = 
                                     const price = p.sale_price && Number(p.sale_price) < Number(p.base_price)
                                         ? p.sale_price
                                         : p.base_price;
+                                    const thumbUrl =
+                                        p.primary_image_url ||
+                                        p.primary_image?.image_url ||
+                                        p.images?.[0]?.image_url ||
+                                        p.images?.[0]?.image_path ||
+                                        '/storefront/img/product/1.jpg';
                                     return (
                                         <label
                                             key={p.id}
@@ -740,7 +746,12 @@ export default function ProductForm({ product = null, categories = [], brands = 
                                                     type="checkbox"
                                                     checked={isChecked}
                                                     onChange={() => toggleComboProduct(p.id)}
-                                                    className="rounded border-slate-600 text-gold-500 focus:ring-gold-500"
+                                                    className="rounded border-slate-600 text-gold-500 focus:ring-gold-500 flex-shrink-0"
+                                                />
+                                                <img
+                                                    src={thumbUrl}
+                                                    alt={p.name}
+                                                    className="w-10 h-10 rounded-lg object-cover border border-slate-700/80 bg-navy-900 flex-shrink-0"
                                                 />
                                                 <div className="min-w-0">
                                                     <div className="text-xs font-semibold truncate">{p.name}</div>
