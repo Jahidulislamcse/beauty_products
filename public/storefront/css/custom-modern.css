@@ -282,6 +282,41 @@ header.oubd-header.scrolled,
     }
 }
 
+/* --- Breadcrumb Separator & Overflow Fix --- */
+.breadcrumb {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+
+.breadcrumb::-webkit-scrollbar {
+    display: none;
+}
+
+.breadcrumb .breadcrumb-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding-left: 0 !important;
+}
+
+.breadcrumb .breadcrumb-item.active {
+    flex-shrink: 1;
+    min-width: 0;
+}
+
+.breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    float: none !important;
+    padding-right: 0 !important;
+    margin: 0 !important;
+    line-height: 1;
+    color: #9ca3af;
+}
+
 /* --- Main Container Left/Right Margin --- */
 .oubd-main-container {
     margin-left: 48px;
