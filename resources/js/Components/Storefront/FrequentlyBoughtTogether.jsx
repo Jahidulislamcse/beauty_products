@@ -140,54 +140,45 @@ export default function FrequentlyBoughtTogether({
     };
 
     return (
-        <section className="oubd-bundle-section my-5 p-4 p-md-5 rounded-3 bg-white border shadow-xs">
-            <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between pb-3 mb-4 border-bottom gap-2">
-                <div>
-                    <span className="badge bg-dark text-white fw-bold font-size-10 text-uppercase tracking-wider px-2 py-1 mb-1">
+        <section className="oubd-bundle-section my-3 p-3 rounded-3 bg-light border">
+            <div className="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom gap-2">
+                <div className="d-flex align-items-center gap-2">
+                    <span className="badge bg-dark text-white fw-bold font-size-10 text-uppercase tracking-wider px-2 py-1">
                         Best Combo
                     </span>
-                    <h3 className="fw-bold fs-4 text-dark mb-0 text-uppercase tracking-wide">
-                        Best Combo — Buy Together & Save
-                    </h3>
-                </div>
-                <div className="text-muted font-size-13">
-                    Buy together and save an extra <span className="text-success fw-bold">5% bundle discount</span>!
+                    <span className="fw-bold font-size-13 text-dark">
+                        Buy Together &amp; Save 5%
+                    </span>
                 </div>
             </div>
 
             {feedbackMessage && (
-                <div className="alert alert-success d-flex align-items-center gap-2 py-2 font-size-13 mb-4 shadow-xs" role="alert">
-                    <i className="ri-checkbox-circle-fill font-size-16" />
+                <div className="alert alert-success d-flex align-items-center gap-2 py-2 font-size-12 mb-3" role="alert">
+                    <i className="ri-checkbox-circle-fill font-size-15" />
                     <span>{feedbackMessage}</span>
                 </div>
             )}
 
-            <div className="row g-4 align-items-center">
+            <div className="d-flex flex-column gap-3">
                 {/* Visual Image Flow with '+' operators */}
-                <div className="col-12 col-lg-7">
-                    <div className="d-flex align-items-center justify-content-center justify-content-lg-start flex-wrap gap-2 gap-md-3">
+                <div>
+                    <div className="d-flex align-items-center flex-wrap gap-2">
                         {/* Main Product Image Card */}
                         <div className={`oubd-bundle-card ${selectedMap.main ? 'active' : 'opacity-40'}`}>
-                            <div className="oubd-bundle-img-wrap">
+                            <div className="oubd-bundle-img-wrap" style={{ width: '54px', height: '54px' }}>
                                 <img src={getImage(mainProduct)} alt={mainProduct.name} loading="lazy" />
-                            </div>
-                            <div className="font-size-11 fw-semibold text-center mt-1 text-truncate" style={{ maxWidth: '100px' }}>
-                                This Item
                             </div>
                         </div>
 
                         {/* Plus operators and companions */}
                         {bundleItems.map((b) => (
                             <React.Fragment key={b.product.id}>
-                                <div className="oubd-bundle-plus fs-5 text-muted fw-bold">
+                                <div className="oubd-bundle-plus font-size-14 text-muted fw-bold">
                                     +
                                 </div>
                                 <div className={`oubd-bundle-card ${selectedMap[b.product.id] ? 'active' : 'opacity-40'}`}>
-                                    <div className="oubd-bundle-img-wrap">
+                                    <div className="oubd-bundle-img-wrap" style={{ width: '54px', height: '54px' }}>
                                         <img src={getImage(b.product)} alt={b.product.name} loading="lazy" />
-                                    </div>
-                                    <div className="font-size-11 fw-semibold text-center mt-1 text-truncate" style={{ maxWidth: '100px' }}>
-                                        {b.product.name}
                                     </div>
                                 </div>
                             </React.Fragment>
@@ -195,9 +186,9 @@ export default function FrequentlyBoughtTogether({
                     </div>
 
                     {/* Interactive Item Checklist */}
-                    <div className="mt-4 pt-3 border-top">
+                    <div className="mt-2 pt-2 border-top">
                         {/* Main item check */}
-                        <div className="form-check d-flex align-items-center gap-2 mb-2 font-size-13">
+                        <div className="form-check d-flex align-items-center gap-2 mb-1 font-size-12">
                             <input
                                 className="form-check-input mt-0 cursor-pointer"
                                 type="checkbox"
@@ -206,7 +197,7 @@ export default function FrequentlyBoughtTogether({
                                 onChange={() => toggleItem('main')}
                             />
                             <label className="form-check-label cursor-pointer d-flex align-items-center flex-wrap gap-1" htmlFor="bundle-main-check">
-                                <span className="fw-bold text-dark">This item:</span>
+                                <span className="fw-semibold text-dark">This item:</span>
                                 <span>{mainProduct.name}</span>
                                 <span className="fw-bold text-dark">({currencySymbol}{Number(mainPrice).toLocaleString()})</span>
                             </label>
@@ -218,7 +209,7 @@ export default function FrequentlyBoughtTogether({
                             const variants = b.product.variants || [];
 
                             return (
-                                <div key={b.product.id} className="form-check d-flex align-items-center gap-2 mb-2 font-size-13">
+                                <div key={b.product.id} className="form-check d-flex align-items-center gap-2 mb-1 font-size-12">
                                     <input
                                         className="form-check-input mt-0 cursor-pointer"
                                         type="checkbox"
@@ -227,7 +218,7 @@ export default function FrequentlyBoughtTogether({
                                         onChange={() => toggleItem(b.product.id)}
                                     />
                                     <label className="form-check-label cursor-pointer d-flex align-items-center flex-wrap gap-2" htmlFor={`bundle-check-${b.product.id}`}>
-                                        <span className="fw-bold text-dark">{b.badgeLabel}:</span>
+                                        <span className="fw-semibold text-dark">{b.badgeLabel}:</span>
                                         <span>{b.product.name}</span>
                                         <span className="fw-bold text-dark">({currencySymbol}{Number(compPrice).toLocaleString()})</span>
 
@@ -255,51 +246,29 @@ export default function FrequentlyBoughtTogether({
                     </div>
                 </div>
 
-                {/* Right Column: Price summary & 1-click CTA */}
-                <div className="col-12 col-lg-5">
-                    <div className="p-4 rounded-3 bg-light border shadow-xs">
-                        <div className="d-flex align-items-baseline justify-content-between mb-2">
-                            <span className="text-muted font-size-13">Total Regular Price:</span>
-                            <span className={totalSavings > 0 ? "text-decoration-line-through text-muted font-size-14" : "fw-bold font-size-16 text-dark"}>
+                {/* Price summary & 1-click CTA */}
+                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top">
+                    <div>
+                        <span className="font-size-12 text-muted me-1">Combo Price:</span>
+                        <span className="fw-bold font-size-16 text-dark">
+                            {currencySymbol}{Math.round(totalDiscounted).toLocaleString()}
+                        </span>
+                        {totalSavings > 0 && (
+                            <span className="text-decoration-line-through text-muted font-size-12 ms-2">
                                 {currencySymbol}{Math.round(totalOriginal).toLocaleString()}
                             </span>
-                        </div>
-
-                        {totalSavings > 0 && (
-                            <div className="d-flex align-items-baseline justify-content-between mb-2 text-success">
-                                <span className="font-size-13 fw-semibold">Bundle Savings (5% Off):</span>
-                                <span className="fw-bold font-size-14">
-                                    -{currencySymbol}{Math.round(totalSavings).toLocaleString()}
-                                </span>
-                            </div>
                         )}
-
-                        <div className="d-flex align-items-baseline justify-content-between pt-2 mb-3 border-top">
-                            <span className="fw-bold font-size-15 text-dark">Bundle Price:</span>
-                            <span className="fw-bold font-size-22 text-dark">
-                                {currencySymbol}{Math.round(totalDiscounted).toLocaleString()}
-                            </span>
-                        </div>
-
-                        <button
-                            type="button"
-                            onClick={handleAddBundleToCart}
-                            disabled={isSubmitting || checkedCount === 0}
-                            className="btn btn-dark w-100 py-3 text-uppercase fw-bold font-size-12 tracking-wider shadow-sm d-flex align-items-center justify-content-center gap-2"
-                        >
-                            {isSubmitting ? (
-                                <>
-                                    <div className="spinner-border spinner-border-sm text-warning" role="status" />
-                                    <span>Adding Look...</span>
-                                </>
-                            ) : (
-                                <>
-                                    <i className="ri-shopping-bag-3-line font-size-16" />
-                                    <span>Add Entire Look to Bag ({checkedCount} items)</span>
-                                </>
-                            )}
-                        </button>
                     </div>
+
+                    <button
+                        type="button"
+                        onClick={handleAddBundleToCart}
+                        disabled={isSubmitting || checkedCount === 0}
+                        className="btn btn-dark btn-sm px-3 py-2 fw-semibold font-size-12 d-flex align-items-center gap-1.5"
+                    >
+                        <i className="ri-shopping-bag-3-line font-size-14" />
+                        <span>{isSubmitting ? 'Adding...' : `Add Combo (${checkedCount})`}</span>
+                    </button>
                 </div>
             </div>
         </section>

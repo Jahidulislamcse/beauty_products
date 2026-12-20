@@ -599,6 +599,13 @@ export default function ProductDetail({
                                             currencySymbol={currencySymbol}
                                         />
 
+                                        {/* Best Combo Associated Products (above Add To Cart) */}
+                                        <FrequentlyBoughtTogether
+                                            mainProduct={product}
+                                            bundles={product.bundles || []}
+                                            currencySymbol={currencySymbol}
+                                        />
+
                                         {/* Dual Action Buttons: Add To Cart + Order Now + Wishlist */}
                                         <div className="d-flex align-items-center gap-2 my-3">
                                             <button
@@ -791,15 +798,6 @@ export default function ProductDetail({
                                         </div>
                                     )}
                                 </div>
-                            </div>
-
-                            {/* --- People Also Purchased / Frequently Bought Together --- */}
-                            <div className="mt-4">
-                                <FrequentlyBoughtTogether
-                                    mainProduct={product}
-                                    bundles={product.bundles || []}
-                                    currencySymbol={currencySymbol}
-                                />
                             </div>
                         </div>
 
