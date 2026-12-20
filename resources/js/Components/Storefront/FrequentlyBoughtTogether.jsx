@@ -122,7 +122,8 @@ export default function FrequentlyBoughtTogether({
         }, {
             preserveScroll: true,
             onSuccess: () => {
-                setFeedbackMessage('Entire styled look has been added to your cart!');
+                setFeedbackMessage('Best combo items added to your cart!');
+                window.dispatchEvent(new CustomEvent('open-cart'));
                 setTimeout(() => setFeedbackMessage(null), 4000);
             },
             onFinish: () => setIsSubmitting(false),
@@ -142,11 +143,11 @@ export default function FrequentlyBoughtTogether({
         <section className="oubd-bundle-section my-5 p-4 p-md-5 rounded-3 bg-white border shadow-xs">
             <div className="d-flex flex-column flex-md-row align-items-md-center justify-content-between pb-3 mb-4 border-bottom gap-2">
                 <div>
-                    <span className="badge bg-gold-400 text-dark fw-bold font-size-10 text-uppercase tracking-wider px-2 py-1 mb-1">
-                        AI Curated Look
+                    <span className="badge bg-dark text-white fw-bold font-size-10 text-uppercase tracking-wider px-2 py-1 mb-1">
+                        Best Combo
                     </span>
                     <h3 className="fw-bold fs-4 text-dark mb-0 text-uppercase tracking-wide">
-                        Frequently Bought Together
+                        Best Combo — Buy Together & Save
                     </h3>
                 </div>
                 <div className="text-muted font-size-13">

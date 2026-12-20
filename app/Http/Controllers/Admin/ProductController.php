@@ -77,11 +77,16 @@ class ProductController extends Controller
     {
         $categories = $this->categoryService->getParentDropdownOptions();
         $brands = Brand::query()->orderBy('name')->get(['id', 'name']);
+        $allProducts = Product::query()
+            ->active()
+            ->orderBy('name')
+            ->get(['id', 'name', 'sku', 'base_price', 'sale_price']);
 
         return Inertia::render('Admin/Products/Form', [
             'product' => null,
             'categories' => $categories,
             'brands' => $brands,
+            'allProducts' => $allProducts,
         ]);
     }
 
@@ -111,6 +116,8 @@ class ProductController extends Controller
             'images.*' => 'nullable|image|mimes:jpeg,png,jpg,webp,svg|max:3072',
             'removed_image_ids' => 'nullable|array',
             'removed_image_ids.*' => 'integer',
+            'combo_product_ids' => 'nullable|array',
+            'combo_product_ids.*' => 'integer|exists:products,id',
             'variants' => 'nullable|array',
             'variants.*.size' => 'nullable|string|max:50',
             'variants.*.color' => 'nullable|string|max:50',
@@ -131,14 +138,20 @@ class ProductController extends Controller
      */
     public function edit(Product $product): Response
     {
-        $product->load(['category', 'brand', 'primaryImage', 'images', 'variants']);
+        $product->load(['category', 'brand', 'primaryImage', 'images', 'variants', 'bundles']);
         $categories = $this->categoryService->getParentDropdownOptions();
         $brands = Brand::query()->orderBy('name')->get(['id', 'name']);
+        $allProducts = Product::query()
+            ->active()
+            ->where('id', '!=', $product->id)
+            ->orderBy('name')
+            ->get(['id', 'name', 'sku', 'base_price', 'sale_price']);
 
         return Inertia::render('Admin/Products/Form', [
             'product' => $product,
             'categories' => $categories,
             'brands' => $brands,
+            'allProducts' => $allProducts,
         ]);
     }
 
@@ -168,6 +181,8 @@ class ProductController extends Controller
             'images.*' => 'nullable|image|mimes:jpeg,png,jpg,webp,svg|max:3072',
             'removed_image_ids' => 'nullable|array',
             'removed_image_ids.*' => 'integer',
+            'combo_product_ids' => 'nullable|array',
+            'combo_product_ids.*' => 'integer|exists:products,id',
             'variants' => 'nullable|array',
         ]);
 

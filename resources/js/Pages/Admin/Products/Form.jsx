@@ -22,10 +22,11 @@ import {
     AlertCircle
 } from 'lucide-react';
 
-export default function ProductForm({ product = null, categories = [], brands = [] }) {
+export default function ProductForm({ product = null, categories = [], brands = [], allProducts = [] }) {
     const isEditing = Boolean(product && product.id);
     const [activeTab, setActiveTab] = useState('general');
     const [imagePreviews, setImagePreviews] = useState([]);
+    const [comboSearch, setComboSearch] = useState('');
     const [slugAutoSync, setSlugAutoSync] = useState(!isEditing);
 
     // Initial variants
@@ -59,6 +60,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
         meta_description: product?.meta_description || '',
         images: [],
         removed_image_ids: [],
+        combo_product_ids: product?.bundles ? product.bundles.map((b) => Number(b.paired_product_id)) : [],
         variants: initialVariants,
     });
 
@@ -169,8 +171,25 @@ export default function ProductForm({ product = null, categories = [], brands = 
         { id: 'pricing', label: 'Pricing & Stock', icon: DollarSign },
         { id: 'images', label: 'Media Gallery', icon: ImageIcon },
         { id: 'variants', label: 'Variants & Options', icon: Sliders },
+        { id: 'combo', label: 'Best Combo', icon: Layers },
         { id: 'seo', label: 'SEO Metadata', icon: Globe },
     ];
+
+    const toggleComboProduct = (prodId) => {
+        const idNum = Number(prodId);
+        const current = data.combo_product_ids || [];
+        if (current.includes(idNum)) {
+            setData('combo_product_ids', current.filter((id) => id !== idNum));
+        } else {
+            setData('combo_product_ids', [...current, idNum]);
+        }
+    };
+
+    const filteredComboProducts = (allProducts || []).filter((p) => {
+        const q = comboSearch.trim().toLowerCase();
+        if (!q) return true;
+        return (p.name || '').toLowerCase().includes(q) || (p.sku || '').toLowerCase().includes(q);
+    });
 
     return (
         <AdminLayout title={isEditing ? `Edit Product: ${product.name}` : 'Create New Product'}>
@@ -671,7 +690,75 @@ export default function ProductForm({ product = null, categories = [], brands = 
                     </div>
                 )}
 
-                {/* Tab 5: SEO */}
+                {/* Tab 5: Best Combo / Associated Products */}
+                {activeTab === 'combo' && (
+                    <div className="bg-navy-900/80 border border-gold-500/20 rounded-xl p-6 space-y-5">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                            <div>
+                                <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                                    <Layers className="w-4 h-4 text-gold-400" />
+                                    Associate Best Combo Products
+                                </h3>
+                                <p className="text-xs text-slate-400 mt-1">
+                                    Select companion products to show as "Best Combo" on this product's page so visitors can add them to cart together.
+                                </p>
+                            </div>
+                            <span className="text-xs font-semibold text-gold-400">
+                                {(data.combo_product_ids || []).length} selected
+                            </span>
+                        </div>
+
+                        <FormInput
+                            label="Search Products"
+                            value={comboSearch}
+                            onChange={(e) => setComboSearch(e.target.value)}
+                            placeholder="Filter by product name or SKU..."
+                        />
+
+                        {filteredComboProducts.length === 0 ? (
+                            <div className="text-center py-8 text-xs text-slate-500">
+                                No matching products found.
+                            </div>
+                        ) : (
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-96 overflow-y-auto pr-1">
+                                {filteredComboProducts.map((p) => {
+                                    const isChecked = (data.combo_product_ids || []).includes(Number(p.id));
+                                    const price = p.sale_price && Number(p.sale_price) < Number(p.base_price)
+                                        ? p.sale_price
+                                        : p.base_price;
+                                    return (
+                                        <label
+                                            key={p.id}
+                                            className={`flex items-center justify-between gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
+                                                isChecked
+                                                    ? 'bg-gold-500/10 border-gold-500/50 text-slate-100'
+                                                    : 'bg-navy-950/60 border-slate-800 text-slate-300 hover:border-slate-700'
+                                            }`}
+                                        >
+                                            <div className="flex items-center gap-3 min-w-0">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={isChecked}
+                                                    onChange={() => toggleComboProduct(p.id)}
+                                                    className="rounded border-slate-600 text-gold-500 focus:ring-gold-500"
+                                                />
+                                                <div className="min-w-0">
+                                                    <div className="text-xs font-semibold truncate">{p.name}</div>
+                                                    <div className="text-[11px] text-slate-400">SKU: {p.sku}</div>
+                                                </div>
+                                            </div>
+                                            <span className="text-xs font-bold text-gold-400 flex-shrink-0">
+                                                ৳{Number(price || 0).toLocaleString()}
+                                            </span>
+                                        </label>
+                                    );
+                                })}
+                            </div>
+                        )}
+                    </div>
+                )}
+
+                {/* Tab 6: SEO */}
                 {activeTab === 'seo' && (
                     <div className="bg-navy-900/80 border border-gold-500/20 rounded-xl p-6 space-y-6">
                         <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2 border-b border-slate-800 pb-3">

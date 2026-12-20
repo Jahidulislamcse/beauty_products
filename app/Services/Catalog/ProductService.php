@@ -4,6 +4,7 @@ namespace App\Services\Catalog;
 
 use App\Models\Category;
 use App\Models\Product;
+use App\Models\ProductBundle;
 use App\Models\ProductImage;
 use App\Models\ProductVariant;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
@@ -92,7 +93,7 @@ class ProductService
                 $data['sku'] = $this->generateUniqueSku($data['name']);
             }
 
-            $productData = array_diff_key($data, array_flip(['images', 'variants']));
+            $productData = array_diff_key($data, array_flip(['images', 'variants', 'removed_image_ids', 'combo_product_ids']));
             $product = Product::create($productData);
 
             // Handle primary & gallery images
@@ -103,6 +104,10 @@ class ProductService
             // Handle variants
             if (!empty($variants)) {
                 $this->syncProductVariants($product, $variants);
+            }
+
+            if (array_key_exists('combo_product_ids', $data)) {
+                $this->syncProductBundles($product, $data['combo_product_ids'] ?? []);
             }
 
             $this->flushCache();
@@ -120,7 +125,7 @@ class ProductService
                 $data['slug'] = $this->generateUniqueSlug($data['name'], $product->id);
             }
 
-            $productData = array_diff_key($data, array_flip(['images', 'variants', 'removed_image_ids']));
+            $productData = array_diff_key($data, array_flip(['images', 'variants', 'removed_image_ids', 'combo_product_ids']));
             $product->update($productData);
 
             if (!empty($data['removed_image_ids'])) {
@@ -144,6 +149,10 @@ class ProductService
 
             if (!empty($variants)) {
                 $this->syncProductVariants($product, $variants);
+            }
+
+            if (array_key_exists('combo_product_ids', $data)) {
+                $this->syncProductBundles($product, $data['combo_product_ids'] ?? []);
             }
 
             $this->flushCache();
@@ -197,6 +206,30 @@ class ProductService
                     'display_order' => $index,
                 ]);
             }
+        }
+    }
+
+    /**
+     * Sync Best Combo / Associated Products
+     */
+    protected function syncProductBundles(Product $product, array $comboProductIds): void
+    {
+        $product->bundles()->delete();
+
+        $uniqueIds = array_values(array_unique(array_filter(
+            array_map('intval', $comboProductIds),
+            fn (int $id) => $id > 0 && $id !== $product->id
+        )));
+
+        foreach ($uniqueIds as $index => $pairedId) {
+            ProductBundle::create([
+                'main_product_id' => $product->id,
+                'paired_product_id' => $pairedId,
+                'discount_percentage' => 5.00,
+                'badge_label' => 'Best Combo',
+                'is_active' => true,
+                'display_order' => $index,
+            ]);
         }
     }
 
