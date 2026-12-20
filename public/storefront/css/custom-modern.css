@@ -466,7 +466,7 @@ header.oubd-header.scrolled,
     .oubd-cat-grid-box {
         grid-template-columns: none;
         grid-auto-flow: column;
-        grid-auto-columns: minmax(112px, 34%);
+        grid-auto-columns: calc(50% - 0.5px);
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         -webkit-overflow-scrolling: touch;
