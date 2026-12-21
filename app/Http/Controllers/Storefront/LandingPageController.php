@@ -167,13 +167,18 @@ class LandingPageController extends Controller
             $newStock = max(0, $prevStock - $qty);
             $product->update(['stock_quantity' => $newStock]);
 
+            $unitCost = (float) ($product->cost_price ?? 0.00);
             InventoryMovement::create([
                 'product_id' => $product->id,
-                'movement_type' => 'sale',
-                'quantity_change' => -$qty,
-                'stock_before' => $prevStock,
-                'stock_after' => $newStock,
-                'reference_type' => Order::class,
+                'product_variant_id' => null,
+                'type' => InventoryMovement::TYPE_ORDER_OUT,
+                'quantity' => -$qty,
+                'quantity_before' => $prevStock,
+                'quantity_after' => $newStock,
+                'unit_cost' => $unitCost,
+                'total_cost' => round($qty * $unitCost, 2),
+                'reason' => "Landing Page Order ({$order->order_number})",
+                'reference_type' => 'order',
                 'reference_id' => $order->id,
                 'notes' => "Landing Page Order #{$order->order_number}",
             ]);
