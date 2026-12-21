@@ -31,10 +31,13 @@ export default function OrderShow({
     orderStatuses = {},
     paymentStatuses = {},
     paymentMethods = {},
+    courierSettings = {},
 }) {
     const [orderStatus, setOrderStatus] = useState(order.order_status || 'pending');
     const [statusNotes, setStatusNotes] = useState(order.admin_notes || '');
     const [isUpdatingStatus, setIsUpdatingStatus] = useState(false);
+    const [isDispatchingCourier, setIsDispatchingCourier] = useState(false);
+    const [isSyncingCourier, setIsSyncingCourier] = useState(false);
 
     const [paymentStatus, setPaymentStatus] = useState(order.payment_status || 'unpaid');
     const [paymentNotes, setPaymentNotes] = useState(order.admin_notes || '');
@@ -61,6 +64,30 @@ export default function OrderShow({
             minute: '2-digit',
             hour12: true
         });
+    };
+
+    const handleDispatchCourier = (provider) => {
+        setIsDispatchingCourier(true);
+        router.post(
+            `/admin/orders/${order.id}/courier-dispatch`,
+            { provider },
+            {
+                preserveScroll: true,
+                onFinish: () => setIsDispatchingCourier(false),
+            }
+        );
+    };
+
+    const handleSyncCourier = () => {
+        setIsSyncingCourier(true);
+        router.post(
+            `/admin/orders/${order.id}/courier-sync`,
+            {},
+            {
+                preserveScroll: true,
+                onFinish: () => setIsSyncingCourier(false),
+            }
+        );
     };
 
     const handleStatusSubmit = (e) => {
@@ -405,6 +432,91 @@ export default function OrderShow({
 
                     {/* --- Right Column: Fulfillment Controls & Client Details (1 col) --- */}
                     <div className="space-y-6">
+                        {/* Courier Dispatch & Consignment Card */}
+                        <div className="bg-white dark:bg-[#0E2038] border border-slate-200 dark:border-[#1C3E63]/70 rounded-2xl p-5 shadow-xs space-y-3">
+                            <div className="flex items-center justify-between">
+                                <h3 className="font-bold text-sm text-[#0E2038] dark:text-white uppercase tracking-wider flex items-center gap-2">
+                                    <Truck className="w-4 h-4 text-[#D4AF37]" />
+                                    Courier Dispatch
+                                </h3>
+                                <Link href="/admin/courier" className="text-[11px] font-semibold text-[#D4AF37] hover:underline">
+                                    API Settings
+                                </Link>
+                            </div>
+
+                            {order.courier_consignment_id ? (
+                                <div className="space-y-2 text-xs">
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-slate-400">Courier</span>
+                                        <span className="px-2 py-0.5 rounded font-bold uppercase bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                                            {order.courier_provider}
+                                        </span>
+                                    </div>
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-slate-400">Consignment ID</span>
+                                        <span className="font-mono font-bold text-slate-800 dark:text-slate-100">
+                                            {order.courier_consignment_id}
+                                        </span>
+                                    </div>
+                                    {order.courier_tracking_code && (
+                                        <div className="flex justify-between items-center">
+                                            <span className="text-slate-400">Tracking Code</span>
+                                            <span className="font-mono text-slate-700 dark:text-slate-200">
+                                                {order.courier_tracking_code}
+                                            </span>
+                                        </div>
+                                    )}
+                                    <div className="flex justify-between items-center">
+                                        <span className="text-slate-400">Courier Status</span>
+                                        <span className="font-semibold text-amber-500 uppercase">
+                                            {order.courier_status || 'In Review'}
+                                        </span>
+                                    </div>
+
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        className="w-full justify-center mt-2"
+                                        onClick={handleSyncCourier}
+                                        disabled={isSyncingCourier}
+                                    >
+                                        {isSyncingCourier ? 'Syncing...' : 'Sync Courier Status'}
+                                    </Button>
+                                </div>
+                            ) : (
+                                <div className="space-y-2.5">
+                                    <p className="text-xs text-slate-400">
+                                        Not dispatched yet. Send parcel in 1 click:
+                                    </p>
+                                    <div className="grid grid-cols-2 gap-2">
+                                        <Button
+                                            type="button"
+                                            variant="primary"
+                                            className="w-full justify-center text-xs"
+                                            disabled={isDispatchingCourier || !courierSettings.steadfast_ready}
+                                            onClick={() => handleDispatchCourier('steadfast')}
+                                        >
+                                            {isDispatchingCourier ? 'Sending...' : 'Steadfast'}
+                                        </Button>
+                                        <Button
+                                            type="button"
+                                            variant="outline"
+                                            className="w-full justify-center text-xs"
+                                            disabled={isDispatchingCourier || !courierSettings.pathao_ready}
+                                            onClick={() => handleDispatchCourier('pathao')}
+                                        >
+                                            {isDispatchingCourier ? 'Sending...' : 'Pathao'}
+                                        </Button>
+                                    </div>
+                                    {!courierSettings.steadfast_ready && !courierSettings.pathao_ready && (
+                                        <p className="text-[11px] text-amber-400">
+                                            Configure Steadfast or Pathao credentials in Courier Settings first.
+                                        </p>
+                                    )}
+                                </div>
+                            )}
+                        </div>
+
                         {/* Fulfillment Status Control Card */}
                         <div className="bg-white dark:bg-[#0E2038] border border-slate-200 dark:border-[#1C3E63]/70 rounded-2xl p-5 shadow-xs">
                             <h3 className="font-bold text-sm text-[#0E2038] dark:text-white uppercase tracking-wider mb-3">

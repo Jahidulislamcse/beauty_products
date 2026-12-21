@@ -7,6 +7,7 @@ use App\Models\Admin;
 use App\Models\Order;
 use App\Models\OrderStatusHistory;
 use App\Models\User;
+use App\Services\Courier\CourierManagerService;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Carbon;
 
@@ -90,6 +91,21 @@ class OrderService
     public function updateOrderStatus(Order $order, string $newStatus, ?string $adminNotes = null, User|Admin|null $adminUser = null): Order
     {
         $this->updateOrderStatusAction->execute($order, $newStatus, $adminNotes, $adminUser);
+
+        $freshOrder = $order->fresh();
+
+        // Auto-dispatch to configured courier when order transitions to Confirmed
+        if ($newStatus === Order::STATUS_CONFIRMED && empty($freshOrder->courier_consignment_id)) {
+            try {
+                $courierManager = app(CourierManagerService::class);
+                $config = $courierManager->getConfig();
+                if (!empty($config['courier_auto_dispatch_on_confirm'])) {
+                    $courierManager->dispatchOrder($freshOrder, null, $adminUser);
+                }
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        }
 
         return $this->getOrderDetails($order->fresh());
     }

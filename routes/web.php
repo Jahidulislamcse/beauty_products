@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CouponController;
+use App\Http\Controllers\Admin\CourierController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HomepageBentoController;
 use App\Http\Controllers\Admin\InventoryController;
@@ -223,6 +224,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
         Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status');
         Route::patch('/orders/{order}/payment', [OrderController::class, 'updatePayment'])->name('orders.payment');
+        Route::post('/orders/{order}/courier-dispatch', [OrderController::class, 'dispatchCourier'])->name('orders.courier-dispatch');
+        Route::post('/orders/{order}/courier-sync', [OrderController::class, 'syncCourierStatus'])->name('orders.courier-sync');
         Route::get('/orders/{order}/invoice', [OrderController::class, 'invoice'])->name('orders.invoice');
         Route::get('/invoices', fn () => redirect()->route('admin.orders.index'))->name('invoices.index');
 
@@ -258,6 +261,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('/pixels', [PixelTrackingController::class, 'update'])->name('pixels.update');
         Route::post('/pixels/update', [PixelTrackingController::class, 'update']);
         Route::post('/pixels/test-capi', [PixelTrackingController::class, 'testCapi'])->name('pixels.test-capi');
+
+        // Automatic Courier Integration (Steadfast & Pathao)
+        Route::get('/courier', [CourierController::class, 'index'])->name('courier.index');
+        Route::post('/courier', [CourierController::class, 'update'])->name('courier.update');
+        Route::post('/courier/update', [CourierController::class, 'update']);
+        Route::post('/courier/test-steadfast', [CourierController::class, 'testSteadfast'])->name('courier.test-steadfast');
+        Route::post('/courier/test-pathao', [CourierController::class, 'testPathao'])->name('courier.test-pathao');
 
         // Staff & Role-Based Access Control (Super Admin Exclusive)
         Route::middleware('role:super_admin')->group(function () {
