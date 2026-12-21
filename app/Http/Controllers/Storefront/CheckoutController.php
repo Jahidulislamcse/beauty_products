@@ -8,6 +8,7 @@ use App\Http\Requests\Storefront\CheckoutRequest;
 use App\Models\Order;
 use App\Services\Settings\SettingService;
 use App\Services\Storefront\CartService;
+use App\Services\Storefront\OrderCooldownService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -17,7 +18,8 @@ class CheckoutController extends Controller
 {
     public function __construct(
         protected CartService $cartService,
-        protected SettingService $settingService
+        protected SettingService $settingService,
+        protected OrderCooldownService $orderCooldownService
     ) {}
 
     /**
@@ -25,6 +27,7 @@ class CheckoutController extends Controller
      */
     public function index(Request $request): Response|RedirectResponse
     {
+        $this->orderCooldownService->getOrCreateDeviceToken($request);
         $cart = $this->cartService->getCartForRequest($request);
 
         // Redirect to shop if cart has no line items
@@ -76,11 +79,15 @@ class CheckoutController extends Controller
      */
     public function store(CheckoutRequest $request, CreateOrderAction $createOrderAction): RedirectResponse
     {
+        $validated = $request->validated();
+        $this->orderCooldownService->ensureEligible($request, $validated, $request->user());
+        $trackingPayload = $this->orderCooldownService->buildOrderTrackingPayload($request, $validated);
+
         $cart = $this->cartService->getCartForRequest($request);
 
         $order = $createOrderAction->execute(
             $cart,
-            $request->validated(),
+            array_merge($validated, $trackingPayload),
             $request->user()
         );
 

@@ -126,6 +126,11 @@ class CreateOrderAction
                 'currency' => (string) $this->settingService->get('default_currency_code', 'BDT'),
                 'customer_notes' => !empty($payload['customer_notes']) ? trim($payload['customer_notes']) : null,
                 'admin_notes' => null,
+                'ip_address' => $payload['ip_address'] ?? null,
+                'normalized_phone' => $payload['normalized_phone'] ?? null,
+                'address_hash' => $payload['address_hash'] ?? null,
+                'device_token' => $payload['device_token'] ?? null,
+                'user_agent' => $payload['user_agent'] ?? null,
             ]);
 
             // 9. Create Order Items & Decrement Inventory Atomically

@@ -82,6 +82,15 @@ export default function Checkout({
                     <div className="row g-4 g-xl-5">
                         {/* Left Column: Checkout Delivery & Payment Form */}
                         <div className="col-lg-7">
+                            {(errors.order_limit || errors.stock || errors.cart) && (
+                                <div className="alert alert-danger rounded-4 border-0 shadow-xs mb-4 d-flex align-items-start gap-2.5 p-3" role="alert">
+                                    <i className="ri-error-warning-fill font-size-18 mt-0.5 flex-shrink-0" />
+                                    <div className="font-size-13 fw-medium">
+                                        {errors.order_limit || errors.stock || errors.cart}
+                                    </div>
+                                </div>
+                            )}
+
                             <form onSubmit={handleSubmit} id="checkout-form">
                                 
                                 {/* 1. Contact & Customer Information */}
