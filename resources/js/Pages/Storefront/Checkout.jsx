@@ -140,23 +140,6 @@ export default function Checkout({
                                                 <div className="invalid-feedback font-size-12">{errors.customer_phone}</div>
                                             )}
                                         </div>
-
-                                        <div className="col-12">
-                                            <label className="form-label font-size-12 fw-bold text-uppercase text-muted">
-                                                Email Address <span className="text-muted fw-normal font-size-11">(Optional - for digital invoice & tracking)</span>
-                                            </label>
-                                            <input
-                                                type="email"
-                                                name="customer_email"
-                                                value={data.customer_email}
-                                                onChange={(e) => setData('customer_email', e.target.value)}
-                                                className={`form-control rounded-3 font-size-14 py-2.5 ${errors.customer_email ? 'is-invalid' : ''}`}
-                                                placeholder="you@domain.com"
-                                            />
-                                            {errors.customer_email && (
-                                                <div className="invalid-feedback font-size-12">{errors.customer_email}</div>
-                                            )}
-                                        </div>
                                     </div>
                                 </div>
 
