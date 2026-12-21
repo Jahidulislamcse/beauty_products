@@ -157,6 +157,17 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
                     </Button>
                 </div>
 
+                {Object.keys(errors).length > 0 && (
+                    <div className="bg-red-500/10 border border-red-500/40 rounded-xl p-4 text-xs text-red-300 space-y-1">
+                        <div className="font-bold text-red-200 uppercase tracking-wider">Please fix the following errors:</div>
+                        <ul className="list-disc list-inside space-y-0.5">
+                            {Object.entries(errors).map(([field, msg]) => (
+                                <li key={field}>{msg}</li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
                 {/* Core Settings */}
                 <div className="bg-navy-900/80 border border-gold-500/20 rounded-xl p-6 space-y-5">
                     <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2 border-b border-slate-800 pb-3">
