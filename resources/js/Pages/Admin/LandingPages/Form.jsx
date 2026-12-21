@@ -1,10 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import Button from '@/Components/Common/Button';
 import FormInput from '@/Components/Common/FormInput';
-import FormSelect from '@/Components/Common/FormSelect';
-import { ArrowLeft, Save, Plus, Trash2, Image as ImageIcon, Sparkles } from 'lucide-react';
+import { ArrowLeft, Save, Plus, Trash2, Image as ImageIcon, Sparkles, ChevronDown, Search } from 'lucide-react';
 
 const COLOR_PRESETS = [
     { label: 'Orange', value: '#ea580c' },
@@ -18,6 +17,19 @@ const COLOR_PRESETS = [
 export default function LandingPageForm({ landingPage = null, products = [] }) {
     const isEditing = Boolean(landingPage && landingPage.id);
     const [heroPreview, setHeroPreview] = useState(landingPage?.hero_image_url || null);
+    const [productDropdownOpen, setProductDropdownOpen] = useState(false);
+    const [productSearch, setProductSearch] = useState('');
+    const productPickerRef = useRef(null);
+
+    useEffect(() => {
+        const handleClickOutside = (e) => {
+            if (productPickerRef.current && !productPickerRef.current.contains(e.target)) {
+                setProductDropdownOpen(false);
+            }
+        };
+        document.addEventListener('mousedown', handleClickOutside);
+        return () => document.removeEventListener('mousedown', handleClickOutside);
+    }, []);
 
     const { data, setData, post, processing, errors } = useForm({
         product_id: landingPage?.product_id ? String(landingPage.product_id) : '',
@@ -102,10 +114,19 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
         }
     };
 
-    const productOptions = [
-        { label: '-- Select Product --', value: '' },
-        ...products.map((p) => ({ label: `${p.name} (${p.sku})`, value: String(p.id) })),
-    ];
+    const getProductThumb = (p) =>
+        p?.primary_image_url ||
+        p?.primary_image?.image_url ||
+        p?.images?.[0]?.image_url ||
+        p?.images?.[0]?.image_path ||
+        '/storefront/img/product/1.jpg';
+
+    const selectedProduct = products.find((p) => String(p.id) === String(data.product_id)) || null;
+    const filteredProducts = products.filter((p) => {
+        const q = productSearch.trim().toLowerCase();
+        if (!q) return true;
+        return (p.name || '').toLowerCase().includes(q) || (p.sku || '').toLowerCase().includes(q);
+    });
 
     return (
         <AdminLayout title={isEditing ? `Edit Landing Page: ${landingPage.title}` : 'Create Landing Page'}>
@@ -144,14 +165,92 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
                     </h3>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <FormSelect
-                            label="Target Product"
-                            required
-                            value={data.product_id}
-                            onChange={(e) => handleProductChange(e.target.value)}
-                            options={productOptions}
-                            error={errors.product_id}
-                        />
+                        <div className="relative" ref={productPickerRef}>
+                            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+                                Target Product <span className="text-red-400">*</span>
+                            </label>
+                            <button
+                                type="button"
+                                onClick={() => setProductDropdownOpen((prev) => !prev)}
+                                className="w-full flex items-center justify-between gap-2 bg-navy-950 border border-slate-700/80 hover:border-gold-500/50 rounded-lg px-3 py-2 text-left text-sm text-slate-200"
+                            >
+                                {selectedProduct ? (
+                                    <div className="flex items-center gap-2.5 min-w-0">
+                                        <img
+                                            src={getProductThumb(selectedProduct)}
+                                            alt={selectedProduct.name}
+                                            className="w-7 h-7 rounded object-cover border border-slate-700 flex-shrink-0"
+                                        />
+                                        <div className="min-w-0">
+                                            <div className="text-xs font-semibold text-slate-100 truncate">{selectedProduct.name}</div>
+                                            <div className="text-[10px] text-slate-400">SKU: {selectedProduct.sku}</div>
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <span className="text-slate-400 text-xs">Select a product with image...</span>
+                                )}
+                                <ChevronDown className="w-4 h-4 text-slate-400 flex-shrink-0" />
+                            </button>
+
+                            {errors.product_id && (
+                                <p className="text-xs text-red-400 mt-1">{errors.product_id}</p>
+                            )}
+
+                            {productDropdownOpen && (
+                                <div className="absolute left-0 right-0 mt-1.5 bg-navy-950 border border-gold-500/30 rounded-xl shadow-2xl z-30 overflow-hidden">
+                                    <div className="p-2 border-b border-slate-800 flex items-center gap-2">
+                                        <Search className="w-3.5 h-3.5 text-slate-400" />
+                                        <input
+                                            type="text"
+                                            value={productSearch}
+                                            onChange={(e) => setProductSearch(e.target.value)}
+                                            placeholder="Search product by name or SKU..."
+                                            className="w-full bg-transparent text-xs text-slate-200 focus:outline-none"
+                                        />
+                                    </div>
+                                    <div className="max-h-64 overflow-y-auto divide-y divide-slate-800/60">
+                                        {filteredProducts.length === 0 ? (
+                                            <div className="p-4 text-center text-xs text-slate-500">No products found.</div>
+                                        ) : (
+                                            filteredProducts.map((p) => {
+                                                const price = p.sale_price && Number(p.sale_price) < Number(p.base_price)
+                                                    ? p.sale_price
+                                                    : p.base_price;
+                                                const isActive = String(p.id) === String(data.product_id);
+                                                return (
+                                                    <button
+                                                        key={p.id}
+                                                        type="button"
+                                                        onClick={() => {
+                                                            handleProductChange(String(p.id));
+                                                            setProductDropdownOpen(false);
+                                                        }}
+                                                        className={`w-full flex items-center justify-between gap-3 px-3 py-2 text-left hover:bg-navy-900 transition-colors ${
+                                                            isActive ? 'bg-gold-500/10' : ''
+                                                        }`}
+                                                    >
+                                                        <div className="flex items-center gap-2.5 min-w-0">
+                                                            <img
+                                                                src={getProductThumb(p)}
+                                                                alt={p.name}
+                                                                className="w-9 h-9 rounded-lg object-cover border border-slate-700 flex-shrink-0"
+                                                            />
+                                                            <div className="min-w-0">
+                                                                <div className="text-xs font-semibold text-slate-100 truncate">{p.name}</div>
+                                                                <div className="text-[10px] text-slate-400">SKU: {p.sku}</div>
+                                                            </div>
+                                                        </div>
+                                                        <span className="text-xs font-bold text-gold-400 flex-shrink-0">
+                                                            ৳{Number(price || 0).toLocaleString()}
+                                                        </span>
+                                                    </button>
+                                                );
+                                            })
+                                        )}
+                                    </div>
+                                </div>
+                            )}
+                        </div>
                         <FormInput
                             label="Headline Title"
                             required
