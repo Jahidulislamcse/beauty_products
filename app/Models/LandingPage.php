@@ -56,6 +56,6 @@ class LandingPage extends Model
             return null;
         }
 
-        return UrlSanitizer::normalizePublicUrl($this->hero_image_path);
+        return UrlSanitizer::sanitize($this->hero_image_path);
     }
 }
