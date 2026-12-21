@@ -15,6 +15,7 @@ class LandingPage extends Model
         'product_id',
         'title',
         'slug',
+        'template',
         'accent_color',
         'hero_image_path',
         'package_heading',

@@ -3,7 +3,8 @@ import { Head, Link, useForm } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
 import Button from '@/Components/Common/Button';
 import FormInput from '@/Components/Common/FormInput';
-import { ArrowLeft, Save, Plus, Trash2, Image as ImageIcon, Sparkles, ChevronDown, Search } from 'lucide-react';
+import LandingPageTemplate from '@/Components/Storefront/LandingPageTemplate';
+import { ArrowLeft, Save, Plus, Trash2, Image as ImageIcon, Sparkles, ChevronDown, Search, Eye, EyeOff, Monitor, Smartphone, LayoutTemplate } from 'lucide-react';
 
 const COLOR_PRESETS = [
     { label: 'Orange', value: '#ea580c' },
@@ -19,6 +20,8 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
     const [heroPreview, setHeroPreview] = useState(landingPage?.hero_image_url || null);
     const [productDropdownOpen, setProductDropdownOpen] = useState(false);
     const [productSearch, setProductSearch] = useState('');
+    const [showPreview, setShowPreview] = useState(true);
+    const [previewMode, setPreviewMode] = useState('mobile');
     const productPickerRef = useRef(null);
 
     useEffect(() => {
@@ -35,6 +38,7 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
         product_id: landingPage?.product_id ? String(landingPage.product_id) : '',
         title: landingPage?.title || '',
         slug: landingPage?.slug || '',
+        template: landingPage?.template || 'classic',
         accent_color: landingPage?.accent_color || '#ea580c',
         hero_image: null,
         package_heading: landingPage?.package_heading || 'পণ্য বাছুন',
@@ -128,11 +132,19 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
         return (p.name || '').toLowerCase().includes(q) || (p.sku || '').toLowerCase().includes(q);
     });
 
+    const previewLandingPage = {
+        ...data,
+        hero_image_url: heroPreview || (selectedProduct ? getProductThumb(selectedProduct) : null),
+        product: selectedProduct
+            ? { ...selectedProduct, primary_image_url: getProductThumb(selectedProduct) }
+            : { name: data.title || 'Sample Product', base_price: 590, primary_image_url: '/storefront/img/product/1.jpg' },
+    };
+
     return (
         <AdminLayout title={isEditing ? `Edit Landing Page: ${landingPage.title}` : 'Create Landing Page'}>
             <Head title={isEditing ? 'Edit Landing Page - Admin' : 'Create Landing Page - Admin'} />
 
-            <form onSubmit={handleSubmit} className="space-y-6 max-w-5xl">
+            <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Sticky Top Bar */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-navy-900/80 border border-gold-500/20 p-4 rounded-xl sticky top-4 z-20 backdrop-blur-md">
                     <div className="flex items-center gap-3">
@@ -152,10 +164,23 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
                         </div>
                     </div>
 
-                    <Button type="submit" variant="primary" icon={Save} disabled={processing}>
-                        {processing ? 'Saving...' : 'Save Landing Page'}
-                    </Button>
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                        <button
+                            type="button"
+                            onClick={() => setShowPreview((v) => !v)}
+                            className="px-3 py-2 rounded-lg bg-navy-950 border border-slate-700 text-xs font-semibold text-slate-200 hover:border-gold-500/60 flex items-center gap-1.5"
+                        >
+                            {showPreview ? <EyeOff className="w-3.5 h-3.5 text-gold-400" /> : <Eye className="w-3.5 h-3.5 text-gold-400" />}
+                            {showPreview ? 'Hide Preview' : 'Show Live Preview'}
+                        </button>
+                        <Button type="submit" variant="primary" icon={Save} disabled={processing}>
+                            {processing ? 'Saving...' : 'Save Landing Page'}
+                        </Button>
+                    </div>
                 </div>
+
+                <div className={showPreview ? 'grid grid-cols-1 xl:grid-cols-12 gap-6 items-start' : 'max-w-5xl space-y-6'}>
+                <div className={showPreview ? 'xl:col-span-7 space-y-6' : 'space-y-6'}>
 
                 {Object.keys(errors).length > 0 && (
                     <div className="bg-red-500/10 border border-red-500/40 rounded-xl p-4 text-xs text-red-300 space-y-1">
@@ -174,6 +199,52 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
                         <Sparkles className="w-4 h-4 text-gold-400" />
                         Core Setup &amp; Theme
                     </h3>
+
+                    {/* Template / Design Selector */}
+                    <div>
+                        <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                            <LayoutTemplate className="w-3.5 h-3.5 text-gold-400" />
+                            Landing Page Design
+                        </label>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            {[
+                                {
+                                    id: 'classic',
+                                    name: 'Classic Conversion',
+                                    desc: 'Bright pill header, hero image, radio package list & sticky checkout card.',
+                                },
+                                {
+                                    id: 'modern',
+                                    name: 'Modern Editorial',
+                                    desc: 'Dark gradient hero split, modern feature cards, avatar reviews & accent-framed form.',
+                                },
+                            ].map((tpl) => {
+                                const active = (data.template || 'classic') === tpl.id;
+                                return (
+                                    <button
+                                        key={tpl.id}
+                                        type="button"
+                                        onClick={() => setData('template', tpl.id)}
+                                        className={`text-left p-3.5 rounded-xl border transition-all ${
+                                            active
+                                                ? 'bg-gold-500/10 border-gold-500 ring-1 ring-gold-500/40'
+                                                : 'bg-navy-950/80 border-slate-700/80 hover:border-slate-500'
+                                        }`}
+                                    >
+                                        <div className="flex items-center justify-between gap-2 mb-1">
+                                            <span className="text-xs font-bold text-slate-100">{tpl.name}</span>
+                                            {active && (
+                                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gold-500 text-navy-950">
+                                                    Selected
+                                                </span>
+                                            )}
+                                        </div>
+                                        <p className="text-[11px] text-slate-400 leading-snug">{tpl.desc}</p>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="relative" ref={productPickerRef}>
@@ -576,6 +647,57 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
                             onChange={(e) => setData('cta_text', e.target.value)}
                         />
                     </div>
+                </div>
+                </div>
+
+                {/* Live Preview Column */}
+                {showPreview && (
+                    <div className="xl:col-span-5 xl:sticky xl:top-24 space-y-3">
+                        <div className="bg-navy-900/90 border border-gold-500/20 rounded-xl p-3 flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                                <Eye className="w-4 h-4 text-gold-400" />
+                                <span className="text-xs font-bold text-slate-200 uppercase tracking-wider">
+                                    Live Preview ({data.template === 'modern' ? 'Modern' : 'Classic'})
+                                </span>
+                            </div>
+                            <div className="flex items-center gap-1 bg-navy-950 p-1 rounded-lg border border-slate-800">
+                                <button
+                                    type="button"
+                                    onClick={() => setPreviewMode('mobile')}
+                                    className={`px-2.5 py-1 rounded text-[11px] font-semibold flex items-center gap-1 ${
+                                        previewMode === 'mobile' ? 'bg-gold-500 text-navy-950' : 'text-slate-400 hover:text-slate-200'
+                                    }`}
+                                >
+                                    <Smartphone className="w-3 h-3" /> Mobile
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setPreviewMode('desktop')}
+                                    className={`px-2.5 py-1 rounded text-[11px] font-semibold flex items-center gap-1 ${
+                                        previewMode === 'desktop' ? 'bg-gold-500 text-navy-950' : 'text-slate-400 hover:text-slate-200'
+                                    }`}
+                                >
+                                    <Monitor className="w-3 h-3" /> Desktop
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="bg-slate-950 border border-slate-800 rounded-2xl p-3 overflow-hidden">
+                            <div
+                                className={`mx-auto rounded-xl overflow-y-auto bg-white shadow-xl border border-slate-700/60 ${
+                                    previewMode === 'mobile' ? 'max-w-[390px]' : 'w-full'
+                                }`}
+                                style={{ maxHeight: '78vh' }}
+                            >
+                                <LandingPageTemplate
+                                    landingPage={previewLandingPage}
+                                    isPreview={true}
+                                    previewMode={previewMode}
+                                />
+                            </div>
+                        </div>
+                    </div>
+                )}
                 </div>
             </form>
         </AdminLayout>

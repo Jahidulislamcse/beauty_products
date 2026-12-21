@@ -119,6 +119,7 @@ class LandingPageController extends Controller
             'product_id' => ['required', 'exists:products,id'],
             'title' => ['required', 'string', 'max:255'],
             'slug' => ['nullable', 'string', 'max:255'],
+            'template' => ['nullable', 'string', 'in:classic,modern'],
             'accent_color' => ['nullable', 'string', 'max:20'],
             'hero_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,webp', 'max:4096'],
             'package_heading' => ['nullable', 'string', 'max:255'],
@@ -146,6 +147,7 @@ class LandingPageController extends Controller
 
         unset($validated['hero_image']);
 
+        $validated['template'] = $validated['template'] ?: 'classic';
         $validated['accent_color'] = $validated['accent_color'] ?: '#ea580c';
         $validated['package_heading'] = $validated['package_heading'] ?: 'পণ্য বাছুন';
         $validated['form_title'] = $validated['form_title'] ?: 'নিচের ফর্মটি পূরণ করে অর্ডার করুন';
