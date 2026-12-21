@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\CourierController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\HomepageBentoController;
 use App\Http\Controllers\Admin\InventoryController;
+use App\Http\Controllers\Admin\LandingPageController as AdminLandingPageController;
 use App\Http\Controllers\Admin\NotificationController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\PixelTrackingController;
@@ -25,6 +26,7 @@ use Inertia\Inertia;
 use App\Http\Controllers\Storefront\CartController;
 use App\Http\Controllers\Storefront\CheckoutController;
 use App\Http\Controllers\Storefront\HomeController;
+use App\Http\Controllers\Storefront\LandingPageController as StorefrontLandingPageController;
 use App\Http\Controllers\Storefront\OrderTrackingController;
 use App\Http\Controllers\Storefront\PageController;
 use App\Http\Controllers\Storefront\ProductDetailController;
@@ -47,6 +49,8 @@ Route::get('/storage/{path}', [StorageFileController::class, 'show'])
 |--------------------------------------------------------------------------
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/lp/{slug}', [StorefrontLandingPageController::class, 'show'])->name('landing.show');
+Route::post('/lp/{slug}/order', [StorefrontLandingPageController::class, 'checkout'])->middleware('throttle:10,1')->name('landing.order');
 Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 Route::get('/products/{slug}', [ProductDetailController::class, 'show'])->name('products.show');
 Route::get('/api/search', [ShopController::class, 'search'])->name('shop.search');
@@ -250,6 +254,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/homepage-bento', [HomepageBentoController::class, 'index'])->name('homepage-bento.index');
         Route::post('/homepage-bento/{slot}', [HomepageBentoController::class, 'update'])->name('homepage-bento.update');
         Route::patch('/homepage-bento/{slot}/toggle-active', [HomepageBentoController::class, 'toggleActive'])->name('homepage-bento.toggle-active');
+
+        // Single-Product Direct Checkout Landing Pages (/lp/{slug})
+        Route::get('/landing-pages', [AdminLandingPageController::class, 'index'])->name('landing-pages.index');
+        Route::get('/landing-pages/create', [AdminLandingPageController::class, 'create'])->name('landing-pages.create');
+        Route::post('/landing-pages', [AdminLandingPageController::class, 'store'])->name('landing-pages.store');
+        Route::get('/landing-pages/{landingPage}/edit', [AdminLandingPageController::class, 'edit'])->name('landing-pages.edit');
+        Route::post('/landing-pages/{landingPage}', [AdminLandingPageController::class, 'update'])->name('landing-pages.update');
+        Route::patch('/landing-pages/{landingPage}/toggle-active', [AdminLandingPageController::class, 'toggleActive'])->name('landing-pages.toggle-active');
+        Route::delete('/landing-pages/{landingPage}', [AdminLandingPageController::class, 'destroy'])->name('landing-pages.destroy');
 
         // Dynamic System Settings & CMS Identity
         Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');

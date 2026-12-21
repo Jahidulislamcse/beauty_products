@@ -382,6 +382,7 @@ export default function AdminLayout({ title = '', children }) {
                 { name: 'Products Catalog', href: '/admin/products', icon: Package, current: isItemActive('/admin/products') },
                 { name: 'Banners & Sliders', href: '/admin/banners', icon: ImageIcon, current: isItemActive('/admin/banners') },
                 { name: 'Bento Mosaic Grid', href: '/admin/homepage-bento', icon: LayoutGrid, current: isItemActive('/admin/homepage-bento') },
+                { name: 'Landing Pages', href: '/admin/landing-pages', icon: Sparkles, current: isItemActive('/admin/landing-pages') },
                 { name: 'Variant Matrix', href: '/admin/variants', icon: Boxes, current: isItemActive('/admin/variants') },
             ],
         },

@@ -1,0 +1,473 @@
+import React, { useState } from 'react';
+import { Head, Link, useForm } from '@inertiajs/react';
+import AdminLayout from '@/Layouts/AdminLayout';
+import Button from '@/Components/Common/Button';
+import FormInput from '@/Components/Common/FormInput';
+import FormSelect from '@/Components/Common/FormSelect';
+import { ArrowLeft, Save, Plus, Trash2, Image as ImageIcon, Sparkles } from 'lucide-react';
+
+const COLOR_PRESETS = [
+    { label: 'Orange', value: '#ea580c' },
+    { label: 'Magenta', value: '#ec4899' },
+    { label: 'Emerald', value: '#0b8253' },
+    { label: 'Royal Dark', value: '#111111' },
+    { label: 'Violet', value: '#7c3aed' },
+    { label: 'Crimson', value: '#be123c' },
+];
+
+export default function LandingPageForm({ landingPage = null, products = [] }) {
+    const isEditing = Boolean(landingPage && landingPage.id);
+    const [heroPreview, setHeroPreview] = useState(landingPage?.hero_image_url || null);
+
+    const { data, setData, post, processing, errors } = useForm({
+        product_id: landingPage?.product_id ? String(landingPage.product_id) : '',
+        title: landingPage?.title || '',
+        slug: landingPage?.slug || '',
+        accent_color: landingPage?.accent_color || '#ea580c',
+        hero_image: null,
+        package_heading: landingPage?.package_heading || 'পণ্য বাছুন',
+        packages: Array.isArray(landingPage?.packages) && landingPage.packages.length > 0
+            ? landingPage.packages
+            : [
+                { label: '1 পিস প্যাক', quantity: 1, price: '', badge: '', free_delivery: false },
+                { label: '2 পিস কম্বো প্যাক', quantity: 2, price: '', badge: 'ফ্রি ডেলিভারি', free_delivery: true },
+            ],
+        why_heading: landingPage?.why_heading || '',
+        why_points: Array.isArray(landingPage?.why_points) && landingPage.why_points.length > 0
+            ? landingPage.why_points
+            : [{ text: '' }],
+        how_to_use_heading: landingPage?.how_to_use_heading || 'ব্যবহারবিধি',
+        how_to_use_steps: Array.isArray(landingPage?.how_to_use_steps) && landingPage.how_to_use_steps.length > 0
+            ? landingPage.how_to_use_steps
+            : [{ text: '' }],
+        reviews: Array.isArray(landingPage?.reviews) ? landingPage.reviews : [],
+        form_title: landingPage?.form_title || 'নিচের ফর্মটি পূরণ করে অর্ডার করুন',
+        form_subtitle: landingPage?.form_subtitle || 'পণ্য পেয়ে টাকা দিন - ক্যাশ অন ডেলিভারি',
+        cta_text: landingPage?.cta_text || 'অর্ডার করুন',
+        is_active: landingPage ? Boolean(landingPage.is_active) : true,
+    });
+
+    const handleProductChange = (prodId) => {
+        const selected = products.find((p) => String(p.id) === String(prodId));
+        setData((prev) => {
+            const next = { ...prev, product_id: prodId };
+            if (selected && !prev.title) {
+                next.title = selected.name;
+                next.slug = selected.name.toLowerCase().trim().replace(/[^\w\s-]/g, '').replace(/[\s_-]+/g, '-');
+                next.why_heading = `কেন ${selected.name}?`;
+            }
+            if (selected && prev.packages.length > 0 && !prev.packages[0].price) {
+                const unitPrice = Number(selected.sale_price || selected.base_price || 0);
+                next.packages = prev.packages.map((pkg, i) => ({
+                    ...pkg,
+                    price: pkg.price || (i === 0 ? unitPrice : Math.round(unitPrice * pkg.quantity * 0.9)),
+                }));
+            }
+            return next;
+        });
+    };
+
+    const handleHeroImage = (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        setData('hero_image', file);
+        setHeroPreview(URL.createObjectURL(file));
+    };
+
+    const addPackage = () => {
+        setData('packages', [
+            ...data.packages,
+            { label: '', quantity: 1, price: '', badge: '', free_delivery: false },
+        ]);
+    };
+
+    const updatePackage = (idx, key, val) => {
+        const next = [...data.packages];
+        next[idx] = { ...next[idx], [key]: val };
+        setData('packages', next);
+    };
+
+    const removePackage = (idx) => {
+        const next = [...data.packages];
+        next.splice(idx, 1);
+        setData('packages', next);
+    };
+
+    const handleSubmit = (e) => {
+        e.preventDefault();
+        if (isEditing) {
+            post(`/admin/landing-pages/${landingPage.id}`, { forceFormData: true });
+        } else {
+            post('/admin/landing-pages', { forceFormData: true });
+        }
+    };
+
+    const productOptions = [
+        { label: '-- Select Product --', value: '' },
+        ...products.map((p) => ({ label: `${p.name} (${p.sku})`, value: String(p.id) })),
+    ];
+
+    return (
+        <AdminLayout title={isEditing ? `Edit Landing Page: ${landingPage.title}` : 'Create Landing Page'}>
+            <Head title={isEditing ? 'Edit Landing Page - Admin' : 'Create Landing Page - Admin'} />
+
+            <form onSubmit={handleSubmit} className="space-y-6 max-w-5xl">
+                {/* Sticky Top Bar */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-navy-900/80 border border-gold-500/20 p-4 rounded-xl sticky top-4 z-20 backdrop-blur-md">
+                    <div className="flex items-center gap-3">
+                        <Link
+                            href="/admin/landing-pages"
+                            className="p-2 rounded-lg text-slate-400 hover:text-slate-200 bg-navy-950 border border-slate-700/80"
+                        >
+                            <ArrowLeft className="w-4 h-4" />
+                        </Link>
+                        <div>
+                            <h2 className="text-base font-bold text-slate-100">
+                                {isEditing ? landingPage.title : 'New Single-Product Landing Page'}
+                            </h2>
+                            <p className="text-xs text-slate-400 font-mono">
+                                Public URL: /lp/{data.slug || 'your-slug'}
+                            </p>
+                        </div>
+                    </div>
+
+                    <Button type="submit" variant="primary" icon={Save} disabled={processing}>
+                        {processing ? 'Saving...' : 'Save Landing Page'}
+                    </Button>
+                </div>
+
+                {/* Core Settings */}
+                <div className="bg-navy-900/80 border border-gold-500/20 rounded-xl p-6 space-y-5">
+                    <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2 border-b border-slate-800 pb-3">
+                        <Sparkles className="w-4 h-4 text-gold-400" />
+                        Core Setup &amp; Theme
+                    </h3>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <FormSelect
+                            label="Target Product"
+                            required
+                            value={data.product_id}
+                            onChange={(e) => handleProductChange(e.target.value)}
+                            options={productOptions}
+                            error={errors.product_id}
+                        />
+                        <FormInput
+                            label="Headline Title"
+                            required
+                            value={data.title}
+                            onChange={(e) => setData('title', e.target.value)}
+                            error={errors.title}
+                            placeholder="e.g. Fumira Skin Care Cream"
+                        />
+                        <FormInput
+                            label="URL Slug (/lp/...)"
+                            value={data.slug}
+                            onChange={(e) => setData('slug', e.target.value)}
+                            error={errors.slug}
+                            placeholder="skin-care-cream"
+                        />
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+                                Accent Theme Color
+                            </label>
+                            <div className="flex flex-wrap items-center gap-2">
+                                {COLOR_PRESETS.map((c) => (
+                                    <button
+                                        key={c.value}
+                                        type="button"
+                                        onClick={() => setData('accent_color', c.value)}
+                                        className={`w-7 h-7 rounded-full border-2 transition-transform ${
+                                            data.accent_color === c.value ? 'border-white scale-110' : 'border-transparent'
+                                        }`}
+                                        style={{ backgroundColor: c.value }}
+                                        title={c.label}
+                                    />
+                                ))}
+                                <input
+                                    type="color"
+                                    value={data.accent_color}
+                                    onChange={(e) => setData('accent_color', e.target.value)}
+                                    className="w-9 h-8 rounded bg-transparent border border-slate-700 cursor-pointer"
+                                />
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Hero Image Upload */}
+                    <div>
+                        <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                            Hero Banner Image (Optional — defaults to product image)
+                        </label>
+                        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+                            {heroPreview && (
+                                <img
+                                    src={heroPreview}
+                                    alt="Hero preview"
+                                    className="w-40 h-24 object-cover rounded-lg border border-slate-700"
+                                />
+                            )}
+                            <label className="cursor-pointer px-4 py-2.5 rounded-lg bg-navy-950 border border-dashed border-slate-700 hover:border-gold-500/60 text-xs text-slate-300 flex items-center gap-2">
+                                <ImageIcon className="w-4 h-4 text-gold-400" />
+                                <span>Upload Hero Banner</span>
+                                <input type="file" accept="image/*" onChange={handleHeroImage} className="hidden" />
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Packages Builder */}
+                <div className="bg-navy-900/80 border border-gold-500/20 rounded-xl p-6 space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+                        <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider">
+                            Packages / Offers (পণ্য বাছুন)
+                        </h3>
+                        <Button type="button" size="sm" variant="secondary" icon={Plus} onClick={addPackage}>
+                            Add Package
+                        </Button>
+                    </div>
+
+                    <FormInput
+                        label="Package Section Pill Label"
+                        value={data.package_heading}
+                        onChange={(e) => setData('package_heading', e.target.value)}
+                    />
+
+                    <div className="space-y-3">
+                        {data.packages.map((pkg, idx) => (
+                            <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end p-4 rounded-xl bg-navy-950 border border-slate-800">
+                                <div className="sm:col-span-4">
+                                    <FormInput
+                                        label="Package Title"
+                                        required
+                                        value={pkg.label}
+                                        onChange={(e) => updatePackage(idx, 'label', e.target.value)}
+                                        placeholder="e.g. 2 পিস স্ট্রেচ মার্ক রিমুভাল ক্রিম"
+                                    />
+                                </div>
+                                <div className="sm:col-span-2">
+                                    <FormInput
+                                        label="Qty"
+                                        type="number"
+                                        min="1"
+                                        required
+                                        value={pkg.quantity}
+                                        onChange={(e) => updatePackage(idx, 'quantity', parseInt(e.target.value, 10) || 1)}
+                                    />
+                                </div>
+                                <div className="sm:col-span-2">
+                                    <FormInput
+                                        label="Price (৳)"
+                                        type="number"
+                                        min="0"
+                                        required
+                                        value={pkg.price}
+                                        onChange={(e) => updatePackage(idx, 'price', e.target.value)}
+                                    />
+                                </div>
+                                <div className="sm:col-span-2">
+                                    <FormInput
+                                        label="Ribbon Badge"
+                                        value={pkg.badge || ''}
+                                        onChange={(e) => updatePackage(idx, 'badge', e.target.value)}
+                                        placeholder="ফ্রি ডেলিভারি"
+                                    />
+                                </div>
+                                <div className="sm:col-span-2 flex items-center justify-between gap-2 pb-1">
+                                    <label className="flex items-center gap-1.5 text-[11px] text-emerald-400 cursor-pointer">
+                                        <input
+                                            type="checkbox"
+                                            checked={Boolean(pkg.free_delivery)}
+                                            onChange={(e) => updatePackage(idx, 'free_delivery', e.target.checked)}
+                                            className="rounded border-slate-600"
+                                        />
+                                        Free Delivery
+                                    </label>
+                                    {data.packages.length > 1 && (
+                                        <button
+                                            type="button"
+                                            onClick={() => removePackage(idx)}
+                                            className="p-1.5 rounded-lg text-red-400 hover:bg-navy-800"
+                                        >
+                                            <Trash2 className="w-4 h-4" />
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Why Choose & How To Use */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="bg-navy-900/80 border border-gold-500/20 rounded-xl p-6 space-y-4">
+                        <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <h3 className="text-sm font-bold text-slate-200 uppercase">Why Choose Section</h3>
+                            <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                icon={Plus}
+                                onClick={() => setData('why_points', [...data.why_points, { text: '' }])}
+                            >
+                                Add
+                            </Button>
+                        </div>
+                        <FormInput
+                            label="Heading"
+                            value={data.why_heading}
+                            onChange={(e) => setData('why_heading', e.target.value)}
+                            placeholder="কেন এই পণ্যটি ব্যবহার করবেন?"
+                        />
+                        {data.why_points.map((pt, idx) => (
+                            <div key={idx} className="flex items-center gap-2">
+                                <input
+                                    type="text"
+                                    value={pt.text}
+                                    onChange={(e) => {
+                                        const next = [...data.why_points];
+                                        next[idx] = { text: e.target.value };
+                                        setData('why_points', next);
+                                    }}
+                                    placeholder={`Feature point ${idx + 1}`}
+                                    className="w-full bg-navy-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        const next = [...data.why_points];
+                                        next.splice(idx, 1);
+                                        setData('why_points', next);
+                                    }}
+                                    className="p-2 text-red-400"
+                                >
+                                    <Trash2 className="w-4 h-4" />
+                                </button>
+                            </div>
+                        ))}
+                    </div>
+
+                    <div className="bg-navy-900/80 border border-gold-500/20 rounded-xl p-6 space-y-4">
+                        <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                            <h3 className="text-sm font-bold text-slate-200 uppercase">How To Use Steps</h3>
+                            <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                icon={Plus}
+                                onClick={() => setData('how_to_use_steps', [...data.how_to_use_steps, { text: '' }])}
+                            >
+                                Add
+                            </Button>
+                        </div>
+                        <FormInput
+                            label="Heading"
+                            value={data.how_to_use_heading}
+                            onChange={(e) => setData('how_to_use_heading', e.target.value)}
+                            placeholder="ব্যবহারবিধি"
+                        />
+                        {data.how_to_use_steps.map((st, idx) => (
+                            <div key={idx} className="flex items-center gap-2">
+                                <span className="text-xs font-bold text-gold-400 w-5">{idx + 1}.</span>
+                                <input
+                                    type="text"
+                                    value={st.text}
+                                    onChange={(e) => {
+                                        const next = [...data.how_to_use_steps];
+                                        next[idx] = { text: e.target.value };
+                                        setData('how_to_use_steps', next);
+                                    }}
+                                    placeholder={`Step ${idx + 1}`}
+                                    className="w-full bg-navy-950 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        const next = [...data.how_to_use_steps];
+                                        next.splice(idx, 1);
+                                        setData('how_to_use_steps', next);
+                                    }}
+                                    className="p-2 text-red-400"
+                                >
+                                    <Trash2 className="w-4 h-4" />
+                                </button>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Reviews & Checkout Form Labels */}
+                <div className="bg-navy-900/80 border border-gold-500/20 rounded-xl p-6 space-y-5">
+                    <div className="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <h3 className="text-sm font-bold text-slate-200 uppercase">Customer Reviews (Optional)</h3>
+                        <Button
+                            type="button"
+                            size="sm"
+                            variant="outline"
+                            icon={Plus}
+                            onClick={() => setData('reviews', [...data.reviews, { name: '', rating: 5, comment: '' }])}
+                        >
+                            Add Review
+                        </Button>
+                    </div>
+
+                    {data.reviews.map((rev, idx) => (
+                        <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center p-3 rounded-lg bg-navy-950 border border-slate-800">
+                            <input
+                                type="text"
+                                value={rev.name}
+                                onChange={(e) => {
+                                    const next = [...data.reviews];
+                                    next[idx] = { ...next[idx], name: e.target.value };
+                                    setData('reviews', next);
+                                }}
+                                placeholder="Customer Name"
+                                className="sm:col-span-3 bg-navy-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200"
+                            />
+                            <input
+                                type="text"
+                                value={rev.comment}
+                                onChange={(e) => {
+                                    const next = [...data.reviews];
+                                    next[idx] = { ...next[idx], comment: e.target.value };
+                                    setData('reviews', next);
+                                }}
+                                placeholder="Review text"
+                                className="sm:col-span-8 bg-navy-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-slate-200"
+                            />
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    const next = [...data.reviews];
+                                    next.splice(idx, 1);
+                                    setData('reviews', next);
+                                }}
+                                className="sm:col-span-1 p-2 text-red-400 justify-self-end"
+                            >
+                                <Trash2 className="w-4 h-4" />
+                            </button>
+                        </div>
+                    ))}
+
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-3 border-t border-slate-800">
+                        <FormInput
+                            label="Order Form Title"
+                            value={data.form_title}
+                            onChange={(e) => setData('form_title', e.target.value)}
+                        />
+                        <FormInput
+                            label="Order Form Subtitle"
+                            value={data.form_subtitle}
+                            onChange={(e) => setData('form_subtitle', e.target.value)}
+                        />
+                        <FormInput
+                            label="Order Button Text"
+                            value={data.cta_text}
+                            onChange={(e) => setData('cta_text', e.target.value)}
+                        />
+                    </div>
+                </div>
+            </form>
+        </AdminLayout>
+    );
+}
