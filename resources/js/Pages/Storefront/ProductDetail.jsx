@@ -599,6 +599,74 @@ export default function ProductDetail({
                                             currencySymbol={currencySymbol}
                                         />
 
+                                        {/* Quantity Bundle Tier Cards (1 Unit, 2 Units, 3 Units...) */}
+                                        {Array.isArray(product.quantity_tiers) && product.quantity_tiers.length > 0 && (
+                                            <div className="oubd-qty-tiers my-3">
+                                                {/* 1 Unit Regular Price Option */}
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setQuantity(1)}
+                                                    className={`oubd-qty-tier-card ${quantity === 1 ? 'active' : ''}`}
+                                                >
+                                                    <div className="d-flex align-items-center gap-2.5">
+                                                        <span className="oubd-qty-radio" />
+                                                        <span className="fw-semibold font-size-14 text-dark">1 Unit</span>
+                                                        <span className="oubd-qty-save-badge regular">Regular Price</span>
+                                                    </div>
+                                                    <div className="text-end">
+                                                        <div className="fw-bold font-size-15 text-dark">
+                                                            {currencySymbol}{Number(currentPrice).toLocaleString()}
+                                                        </div>
+                                                    </div>
+                                                </button>
+
+                                                {/* Admin-Configured Pack Tiers */}
+                                                {product.quantity_tiers.map((tier, idx) => {
+                                                    const tierQty = parseInt(tier.quantity, 10) || 2;
+                                                    const tierPrice = parseFloat(tier.price || 0) + (adjustment * tierQty);
+                                                    const regularTotal = currentPrice * tierQty;
+                                                    const savings = regularTotal > tierPrice ? Math.round(regularTotal - tierPrice) : 0;
+                                                    const isSelected = quantity === tierQty;
+                                                    const isDisabled = !isOutOfStock && tierQty > currentStock;
+
+                                                    return (
+                                                        <button
+                                                            key={idx}
+                                                            type="button"
+                                                            disabled={isDisabled}
+                                                            onClick={() => setQuantity(tierQty)}
+                                                            className={`oubd-qty-tier-card ${isSelected ? 'active' : ''}`}
+                                                        >
+                                                            {tier.badge && (
+                                                                <span className="oubd-qty-ribbon">{tier.badge}</span>
+                                                            )}
+                                                            <div className="d-flex align-items-center gap-2.5 flex-wrap">
+                                                                <span className="oubd-qty-radio" />
+                                                                <span className="fw-semibold font-size-14 text-dark">
+                                                                    {tierQty} Units
+                                                                </span>
+                                                                {savings > 0 && (
+                                                                    <span className="oubd-qty-save-badge">
+                                                                        Save {currencySymbol}{savings.toLocaleString()}
+                                                                    </span>
+                                                                )}
+                                                            </div>
+                                                            <div className="text-end">
+                                                                <div className="fw-bold font-size-15 text-dark">
+                                                                    {currencySymbol}{Number(tierPrice).toLocaleString()}
+                                                                </div>
+                                                                {regularTotal > tierPrice && (
+                                                                    <div className="font-size-12 text-muted text-decoration-line-through">
+                                                                        {currencySymbol}{Number(regularTotal).toLocaleString()}
+                                                                    </div>
+                                                                )}
+                                                            </div>
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        )}
+
                                         {/* Best Combo Associated Products (above Add To Cart) */}
                                         <FrequentlyBoughtTogether
                                             mainProduct={product}

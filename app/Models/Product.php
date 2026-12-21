@@ -27,6 +27,7 @@ class Product extends Model
         'base_price',
         'sale_price',
         'cost_price',
+        'quantity_tiers',
         'stock_quantity',
         'low_stock_threshold',
         'is_active',
@@ -48,12 +49,29 @@ class Product extends Model
             'base_price' => 'float',
             'sale_price' => 'float',
             'cost_price' => 'float',
+            'quantity_tiers' => 'array',
             'stock_quantity' => 'integer',
             'low_stock_threshold' => 'integer',
             'is_active' => 'boolean',
             'is_featured' => 'boolean',
             'is_new_arrival' => 'boolean',
         ];
+    }
+
+    public function getTierPriceForQuantity(int $quantity): ?float
+    {
+        $tiers = $this->quantity_tiers;
+        if (!is_array($tiers) || empty($tiers) || $quantity <= 1) {
+            return null;
+        }
+
+        foreach ($tiers as $tier) {
+            if ((int) ($tier['quantity'] ?? 0) === $quantity && isset($tier['price'])) {
+                return max(0.0, (float) $tier['price']);
+            }
+        }
+
+        return null;
     }
 
     /**

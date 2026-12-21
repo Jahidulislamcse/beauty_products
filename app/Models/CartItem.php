@@ -63,6 +63,17 @@ class CartItem extends Model
      */
     public function getUnitPriceAttribute(): float
     {
+        $qty = max(1, (int) $this->quantity);
+        if ($this->product) {
+            $tierTotal = $this->product->getTierPriceForQuantity($qty);
+            if ($tierTotal !== null) {
+                $variantAdj = ($this->product_variant_id && $this->variant)
+                    ? (float) ($this->variant->price_adjustment ?? 0.00)
+                    : 0.00;
+                return max(0.00, round(($tierTotal / $qty) + $variantAdj, 2));
+            }
+        }
+
         $base = 0.00;
         if ($this->product) {
             $base = (float) ($this->product->sale_price ?: $this->product->base_price);
@@ -80,6 +91,17 @@ class CartItem extends Model
      */
     public function getLineTotalAttribute(): float
     {
+        $qty = max(1, (int) $this->quantity);
+        if ($this->product) {
+            $tierTotal = $this->product->getTierPriceForQuantity($qty);
+            if ($tierTotal !== null) {
+                $variantAdj = ($this->product_variant_id && $this->variant)
+                    ? (float) ($this->variant->price_adjustment ?? 0.00)
+                    : 0.00;
+                return max(0.00, $tierTotal + ($variantAdj * $qty));
+            }
+        }
+
         return (float) ($this->unit_price * $this->quantity);
     }
 

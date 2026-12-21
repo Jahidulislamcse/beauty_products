@@ -94,6 +94,7 @@ class ProductService
             }
 
             $productData = array_diff_key($data, array_flip(['images', 'variants', 'removed_image_ids', 'combo_product_ids']));
+            $productData['quantity_tiers'] = $this->normalizeQuantityTiers($data['quantity_tiers'] ?? []);
             $product = Product::create($productData);
 
             // Handle primary & gallery images
@@ -126,6 +127,9 @@ class ProductService
             }
 
             $productData = array_diff_key($data, array_flip(['images', 'variants', 'removed_image_ids', 'combo_product_ids']));
+            if (array_key_exists('quantity_tiers', $data)) {
+                $productData['quantity_tiers'] = $this->normalizeQuantityTiers($data['quantity_tiers'] ?? []);
+            }
             $product->update($productData);
 
             if (!empty($data['removed_image_ids'])) {
@@ -207,6 +211,27 @@ class ProductService
                 ]);
             }
         }
+    }
+
+    /**
+     * Normalize & sort quantity bundle tiers by quantity ascending.
+     */
+    protected function normalizeQuantityTiers(array $tiers): array
+    {
+        $normalized = [];
+        foreach ($tiers as $tier) {
+            $qty = (int) ($tier['quantity'] ?? 0);
+            if ($qty < 2 || !isset($tier['price'])) {
+                continue;
+            }
+            $normalized[$qty] = [
+                'quantity' => $qty,
+                'price' => round(max(0, (float) $tier['price']), 2),
+                'badge' => trim((string) ($tier['badge'] ?? '')),
+            ];
+        }
+        ksort($normalized);
+        return array_values($normalized);
     }
 
     /**

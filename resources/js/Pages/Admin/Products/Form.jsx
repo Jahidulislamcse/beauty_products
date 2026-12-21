@@ -51,6 +51,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
         base_price: product?.base_price ?? '',
         sale_price: product?.sale_price ?? '',
         cost_price: product?.cost_price ?? '',
+        quantity_tiers: Array.isArray(product?.quantity_tiers) ? product.quantity_tiers : [],
         stock_quantity: product?.stock_quantity ?? 0,
         low_stock_threshold: product?.low_stock_threshold ?? 5,
         is_active: product ? Boolean(product.is_active) : true,
@@ -141,6 +142,32 @@ export default function ProductForm({ product = null, categories = [], brands = 
         const updated = [...data.variants];
         updated.splice(index, 1);
         setData('variants', updated);
+    };
+
+    const addQuantityTier = () => {
+        const existingQtys = (data.quantity_tiers || []).map((t) => Number(t.quantity) || 0);
+        const nextQty = existingQtys.length > 0 ? Math.max(...existingQtys) + 1 : 2;
+        const unitPrice = parseFloat(data.sale_price || data.base_price || 0);
+        setData('quantity_tiers', [
+            ...(data.quantity_tiers || []),
+            {
+                quantity: nextQty,
+                price: unitPrice > 0 ? Math.round(unitPrice * nextQty * 0.9) : '',
+                badge: nextQty === 2 ? 'Most popular' : 'Best Value',
+            },
+        ]);
+    };
+
+    const updateQuantityTier = (index, field, value) => {
+        const updated = [...(data.quantity_tiers || [])];
+        updated[index] = { ...updated[index], [field]: value };
+        setData('quantity_tiers', updated);
+    };
+
+    const removeQuantityTier = (index) => {
+        const updated = [...(data.quantity_tiers || [])];
+        updated.splice(index, 1);
+        setData('quantity_tiers', updated);
     };
 
     const handleSubmit = (e) => {
@@ -408,6 +435,93 @@ export default function ProductForm({ product = null, categories = [], brands = 
                                 error={errors.cost_price}
                                 placeholder="Internal cost for margin tracking"
                             />
+                        </div>
+
+                        {/* Quantity Bundle / Tier Pricing */}
+                        <div className="pt-4 border-t border-slate-800 space-y-4">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                <div>
+                                    <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                                        <Layers className="w-4 h-4 text-gold-400" />
+                                        Quantity Bundle Pricing (e.g. 2 Units, 3 Units)
+                                    </h3>
+                                    <p className="text-xs text-slate-400 mt-1">
+                                        Offer discounted pack prices when customers buy 2 or more units (shows as selectable bundle cards on the product page).
+                                    </p>
+                                </div>
+                                <Button
+                                    type="button"
+                                    size="sm"
+                                    variant="secondary"
+                                    icon={Plus}
+                                    onClick={addQuantityTier}
+                                >
+                                    Add Pack Tier
+                                </Button>
+                            </div>
+
+                            {(data.quantity_tiers || []).length > 0 && (
+                                <div className="space-y-3">
+                                    {data.quantity_tiers.map((tier, idx) => {
+                                        const unitPrice = parseFloat(data.sale_price || data.base_price || 0);
+                                        const regularTotal = unitPrice * (parseInt(tier.quantity, 10) || 0);
+                                        const tierPrice = parseFloat(tier.price || 0);
+                                        const savings = regularTotal > tierPrice ? regularTotal - tierPrice : 0;
+
+                                        return (
+                                            <div
+                                                key={idx}
+                                                className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end p-4 rounded-xl bg-navy-950 border border-slate-800"
+                                            >
+                                                <div className="sm:col-span-3">
+                                                    <FormInput
+                                                        label="Units (Qty)"
+                                                        type="number"
+                                                        min="2"
+                                                        required
+                                                        value={tier.quantity}
+                                                        onChange={(e) => updateQuantityTier(idx, 'quantity', parseInt(e.target.value, 10) || 2)}
+                                                    />
+                                                </div>
+                                                <div className="sm:col-span-3">
+                                                    <FormInput
+                                                        label="Pack Total Price"
+                                                        type="number"
+                                                        step="0.01"
+                                                        min="0"
+                                                        required
+                                                        value={tier.price}
+                                                        onChange={(e) => updateQuantityTier(idx, 'price', e.target.value)}
+                                                    />
+                                                </div>
+                                                <div className="sm:col-span-4">
+                                                    <FormInput
+                                                        label="Ribbon Badge (Optional)"
+                                                        value={tier.badge || ''}
+                                                        onChange={(e) => updateQuantityTier(idx, 'badge', e.target.value)}
+                                                        placeholder="e.g. Most popular, Best Value"
+                                                    />
+                                                </div>
+                                                <div className="sm:col-span-2 flex items-center justify-between sm:justify-end gap-2 pb-1">
+                                                    {savings > 0 && (
+                                                        <span className="text-[11px] font-semibold text-emerald-400">
+                                                            Save ৳{Math.round(savings).toLocaleString()}
+                                                        </span>
+                                                    )}
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => removeQuantityTier(idx)}
+                                                        className="p-2 rounded-lg text-red-400 hover:bg-navy-800 transition-colors"
+                                                        title="Remove Tier"
+                                                    >
+                                                        <Trash2 className="w-4 h-4" />
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        );
+                                    })}
+                                </div>
+                            )}
                         </div>
 
                         <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2 border-b border-slate-800 pb-3 pt-4">
