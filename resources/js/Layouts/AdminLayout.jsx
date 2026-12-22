@@ -28,7 +28,8 @@ import {
     AlertTriangle,
     ChevronDown,
     User,
-    Activity
+    Activity,
+    Clock
 } from 'lucide-react';
 import ToastContainer from '@/Components/Common/ToastContainer';
 import Badge from '@/Components/Common/Badge';
@@ -414,6 +415,7 @@ export default function AdminLayout({ title = '', children }) {
                         ? `${liveAlerts.pending_orders_count} new`
                         : null
                 },
+                { name: 'Abandoned Checkouts', href: '/admin/abandoned-checkouts', icon: Clock, current: isItemActive('/admin/abandoned-checkouts') },
                 { name: 'Invoices & Thermal', href: '/admin/invoices', icon: FileText, current: isItemActive('/admin/invoices') || currentPath.includes('/invoice') },
                 { name: 'Coupons & Promos', href: '/admin/coupons', icon: Ticket, current: isItemActive('/admin/coupons') },
             ],

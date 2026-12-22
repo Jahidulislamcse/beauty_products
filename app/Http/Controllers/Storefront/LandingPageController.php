@@ -194,6 +194,8 @@ class LandingPageController extends Controller
             return $order;
         });
 
+        AbandonedCheckoutController::markRecovered($request, $order);
+
         try {
             app(\App\Services\Tracking\MetaConversionsService::class)->sendPurchaseEvent($order, $request);
         } catch (\Throwable $e) {

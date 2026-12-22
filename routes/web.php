@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AbandonedCheckoutController as AdminAbandonedCheckoutController;
 use App\Http\Controllers\Admin\Auth\AdminAuthController;
 use App\Http\Controllers\Admin\BannerController;
 use App\Http\Controllers\Admin\BrandController;
@@ -23,6 +24,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+use App\Http\Controllers\Storefront\AbandonedCheckoutController as StorefrontAbandonedCheckoutController;
 use App\Http\Controllers\Storefront\CartController;
 use App\Http\Controllers\Storefront\CheckoutController;
 use App\Http\Controllers\Storefront\HomeController;
@@ -51,6 +53,7 @@ Route::get('/storage/{path}', [StorageFileController::class, 'show'])
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/lp/{slug}', [StorefrontLandingPageController::class, 'show'])->name('landing.show');
 Route::post('/lp/{slug}/order', [StorefrontLandingPageController::class, 'checkout'])->middleware('throttle:10,1')->name('landing.order');
+Route::post('/abandoned-checkout/capture', [StorefrontAbandonedCheckoutController::class, 'capture'])->middleware('throttle:30,1')->name('abandoned-checkout.capture');
 Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 Route::get('/products/{slug}', [ProductDetailController::class, 'show'])->name('products.show');
 Route::get('/api/search', [ShopController::class, 'search'])->name('shop.search');
@@ -225,6 +228,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Phase 14: Orders & Fulfillment Management
         Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+        Route::get('/abandoned-checkouts', [AdminAbandonedCheckoutController::class, 'index'])->name('abandoned-checkouts.index');
+        Route::patch('/abandoned-checkouts/{abandonedCheckout}/note', [AdminAbandonedCheckoutController::class, 'updateNote'])->name('abandoned-checkouts.note');
+        Route::post('/abandoned-checkouts/{abandonedCheckout}/create-order', [AdminAbandonedCheckoutController::class, 'createOrder'])->name('abandoned-checkouts.create-order');
+        Route::patch('/abandoned-checkouts/{abandonedCheckout}/recover', [AdminAbandonedCheckoutController::class, 'markRecovered'])->name('abandoned-checkouts.recover');
+        Route::delete('/abandoned-checkouts/{abandonedCheckout}', [AdminAbandonedCheckoutController::class, 'destroy'])->name('abandoned-checkouts.destroy');
+        Route::delete('/abandoned-checkouts-clear-recovered', [AdminAbandonedCheckoutController::class, 'clearRecovered'])->name('abandoned-checkouts.clear-recovered');
+        Route::delete('/abandoned-checkouts-clear-all', [AdminAbandonedCheckoutController::class, 'clearAll'])->name('abandoned-checkouts.clear-all');
         Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
         Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.status');
         Route::patch('/orders/{order}/payment', [OrderController::class, 'updatePayment'])->name('orders.payment');

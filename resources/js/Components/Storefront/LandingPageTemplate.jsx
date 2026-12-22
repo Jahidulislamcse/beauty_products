@@ -144,6 +144,59 @@ export default function LandingPageTemplate({
             : parseFloat(shippingConfig?.outside_charge ?? 130);
     const grandTotal = pkgPrice + shippingFee;
 
+    // Auto-capture abandoned landing page checkout as visitor types
+    useEffect(() => {
+        if (isPreview) return;
+        const name = (formData?.customer_name || '').trim();
+        const phone = (formData?.customer_phone || '').trim();
+        if (!name && !phone) return;
+
+        const timer = setTimeout(() => {
+            const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+            const qty = Math.max(1, parseInt(activePkg?.quantity || 1, 10));
+            fetch('/abandoned-checkout/capture', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': token,
+                },
+                body: JSON.stringify({
+                    source: 'landing_page',
+                    landing_page_id: landingPage?.id || null,
+                    customer_name: name,
+                    customer_phone: phone,
+                    shipping_address: (formData?.shipping_address || '').trim(),
+                    delivery_zone: deliveryZone,
+                    items: [
+                        {
+                            product_id: product?.id || null,
+                            product_variant_id: null,
+                            product_name: activePkg?.label || product?.name || 'Landing Page Item',
+                            product_sku: product?.sku || '',
+                            unit_price: Number((pkgPrice / qty).toFixed(2)),
+                            quantity: qty,
+                            line_total: pkgPrice,
+                            image_path: heroImg,
+                        },
+                    ],
+                    subtotal: pkgPrice,
+                    shipping_charge: shippingFee,
+                    total_amount: grandTotal,
+                }),
+            }).catch(() => {});
+        }, 900);
+
+        return () => clearTimeout(timer);
+    }, [
+        isPreview,
+        formData?.customer_name,
+        formData?.customer_phone,
+        formData?.shipping_address,
+        deliveryZone,
+        safePkgIndex,
+    ]);
+
     const whyPoints = Array.isArray(landingPage?.why_points)
         ? landingPage.why_points.filter((p) => p?.text && String(p.text).trim() !== '')
         : [];

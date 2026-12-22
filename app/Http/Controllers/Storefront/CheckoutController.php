@@ -91,6 +91,8 @@ class CheckoutController extends Controller
             $request->user()
         );
 
+        AbandonedCheckoutController::markRecovered($request, $order);
+
         try {
             app(\App\Services\Tracking\MetaConversionsService::class)->sendPurchaseEvent($order, $request);
         } catch (\Throwable $e) {

@@ -52,6 +52,35 @@ export default function Checkout({
         }
     }, []);
 
+    // Auto-capture abandoned checkout details as visitor types
+    useEffect(() => {
+        const name = (data.customer_name || '').trim();
+        const phone = (data.customer_phone || '').trim();
+        if (!name && !phone) return;
+        if (!cart?.items?.length) return;
+
+        const timer = setTimeout(() => {
+            const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || '';
+            fetch('/abandoned-checkout/capture', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'X-CSRF-TOKEN': token,
+                },
+                body: JSON.stringify({
+                    source: 'checkout',
+                    customer_name: name,
+                    customer_phone: phone,
+                    shipping_address: (data.shipping_address || '').trim(),
+                    delivery_zone: data.delivery_zone || 'inside_dhaka',
+                }),
+            }).catch(() => {});
+        }, 900);
+
+        return () => clearTimeout(timer);
+    }, [data.customer_name, data.customer_phone, data.shipping_address, data.delivery_zone]);
+
     const handleSubmit = (e) => {
         e.preventDefault();
         post('/checkout');
