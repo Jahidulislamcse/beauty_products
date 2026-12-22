@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Storefront;
 
 use App\Models\Order;
+use App\Rules\BangladeshPhoneRule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class CheckoutRequest extends FormRequest
@@ -26,7 +27,7 @@ class CheckoutRequest extends FormRequest
 
         return [
             'customer_name' => ['required', 'string', 'min:2', 'max:100'],
-            'customer_phone' => ['required', 'string', 'min:10', 'max:20'],
+            'customer_phone' => ['required', 'string', new BangladeshPhoneRule()],
             'customer_email' => ['nullable', 'email', 'max:150'],
             'shipping_address' => ['required', 'string', 'min:5', 'max:1000'],
             'delivery_zone' => ['required', 'string', 'in:inside_dhaka,outside_dhaka'],

@@ -81,8 +81,20 @@ export default function Checkout({
         return () => clearTimeout(timer);
     }, [data.customer_name, data.customer_phone, data.shipping_address, data.delivery_zone]);
 
+    const [phoneClientError, setPhoneClientError] = useState('');
+
+    const isValidBdPhone = (val) => {
+        const cleaned = String(val || '').replace(/[\s\-()]+/g, '');
+        return /^(?:\+?88)?01[3-9]\d{8}$/.test(cleaned);
+    };
+
     const handleSubmit = (e) => {
         e.preventDefault();
+        if (!isValidBdPhone(data.customer_phone)) {
+            setPhoneClientError('Please enter a valid 11-digit Bangladeshi mobile number (e.g. 01612152443, 8801612152443, or +8801612152443).');
+            return;
+        }
+        setPhoneClientError('');
         post('/checkout');
     };
 
@@ -160,13 +172,16 @@ export default function Checkout({
                                                 type="tel"
                                                 name="customer_phone"
                                                 value={data.customer_phone}
-                                                onChange={(e) => setData('customer_phone', e.target.value)}
-                                                className={`form-control rounded-3 font-size-14 py-2.5 ${errors.customer_phone ? 'is-invalid' : ''}`}
-                                                placeholder="017XXXXXXXX"
+                                                onChange={(e) => {
+                                                    setData('customer_phone', e.target.value);
+                                                    if (phoneClientError) setPhoneClientError('');
+                                                }}
+                                                className={`form-control rounded-3 font-size-14 py-2.5 ${(errors.customer_phone || phoneClientError) ? 'is-invalid' : ''}`}
+                                                placeholder="01XXXXXXXXX / +8801XXXXXXXXX"
                                                 required
                                             />
-                                            {errors.customer_phone && (
-                                                <div className="invalid-feedback font-size-12">{errors.customer_phone}</div>
+                                            {(phoneClientError || errors.customer_phone) && (
+                                                <div className="invalid-feedback font-size-12">{phoneClientError || errors.customer_phone}</div>
                                             )}
                                         </div>
                                     </div>

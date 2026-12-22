@@ -8,6 +8,7 @@ use App\Models\LandingPage;
 use App\Models\Order;
 use App\Models\OrderItem;
 use App\Models\OrderStatusHistory;
+use App\Rules\BangladeshPhoneRule;
 use App\Services\Settings\SettingService;
 use App\Services\Storefront\OrderCooldownService;
 use Illuminate\Http\RedirectResponse;
@@ -60,7 +61,7 @@ class LandingPageController extends Controller
 
         $validated = $request->validate([
             'customer_name' => ['required', 'string', 'min:2', 'max:100'],
-            'customer_phone' => ['required', 'string', 'min:10', 'max:20'],
+            'customer_phone' => ['required', 'string', new BangladeshPhoneRule(banglaMessage: true)],
             'shipping_address' => ['required', 'string', 'min:5', 'max:1000'],
             'delivery_zone' => ['nullable', 'string', 'in:inside_dhaka,outside_dhaka'],
             'package_index' => ['required', 'integer', 'min:0'],

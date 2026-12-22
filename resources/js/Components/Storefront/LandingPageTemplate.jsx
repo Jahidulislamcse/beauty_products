@@ -207,9 +207,21 @@ export default function LandingPageTemplate({
         ? landingPage.reviews.filter((r) => (r?.name && String(r.name).trim() !== '') || (r?.comment && String(r.comment).trim() !== ''))
         : [];
 
+    const [phoneClientError, setPhoneClientError] = useState('');
+
+    const isValidBdPhone = (val) => {
+        const cleaned = String(val || '').replace(/[\s\-()]+/g, '');
+        return /^(?:\+?88)?01[3-9]\d{8}$/.test(cleaned);
+    };
+
     const handleFormSubmit = (e) => {
         e.preventDefault();
         if (!isPreview && onSubmit) {
+            if (!isValidBdPhone(formData?.customer_phone)) {
+                setPhoneClientError('সঠিক ১১ ডিজিটের বাংলাদেশি মোবাইল নম্বর দিন (যেমন: 01612152443, 8801612152443 বা +8801612152443)।');
+                return;
+            }
+            setPhoneClientError('');
             onSubmit(e, activePkg, grandTotal);
         }
     };
@@ -360,13 +372,16 @@ export default function LandingPageTemplate({
                         type="tel"
                         required={!isPreview}
                         value={formData?.customer_phone ?? ''}
-                        onChange={(e) => setFormData?.('customer_phone', e.target.value)}
+                        onChange={(e) => {
+                            setFormData?.('customer_phone', e.target.value);
+                            if (phoneClientError) setPhoneClientError('');
+                        }}
                         readOnly={isPreview}
                         placeholder="মোবাইল নম্বর (01XXXXXXXXX) *"
-                        className={`lp-input ${errors?.customer_phone ? 'lp-input-err' : ''}`}
+                        className={`lp-input ${(errors?.customer_phone || phoneClientError) ? 'lp-input-err' : ''}`}
                     />
-                    {errors?.customer_phone && (
-                        <div style={{ color: '#dc2626', fontSize: '12px', marginTop: '4px' }}>{errors.customer_phone}</div>
+                    {(phoneClientError || errors?.customer_phone) && (
+                        <div style={{ color: '#dc2626', fontSize: '12px', marginTop: '4px' }}>{phoneClientError || errors.customer_phone}</div>
                     )}
                 </div>
 
