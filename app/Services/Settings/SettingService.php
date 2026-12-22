@@ -28,6 +28,8 @@ class SettingService
         'storefront_btn_primary_hover' => '#be123c',
         'storefront_btn_primary_text' => '#ffffff',
         'storefront_btn_secondary_bg' => '#7c3aed',
+        'storefront_btn_radius' => 'rounded',
+        'storefront_btn_gradient' => false,
 
         // 2. Store & Contact Details
         'support_phone' => '+880 1700-000000',

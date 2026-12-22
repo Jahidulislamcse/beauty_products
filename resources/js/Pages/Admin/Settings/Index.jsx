@@ -53,6 +53,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
 
     const [isProductDropdownOpen, setIsProductDropdownOpen] = useState(false);
     const [productSearchTerm, setProductSearchTerm] = useState('');
+    const [hoveredPreviewBtn, setHoveredPreviewBtn] = useState(null);
     const productDropdownRef = useRef(null);
 
     useEffect(() => {
@@ -88,6 +89,8 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
         storefront_btn_primary_hover: settings.storefront_btn_primary_hover || '#be123c',
         storefront_btn_primary_text: settings.storefront_btn_primary_text || '#ffffff',
         storefront_btn_secondary_bg: settings.storefront_btn_secondary_bg || '#7c3aed',
+        storefront_btn_radius: settings.storefront_btn_radius || 'rounded',
+        storefront_btn_gradient: parseBoolean(settings.storefront_btn_gradient, false),
 
         // Contact & Store Information
         support_phone: settings.support_phone || '',
@@ -237,6 +240,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
 
     const tabs = [
         { id: 'general', label: 'General & Identity', icon: Globe, count: null },
+        { id: 'theme', label: 'Theme & Colors', icon: Palette, count: null },
         { id: 'contact', label: 'Store & Contact', icon: Phone, count: null },
         { id: 'commerce', label: 'Currency & Commerce', icon: Coins, count: null },
         { id: 'shipping', label: 'Shipping & Delivery', icon: Truck, count: null },
@@ -530,127 +534,6 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                         </div>
                                     </div>
                                 </div>
-
-                                {/* Storefront Button Colors (Cosmetics Theme) */}
-                                <div className="bg-white dark:bg-[#0E2038] border border-slate-200 dark:border-[#1C3E63]/70 rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
-                                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-[#1C3E63]/60">
-                                        <div className="flex items-center gap-2.5">
-                                            <Palette className="w-5 h-5 text-[#D4AF37]" />
-                                            <div>
-                                                <h3 className="text-base font-extrabold text-[#0E2038] dark:text-white">
-                                                    Storefront Button Colors
-                                                </h3>
-                                                <p className="text-[11px] text-slate-500 dark:text-[#8EB0CF]">
-                                                    Customize visitor-side action buttons (Order Now, Add to Cart, Checkout, Shop, View All).
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    {/* Quick Cosmetics Presets */}
-                                    <div className="space-y-1.5">
-                                        <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-[#BACDE3]">
-                                            Quick Cosmetics Palettes
-                                        </label>
-                                        <div className="flex flex-wrap gap-2">
-                                            {[
-                                                { name: 'Rose Berry', primary: '#e11d48', hover: '#be123c', text: '#ffffff', secondary: '#7c3aed' },
-                                                { name: 'Blush Pink', primary: '#ec4899', hover: '#db2777', text: '#ffffff', secondary: '#9333ea' },
-                                                { name: 'Coral Peach', primary: '#f97316', hover: '#ea580c', text: '#ffffff', secondary: '#e11d48' },
-                                                { name: 'Botanical Green', primary: '#059669', hover: '#047857', text: '#ffffff', secondary: '#0d9488' },
-                                                { name: 'Luxury Plum', primary: '#7c3aed', hover: '#6d28d9', text: '#ffffff', secondary: '#db2777' },
-                                            ].map((preset) => (
-                                                <button
-                                                    key={preset.name}
-                                                    type="button"
-                                                    onClick={() => {
-                                                        setData((prev) => ({
-                                                            ...prev,
-                                                            storefront_btn_primary_bg: preset.primary,
-                                                            storefront_btn_primary_hover: preset.hover,
-                                                            storefront_btn_primary_text: preset.text,
-                                                            storefront_btn_secondary_bg: preset.secondary,
-                                                        }));
-                                                    }}
-                                                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#1C3E63] bg-[#F4F7FB] dark:bg-[#071324] text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#D4AF37] transition cursor-pointer"
-                                                >
-                                                    <span className="w-3.5 h-3.5 rounded-full" style={{ backgroundColor: preset.primary }} />
-                                                    <span className="w-3.5 h-3.5 rounded-full -ml-1" style={{ backgroundColor: preset.secondary }} />
-                                                    <span>{preset.name}</span>
-                                                </button>
-                                            ))}
-                                        </div>
-                                    </div>
-
-                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                                        {[
-                                            { key: 'storefront_btn_primary_bg', label: 'Primary Button' },
-                                            { key: 'storefront_btn_primary_hover', label: 'Primary Hover' },
-                                            { key: 'storefront_btn_primary_text', label: 'Button Text' },
-                                            { key: 'storefront_btn_secondary_bg', label: 'Secondary / Outline' },
-                                        ].map((item) => (
-                                            <div key={item.key} className="space-y-1.5">
-                                                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-[#BACDE3]">
-                                                    {item.label}
-                                                </label>
-                                                <div className="flex items-center gap-2 p-2 rounded-xl bg-[#F4F7FB] dark:bg-[#071324] border border-slate-200 dark:border-[#1C3E63]">
-                                                    <input
-                                                        type="color"
-                                                        value={data[item.key]}
-                                                        onChange={(e) => setData(item.key, e.target.value)}
-                                                        className="w-8 h-8 rounded-lg border-0 bg-transparent cursor-pointer"
-                                                    />
-                                                    <input
-                                                        type="text"
-                                                        value={data[item.key]}
-                                                        onChange={(e) => setData(item.key, e.target.value)}
-                                                        className="w-full bg-transparent text-xs font-mono font-semibold text-slate-800 dark:text-slate-100 focus:outline-none"
-                                                    />
-                                                </div>
-                                                {errors[item.key] && <p className="text-xs text-rose-500">{errors[item.key]}</p>}
-                                            </div>
-                                        ))}
-                                    </div>
-
-                                    {/* Live Visitor Button Preview */}
-                                    <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-2">
-                                        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                                            Live Visitor Button Preview
-                                        </div>
-                                        <div className="flex flex-wrap items-center gap-3">
-                                            <button
-                                                type="button"
-                                                style={{
-                                                    backgroundColor: data.storefront_btn_primary_bg,
-                                                    color: data.storefront_btn_primary_text,
-                                                }}
-                                                className="px-4 py-2 rounded-lg text-xs font-bold shadow-xs"
-                                            >
-                                                Order Now / Place Order
-                                            </button>
-                                            <button
-                                                type="button"
-                                                style={{
-                                                    borderColor: data.storefront_btn_secondary_bg,
-                                                    color: data.storefront_btn_secondary_bg,
-                                                }}
-                                                className="px-4 py-2 rounded-lg text-xs font-bold border-2 bg-white"
-                                            >
-                                                Add To Cart / View All
-                                            </button>
-                                            <button
-                                                type="button"
-                                                style={{
-                                                    backgroundColor: data.storefront_btn_secondary_bg,
-                                                    color: '#ffffff',
-                                                }}
-                                                className="px-4 py-2 rounded-lg text-xs font-bold shadow-xs"
-                                            >
-                                                Promo / Support CTA
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
 
                             {/* Sidebar Info Card */}
@@ -672,7 +555,321 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                         </div>
                     )}
 
-                    {/* TAB 2: Store & Contact Information */}
+                    {/* TAB 2: Storefront Theme & Button Colors */}
+                    {activeTab === 'theme' && (() => {
+                        const previewRadius =
+                            data.storefront_btn_radius === 'pill'
+                                ? '9999px'
+                                : data.storefront_btn_radius === 'sharp'
+                                    ? '4px'
+                                    : '10px';
+                        const previewPrimaryBg = data.storefront_btn_gradient
+                            ? `linear-gradient(135deg, ${data.storefront_btn_primary_bg} 0%, ${data.storefront_btn_secondary_bg} 100%)`
+                            : data.storefront_btn_primary_bg;
+
+                        return (
+                            <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                                {/* Left Controls */}
+                                <div className="xl:col-span-7 space-y-5">
+                                    <div className="bg-white dark:bg-[#0E2038] border border-slate-200 dark:border-[#1C3E63]/70 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
+                                        <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-100 dark:border-[#1C3E63]/60">
+                                            <div className="flex items-center gap-3">
+                                                <div className="w-10 h-10 rounded-xl bg-[#D4AF37]/15 border border-[#D4AF37]/30 flex items-center justify-center text-[#D4AF37]">
+                                                    <Palette className="w-5 h-5" />
+                                                </div>
+                                                <div>
+                                                    <h3 className="text-base font-extrabold text-[#0E2038] dark:text-white">
+                                                        Cosmetics Storefront Button Theme
+                                                    </h3>
+                                                    <p className="text-xs text-slate-500 dark:text-[#8EB0CF]">
+                                                        1. Pick a palette or custom color &rarr; 2. Check the live visitor preview &rarr; 3. Click Save Changes.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        {/* Step 1: 1-Click Cosmetics Palettes */}
+                                        <div className="space-y-2">
+                                            <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-[#BACDE3]">
+                                                Step 1: Choose a Cosmetics Palette (1-Click)
+                                            </label>
+                                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                                                {[
+                                                    { name: 'Rose Berry', primary: '#e11d48', hover: '#be123c', text: '#ffffff', secondary: '#7c3aed' },
+                                                    { name: 'Blush Pink', primary: '#ec4899', hover: '#db2777', text: '#ffffff', secondary: '#9333ea' },
+                                                    { name: 'Coral Peach', primary: '#f97316', hover: '#ea580c', text: '#ffffff', secondary: '#e11d48' },
+                                                    { name: 'Botanical Green', primary: '#059669', hover: '#047857', text: '#ffffff', secondary: '#0d9488' },
+                                                    { name: 'Luxury Plum', primary: '#7c3aed', hover: '#6d28d9', text: '#ffffff', secondary: '#db2777' },
+                                                    { name: 'Classic Noir', primary: '#111111', hover: '#333333', text: '#ffffff', secondary: '#b45309' },
+                                                ].map((preset) => {
+                                                    const isSelected =
+                                                        data.storefront_btn_primary_bg.toLowerCase() === preset.primary.toLowerCase() &&
+                                                        data.storefront_btn_secondary_bg.toLowerCase() === preset.secondary.toLowerCase();
+                                                    return (
+                                                        <button
+                                                            key={preset.name}
+                                                            type="button"
+                                                            onClick={() => {
+                                                                setData((prev) => ({
+                                                                    ...prev,
+                                                                    storefront_btn_primary_bg: preset.primary,
+                                                                    storefront_btn_primary_hover: preset.hover,
+                                                                    storefront_btn_primary_text: preset.text,
+                                                                    storefront_btn_secondary_bg: preset.secondary,
+                                                                }));
+                                                            }}
+                                                            className={`flex items-center gap-2.5 p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                                                                isSelected
+                                                                    ? 'border-[#D4AF37] bg-[#D4AF37]/10 ring-1 ring-[#D4AF37]/40'
+                                                                    : 'border-slate-200 dark:border-[#1C3E63] bg-[#F4F7FB] dark:bg-[#071324] hover:border-[#D4AF37]/60'
+                                                            }`}
+                                                        >
+                                                            <div className="flex items-center shrink-0">
+                                                                <span className="w-4 h-4 rounded-full border border-white/60 shadow-xs" style={{ backgroundColor: preset.primary }} />
+                                                                <span className="w-4 h-4 rounded-full border border-white/60 shadow-xs -ml-1.5" style={{ backgroundColor: preset.secondary }} />
+                                                            </div>
+                                                            <span className="text-xs font-bold text-slate-800 dark:text-slate-100 truncate">
+                                                                {preset.name}
+                                                            </span>
+                                                        </button>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+
+                                        {/* Step 2: Fine-Tune Individual Colors */}
+                                        <div className="space-y-2.5 pt-2">
+                                            <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-[#BACDE3]">
+                                                Step 2: Customize Individual Colors
+                                            </label>
+                                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                                {[
+                                                    {
+                                                        key: 'storefront_btn_primary_bg',
+                                                        label: 'Primary Action Color',
+                                                        hint: 'Order Now, Place Order, Checkout, Filter Apply',
+                                                    },
+                                                    {
+                                                        key: 'storefront_btn_primary_hover',
+                                                        label: 'Primary Hover Color',
+                                                        hint: 'Shown when visitor hovers mouse over primary buttons',
+                                                    },
+                                                    {
+                                                        key: 'storefront_btn_secondary_bg',
+                                                        label: 'Secondary / Accent Color',
+                                                        hint: 'Add to Cart, View All, Support & Promo banners',
+                                                    },
+                                                    {
+                                                        key: 'storefront_btn_primary_text',
+                                                        label: 'Button Text Color',
+                                                        hint: 'Text color inside Primary buttons (usually White)',
+                                                    },
+                                                ].map((item) => (
+                                                    <div
+                                                        key={item.key}
+                                                        className="p-3 rounded-xl bg-[#F4F7FB] dark:bg-[#071324] border border-slate-200 dark:border-[#1C3E63] space-y-2"
+                                                    >
+                                                        <div>
+                                                            <div className="text-xs font-bold text-slate-800 dark:text-slate-100">
+                                                                {item.label}
+                                                            </div>
+                                                            <div className="text-[11px] text-slate-500 dark:text-[#8EB0CF]">
+                                                                {item.hint}
+                                                            </div>
+                                                        </div>
+                                                        <div className="flex items-center gap-2.5 bg-white dark:bg-[#0E2038] p-1.5 rounded-lg border border-slate-200 dark:border-[#1C3E63]">
+                                                            <input
+                                                                type="color"
+                                                                value={data[item.key]}
+                                                                onChange={(e) => setData(item.key, e.target.value)}
+                                                                className="w-9 h-8 rounded cursor-pointer border-0 bg-transparent shrink-0"
+                                                            />
+                                                            <input
+                                                                type="text"
+                                                                value={data[item.key]}
+                                                                onChange={(e) => setData(item.key, e.target.value)}
+                                                                className="w-full bg-transparent text-xs font-mono font-bold text-slate-800 dark:text-slate-100 focus:outline-none uppercase"
+                                                            />
+                                                        </div>
+                                                        {errors[item.key] && <p className="text-xs text-rose-500">{errors[item.key]}</p>}
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        {/* Step 3: Button Shape & Gradient Style */}
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-100 dark:border-[#1C3E63]/60">
+                                            <div className="space-y-2">
+                                                <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-[#BACDE3]">
+                                                    Button Corner Shape
+                                                </label>
+                                                <div className="grid grid-cols-3 gap-2">
+                                                    {[
+                                                        { id: 'rounded', label: 'Rounded', radius: '8px' },
+                                                        { id: 'pill', label: 'Pill', radius: '9999px' },
+                                                        { id: 'sharp', label: 'Sharp', radius: '3px' },
+                                                    ].map((shape) => (
+                                                        <button
+                                                            key={shape.id}
+                                                            type="button"
+                                                            onClick={() => setData('storefront_btn_radius', shape.id)}
+                                                            className={`py-2 px-2 text-xs font-bold border transition cursor-pointer ${
+                                                                data.storefront_btn_radius === shape.id
+                                                                    ? 'border-[#D4AF37] bg-[#D4AF37]/15 text-[#0E2038] dark:text-white'
+                                                                    : 'border-slate-200 dark:border-[#1C3E63] text-slate-600 dark:text-slate-300'
+                                                            }`}
+                                                            style={{ borderRadius: shape.radius }}
+                                                        >
+                                                            {shape.label}
+                                                        </button>
+                                                    ))}
+                                                </div>
+                                            </div>
+
+                                            <div className="space-y-2">
+                                                <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-[#BACDE3]">
+                                                    Cosmetics Gradient Shine
+                                                </label>
+                                                <button
+                                                    type="button"
+                                                    onClick={() => setData('storefront_btn_gradient', !data.storefront_btn_gradient)}
+                                                    className={`w-full py-2 px-3 rounded-xl border text-xs font-bold flex items-center justify-between transition cursor-pointer ${
+                                                        data.storefront_btn_gradient
+                                                            ? 'border-emerald-500/50 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400'
+                                                            : 'border-slate-200 dark:border-[#1C3E63] bg-[#F4F7FB] dark:bg-[#071324] text-slate-600 dark:text-slate-300'
+                                                    }`}
+                                                >
+                                                    <span>{data.storefront_btn_gradient ? 'Gradient Enabled (Primary → Secondary)' : 'Solid Color Mode'}</span>
+                                                    <span className={`px-2 py-0.5 rounded-full text-[10px] ${data.storefront_btn_gradient ? 'bg-emerald-500 text-white' : 'bg-slate-300 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}`}>
+                                                        {data.storefront_btn_gradient ? 'ON' : 'OFF'}
+                                                    </span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Right: Real-Time Interactive Storefront Preview */}
+                                <div className="xl:col-span-5 xl:sticky xl:top-24 space-y-3">
+                                    <div className="bg-white dark:bg-[#0E2038] border border-slate-200 dark:border-[#1C3E63]/70 rounded-2xl overflow-hidden shadow-sm">
+                                        <div className="px-4 py-3 bg-[#071324] border-b border-[#1C3E63] flex items-center justify-between">
+                                            <div className="flex items-center gap-2">
+                                                <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
+                                                <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                                                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                                                <span className="ml-2 text-xs font-bold text-slate-200">
+                                                    Live Visitor Storefront Preview
+                                                </span>
+                                            </div>
+                                            <span className="text-[10px] font-semibold text-[#F5D77F]">
+                                                Hover buttons to test!
+                                            </span>
+                                        </div>
+
+                                        <div className="p-4 sm:p-5 bg-[#FAFAFA] text-slate-900 space-y-4">
+                                            {/* Mini Product Detail Mockup */}
+                                            <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-3 shadow-xs">
+                                                <div className="flex items-center gap-3">
+                                                    <div className="w-16 h-16 rounded-lg bg-gradient-to-br from-rose-100 to-purple-100 border border-slate-200 flex items-center justify-center shrink-0">
+                                                        <Sparkles className="w-7 h-7 text-rose-500" />
+                                                    </div>
+                                                    <div>
+                                                        <div className="text-xs font-extrabold text-slate-900">
+                                                            Vitamin C Glow Brightening Serum
+                                                        </div>
+                                                        <div className="text-sm font-black text-rose-600 mt-0.5">
+                                                            {data.currency_symbol || '৳'}890
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                                <div className="grid grid-cols-2 gap-2.5">
+                                                    <button
+                                                        type="button"
+                                                        onMouseEnter={() => setHoveredPreviewBtn('cart')}
+                                                        onMouseLeave={() => setHoveredPreviewBtn(null)}
+                                                        style={{
+                                                            borderRadius: previewRadius,
+                                                            border: `2px solid ${data.storefront_btn_secondary_bg}`,
+                                                            backgroundColor: hoveredPreviewBtn === 'cart' ? data.storefront_btn_secondary_bg : '#ffffff',
+                                                            color: hoveredPreviewBtn === 'cart' ? '#ffffff' : data.storefront_btn_secondary_bg,
+                                                        }}
+                                                        className="py-2.5 px-3 text-xs font-bold transition-all cursor-pointer"
+                                                    >
+                                                        Add To Cart
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onMouseEnter={() => setHoveredPreviewBtn('order')}
+                                                        onMouseLeave={() => setHoveredPreviewBtn(null)}
+                                                        style={{
+                                                            borderRadius: previewRadius,
+                                                            background: hoveredPreviewBtn === 'order' ? data.storefront_btn_primary_hover : previewPrimaryBg,
+                                                            color: data.storefront_btn_primary_text,
+                                                        }}
+                                                        className="py-2.5 px-3 text-xs font-bold shadow-sm transition-all cursor-pointer"
+                                                    >
+                                                        Order Now
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                            {/* Mini Checkout & Homepage Buttons */}
+                                            <div className="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5 shadow-xs">
+                                                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                                    Checkout &amp; Homepage Buttons
+                                                </div>
+                                                <button
+                                                    type="button"
+                                                    onMouseEnter={() => setHoveredPreviewBtn('checkout')}
+                                                    onMouseLeave={() => setHoveredPreviewBtn(null)}
+                                                    style={{
+                                                        borderRadius: previewRadius,
+                                                        background: hoveredPreviewBtn === 'checkout' ? data.storefront_btn_primary_hover : previewPrimaryBg,
+                                                        color: data.storefront_btn_primary_text,
+                                                    }}
+                                                    className="w-full py-2.5 px-4 text-xs font-extrabold uppercase tracking-wider shadow-sm transition-all cursor-pointer"
+                                                >
+                                                    Confirm &amp; Place Order
+                                                </button>
+                                                <div className="flex items-center justify-between gap-2 pt-1">
+                                                    <button
+                                                        type="button"
+                                                        onMouseEnter={() => setHoveredPreviewBtn('viewall')}
+                                                        onMouseLeave={() => setHoveredPreviewBtn(null)}
+                                                        style={{
+                                                            borderRadius: previewRadius,
+                                                            border: `1.5px solid ${data.storefront_btn_secondary_bg}`,
+                                                            backgroundColor: hoveredPreviewBtn === 'viewall' ? data.storefront_btn_secondary_bg : '#ffffff',
+                                                            color: hoveredPreviewBtn === 'viewall' ? '#ffffff' : data.storefront_btn_secondary_bg,
+                                                        }}
+                                                        className="flex-1 py-2 px-3 text-xs font-bold transition-all cursor-pointer"
+                                                    >
+                                                        View All Products
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onMouseEnter={() => setHoveredPreviewBtn('promo')}
+                                                        onMouseLeave={() => setHoveredPreviewBtn(null)}
+                                                        style={{
+                                                            borderRadius: previewRadius,
+                                                            backgroundColor: hoveredPreviewBtn === 'promo' ? data.storefront_btn_primary_bg : data.storefront_btn_secondary_bg,
+                                                            color: '#ffffff',
+                                                        }}
+                                                        className="flex-1 py-2 px-3 text-xs font-bold transition-all cursor-pointer"
+                                                    >
+                                                        Shop Offer
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        );
+                    })()}
+
+                    {/* TAB 3: Store & Contact Information */}
                     {activeTab === 'contact' && (
                         <div className="bg-white dark:bg-[#0E2038] border border-slate-200 dark:border-[#1C3E63]/70 rounded-2xl p-4 sm:p-6 shadow-xs space-y-4 sm:space-y-6">
                             <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-[#1C3E63]/60">

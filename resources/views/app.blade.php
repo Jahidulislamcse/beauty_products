@@ -154,13 +154,25 @@
                 ? $trackingSettings['storefront_btn_primary_text'] : '#ffffff';
             $sfBtnSecondary = preg_match('/^#[0-9A-Fa-f]{3,8}$/', (string) ($trackingSettings['storefront_btn_secondary_bg'] ?? ''))
                 ? $trackingSettings['storefront_btn_secondary_bg'] : '#7c3aed';
+            $sfBtnRadiusKey = (string) ($trackingSettings['storefront_btn_radius'] ?? 'rounded');
+            $sfBtnRadius = match ($sfBtnRadiusKey) {
+                'pill' => '9999px',
+                'sharp' => '4px',
+                default => '10px',
+            };
+            $sfBtnGradient = filter_var($trackingSettings['storefront_btn_gradient'] ?? false, FILTER_VALIDATE_BOOLEAN);
+            $sfBtnBg = $sfBtnGradient
+                ? "linear-gradient(135deg, {$sfBtnPrimary} 0%, {$sfBtnSecondary} 100%)"
+                : $sfBtnPrimary;
         @endphp
         <style id="dynamic-storefront-theme">
             :root {
                 --sf-btn-primary: {{ $sfBtnPrimary }};
+                --sf-btn-primary-bg: {{ $sfBtnBg }};
                 --sf-btn-primary-hover: {{ $sfBtnPrimaryHover }};
                 --sf-btn-primary-text: {{ $sfBtnPrimaryText }};
                 --sf-btn-secondary: {{ $sfBtnSecondary }};
+                --sf-btn-radius: {{ $sfBtnRadius }};
             }
         </style>
     @endunless

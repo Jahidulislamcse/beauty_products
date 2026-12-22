@@ -29,6 +29,7 @@ class UpdateSettingsRequest extends FormRequest
             'whatsapp_chat_enabled',
             'popup_enabled',
             'popup_show_once_per_session',
+            'storefront_btn_gradient',
         ];
 
         $merge = [];
@@ -65,6 +66,8 @@ class UpdateSettingsRequest extends FormRequest
             'storefront_btn_primary_hover' => ['nullable', 'string', 'max:20', 'regex:/^#[0-9A-Fa-f]{3,8}$/'],
             'storefront_btn_primary_text' => ['nullable', 'string', 'max:20', 'regex:/^#[0-9A-Fa-f]{3,8}$/'],
             'storefront_btn_secondary_bg' => ['nullable', 'string', 'max:20', 'regex:/^#[0-9A-Fa-f]{3,8}$/'],
+            'storefront_btn_radius' => ['nullable', 'string', 'in:rounded,pill,sharp'],
+            'storefront_btn_gradient' => ['nullable', 'boolean'],
 
             // Contact & Store Information
             'support_phone' => ['nullable', 'string', 'max:50'],
