@@ -22,6 +22,26 @@ const COLOR_MAP = {
     emerald: '#50c878',
     brown: '#8b4513',
     tan: '#d2b48c',
+    ivory: '#fffff0',
+    porcelain: '#f7eae2',
+    'natural beige': '#e8cbb1',
+    'warm honey': '#d19c6a',
+    sand: '#dfbe99',
+    caramel: '#b87344',
+    mocha: '#6f4e37',
+    'rose pink': '#e76f8f',
+    rose: '#e11d48',
+    coral: '#ff6f61',
+    berry: '#8e2453',
+    nude: '#d9a792',
+    peach: '#ffb08e',
+    mauve: '#b784a7',
+    plum: '#673147',
+    ruby: '#9b111e',
+    crimson: '#dc143c',
+    terracotta: '#c65d47',
+    pink: '#f472b6',
+    red: '#dc2626',
 };
 
 function getColorHex(colorName) {
@@ -73,7 +93,7 @@ export default function VariantSelector({
                 <div className="mb-3">
                     <div className="d-flex align-items-center justify-content-between mb-2">
                         <label className="font-size-13 fw-bold text-uppercase text-dark tracking-wider mb-0">
-                            Color: <span className="fw-normal text-muted ms-1 text-capitalize">{currentColor}</span>
+                            Shade / Variant: <span className="fw-normal text-muted ms-1 text-capitalize">{currentColor}</span>
                         </label>
                     </div>
                     <div className="d-flex flex-wrap gap-2">
@@ -122,7 +142,7 @@ export default function VariantSelector({
                 <div className="mb-3">
                     <div className="d-flex align-items-center justify-content-between mb-2">
                         <label className="font-size-13 fw-bold text-uppercase text-dark tracking-wider mb-0">
-                            Size: <span className="fw-normal text-muted ms-1">{currentSize}</span>
+                            Volume / Size: <span className="fw-normal text-muted ms-1">{currentSize}</span>
                         </label>
                     </div>
                     <div className="d-flex flex-wrap gap-2">

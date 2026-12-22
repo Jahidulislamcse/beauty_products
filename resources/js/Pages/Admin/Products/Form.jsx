@@ -700,14 +700,14 @@ export default function ProductForm({ product = null, categories = [], brands = 
                 {/* Tab 4: Variants */}
                 {activeTab === 'variants' && (
                     <div className="bg-navy-900/80 border border-gold-500/20 rounded-xl p-6 space-y-6">
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                             <div>
                                 <h3 className="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
                                     <Sliders className="w-4 h-4 text-gold-400" />
-                                    Product Variants Matrix
+                                    Cosmetic Variants (Volume / Shade)
                                 </h3>
                                 <p className="text-xs text-slate-400 mt-1">
-                                    Specify size, color options, price adjustments, and variant stock levels.
+                                    Configure bottle volume / net weight (ml, g, oz), shade / skin tone / formula, price adjustments, and stock.
                                 </p>
                             </div>
                             <Button
@@ -717,21 +717,77 @@ export default function ProductForm({ product = null, categories = [], brands = 
                                 icon={<Plus className="w-4 h-4" />}
                                 className="text-xs"
                             >
-                                Add Variant Option
+                                Add Cosmetic Variant
                             </Button>
                         </div>
+
+                        {/* Quick Cosmetics Presets */}
+                        <div className="p-3.5 rounded-xl bg-navy-950/70 border border-slate-800 space-y-2">
+                            <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                Quick Add Cosmetics Presets
+                            </div>
+                            <div className="flex flex-wrap gap-2">
+                                {[
+                                    {
+                                        label: 'Skincare Volumes (30ml / 50ml / 100ml)',
+                                        items: [
+                                            { size: '30ml', color: '', price_adjustment: 0, stock_quantity: 20 },
+                                            { size: '50ml', color: '', price_adjustment: 250, stock_quantity: 20 },
+                                            { size: '100ml', color: '', price_adjustment: 550, stock_quantity: 15 },
+                                        ],
+                                    },
+                                    {
+                                        label: 'Foundation Shades (Ivory / Natural Beige / Warm Honey)',
+                                        items: [
+                                            { size: '30ml', color: 'Ivory', price_adjustment: 0, stock_quantity: 15 },
+                                            { size: '30ml', color: 'Natural Beige', price_adjustment: 0, stock_quantity: 20 },
+                                            { size: '30ml', color: 'Warm Honey', price_adjustment: 0, stock_quantity: 15 },
+                                        ],
+                                    },
+                                    {
+                                        label: 'Lip Shades (Rose Pink / Coral / Berry / Nude)',
+                                        items: [
+                                            { size: '4.5g', color: 'Rose Pink', price_adjustment: 0, stock_quantity: 20 },
+                                            { size: '4.5g', color: 'Coral', price_adjustment: 0, stock_quantity: 20 },
+                                            { size: '4.5g', color: 'Berry', price_adjustment: 0, stock_quantity: 20 },
+                                            { size: '4.5g', color: 'Nude', price_adjustment: 0, stock_quantity: 20 },
+                                        ],
+                                    },
+                                ].map((preset) => (
+                                    <button
+                                        key={preset.label}
+                                        type="button"
+                                        onClick={() => setData('variants', [...data.variants, ...preset.items])}
+                                        className="px-2.5 py-1.5 rounded-lg bg-navy-900 border border-slate-700 hover:border-gold-500/60 text-[11px] font-semibold text-slate-300 transition cursor-pointer"
+                                    >
+                                        + {preset.label}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        <datalist id="cosmetic-sizes-list">
+                            {['15ml', '30ml', '50ml', '75ml', '100ml', '150ml', '200ml', '250ml', '500ml', '4.5g', '10g', '15g', '30g', '50g', '100g', 'Pack of 2', 'Pack of 5'].map((s) => (
+                                <option key={s} value={s} />
+                            ))}
+                        </datalist>
+                        <datalist id="cosmetic-shades-list">
+                            {['Ivory', 'Porcelain', 'Natural Beige', 'Warm Honey', 'Sand', 'Caramel', 'Mocha', 'Rose Pink', 'Coral', 'Berry', 'Nude', 'Peach', 'Mauve', 'Plum', 'Ruby', 'SPF 50+', 'Matte', 'Dewy', 'Original'].map((c) => (
+                                <option key={c} value={c} />
+                            ))}
+                        </datalist>
 
                         {data.variants.length === 0 ? (
                             <div className="bg-navy-950 border border-slate-800 rounded-xl p-8 text-center">
                                 <Sliders className="w-8 h-8 text-slate-600 mx-auto mb-2" />
-                                <p className="text-xs text-slate-400">No variants added for this product.</p>
+                                <p className="text-xs text-slate-400">No cosmetic variants added for this product.</p>
                                 <Button
                                     type="button"
                                     onClick={addVariantRow}
                                     variant="ghost"
                                     className="mt-3 text-xs text-gold-400"
                                 >
-                                    + Add size or color variant
+                                    + Add volume (ml/g) or shade variant
                                 </Button>
                             </div>
                         ) : (
@@ -742,29 +798,31 @@ export default function ProductForm({ product = null, categories = [], brands = 
                                         className="bg-navy-950 border border-slate-800 rounded-xl p-4 grid grid-cols-1 sm:grid-cols-5 gap-3 items-center"
                                     >
                                         <div>
-                                            <label className="block text-[10px] text-slate-400 uppercase">Size</label>
+                                            <label className="block text-[10px] text-slate-400 uppercase mb-1">Volume / Size (ml/g)</label>
                                             <input
                                                 type="text"
+                                                list="cosmetic-sizes-list"
                                                 value={v.size}
                                                 onChange={(e) => updateVariantRow(idx, 'size', e.target.value)}
-                                                placeholder="e.g. M, XL, 42"
+                                                placeholder="e.g. 30ml, 50ml, 50g"
                                                 className="w-full bg-navy-900 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-gold-500/50"
                                             />
                                         </div>
 
                                         <div>
-                                            <label className="block text-[10px] text-slate-400 uppercase">Color</label>
+                                            <label className="block text-[10px] text-slate-400 uppercase mb-1">Shade / Finish / Tone</label>
                                             <input
                                                 type="text"
+                                                list="cosmetic-shades-list"
                                                 value={v.color}
                                                 onChange={(e) => updateVariantRow(idx, 'color', e.target.value)}
-                                                placeholder="e.g. Gold, Black"
+                                                placeholder="e.g. Rose Pink, Ivory"
                                                 className="w-full bg-navy-900 border border-slate-700/80 rounded-lg px-2.5 py-1.5 text-xs text-slate-200 focus:outline-none focus:border-gold-500/50"
                                             />
                                         </div>
 
                                         <div>
-                                            <label className="block text-[10px] text-slate-400 uppercase">Price Adj ($)</label>
+                                            <label className="block text-[10px] text-slate-400 uppercase mb-1">Price Adj (৳)</label>
                                             <input
                                                 type="number"
                                                 step="0.01"
@@ -776,7 +834,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
                                         </div>
 
                                         <div>
-                                            <label className="block text-[10px] text-slate-400 uppercase">Variant Stock</label>
+                                            <label className="block text-[10px] text-slate-400 uppercase mb-1">Variant Stock</label>
                                             <input
                                                 type="number"
                                                 min="0"
