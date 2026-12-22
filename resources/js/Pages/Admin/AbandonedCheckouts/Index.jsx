@@ -10,7 +10,9 @@ import {
     MessageCircle,
     Check,
     ShoppingBag,
+    ShieldCheck
 } from 'lucide-react';
+import FraudCheckModal from '@/Components/Admin/FraudCheckModal';
 
 export default function AbandonedCheckoutsIndex({
     records = { data: [] },
@@ -27,6 +29,7 @@ export default function AbandonedCheckoutsIndex({
     });
     const [savingNoteId, setSavingNoteId] = useState(null);
     const [creatingId, setCreatingId] = useState(null);
+    const [fraudTarget, setFraudTarget] = useState(null);
 
     const rows = records.data || [];
 
@@ -328,15 +331,25 @@ export default function AbandonedCheckoutsIndex({
                                                         ) : null}
 
                                                         {row.customer_phone && (
-                                                            <a
-                                                                href={buildWhatsAppUrl(row)}
-                                                                target="_blank"
-                                                                rel="noreferrer"
-                                                                title="Message on WhatsApp"
-                                                                className="p-1.5 rounded-full bg-emerald-500/15 text-emerald-600 hover:bg-emerald-500/25 transition"
-                                                            >
-                                                                <MessageCircle className="w-3.5 h-3.5" />
-                                                            </a>
+                                                            <>
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={() => setFraudTarget({ phone: row.customer_phone, name: row.customer_name, ip: row.ip_address })}
+                                                                    title="Fraud & Courier Check"
+                                                                    className="p-1.5 rounded-full bg-blue-500/15 text-blue-500 hover:bg-blue-500/25 transition cursor-pointer"
+                                                                >
+                                                                    <ShieldCheck className="w-3.5 h-3.5" />
+                                                                </button>
+                                                                <a
+                                                                    href={buildWhatsAppUrl(row)}
+                                                                    target="_blank"
+                                                                    rel="noreferrer"
+                                                                    title="Message on WhatsApp"
+                                                                    className="p-1.5 rounded-full bg-emerald-500/15 text-emerald-600 hover:bg-emerald-500/25 transition"
+                                                                >
+                                                                    <MessageCircle className="w-3.5 h-3.5" />
+                                                                </a>
+                                                            </>
                                                         )}
 
                                                         {!isRecovered && (
@@ -371,6 +384,14 @@ export default function AbandonedCheckoutsIndex({
 
                 {records?.links && <Pagination links={records.links} />}
             </div>
+
+            <FraudCheckModal
+                isOpen={Boolean(fraudTarget)}
+                onClose={() => setFraudTarget(null)}
+                phone={fraudTarget?.phone}
+                customerName={fraudTarget?.name}
+                ipAddress={fraudTarget?.ip}
+            />
         </AdminLayout>
     );
 }

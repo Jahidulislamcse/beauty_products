@@ -30,6 +30,7 @@ class UpdateSettingsRequest extends FormRequest
             'popup_enabled',
             'popup_show_once_per_session',
             'storefront_btn_gradient',
+            'fraud_checker_enabled',
         ];
 
         $merge = [];
@@ -68,6 +69,10 @@ class UpdateSettingsRequest extends FormRequest
             'storefront_btn_secondary_bg' => ['nullable', 'string', 'max:20', 'regex:/^#[0-9A-Fa-f]{3,8}$/'],
             'storefront_btn_radius' => ['nullable', 'string', 'in:rounded,pill,sharp'],
             'storefront_btn_gradient' => ['nullable', 'boolean'],
+            'fraud_checker_enabled' => ['nullable', 'boolean'],
+            'fraud_checker_provider' => ['nullable', 'string', 'in:internal,bdcourier,custom'],
+            'fraud_checker_api_url' => ['nullable', 'url', 'max:255'],
+            'fraud_checker_api_key' => ['nullable', 'string', 'max:500'],
 
             // Contact & Store Information
             'support_phone' => ['nullable', 'string', 'max:50'],

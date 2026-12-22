@@ -92,6 +92,12 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
         storefront_btn_radius: settings.storefront_btn_radius || 'rounded',
         storefront_btn_gradient: parseBoolean(settings.storefront_btn_gradient, false),
 
+        // Fraud Checker Integration
+        fraud_checker_enabled: parseBoolean(settings.fraud_checker_enabled, true),
+        fraud_checker_provider: settings.fraud_checker_provider || 'internal',
+        fraud_checker_api_url: settings.fraud_checker_api_url || 'https://bdcourier.com/api/courier-check',
+        fraud_checker_api_key: settings.fraud_checker_api_key || '',
+
         // Contact & Store Information
         support_phone: settings.support_phone || '',
         whatsapp_number: settings.whatsapp_number || '',
@@ -249,6 +255,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
         { id: 'seo', label: 'SEO & Scripts', icon: Search, count: null },
         { id: 'pages', label: 'Quick Links & Pages', icon: FileText, count: null },
         { id: 'popup', label: 'Offer Popup', icon: Sparkles, count: null },
+        { id: 'fraud', label: 'Fraud Checker', icon: ShieldCheck, count: null },
         { id: 'system', label: 'System & Cache', icon: Server, count: null },
     ];
 
@@ -2199,6 +2206,65 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                         </div>
                                     </div>
                                 </div>
+                            </div>
+                        </div>
+                    )}
+
+                    {/* TAB: Fraud Checker Configuration */}
+                    {activeTab === 'fraud' && (
+                        <div className="bg-white dark:bg-[#0E2038] border border-slate-200 dark:border-[#1C3E63]/70 rounded-2xl p-4 sm:p-6 shadow-xs space-y-5">
+                            <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-[#1C3E63]/60">
+                                <ShieldCheck className="w-5 h-5 text-[#D4AF37]" />
+                                <div>
+                                    <h3 className="text-base font-extrabold text-[#0E2038] dark:text-white">
+                                        BD Courier &amp; Order Fraud Checker
+                                    </h3>
+                                    <p className="text-xs text-slate-500 dark:text-[#8EB0CF]">
+                                        Check customer delivery vs. return ratio from your store history and optional nationwide BD courier APIs (Steadfast, Pathao, RedX, Paperfly).
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <FormSelect
+                                    id="fraud_checker_provider"
+                                    label="Fraud Check Mode / Provider"
+                                    value={data.fraud_checker_provider}
+                                    onChange={(e) => setData('fraud_checker_provider', e.target.value)}
+                                    options={[
+                                        { value: 'internal', label: 'Built-in Store History Only (No API Key Needed)' },
+                                        { value: 'bdcourier', label: 'BDCourier API + Store History' },
+                                        { value: 'custom', label: 'Custom Fraud Checker API + Store History' },
+                                    ]}
+                                />
+
+                                <FormInput
+                                    id="fraud_checker_api_url"
+                                    label="API Endpoint URL"
+                                    value={data.fraud_checker_api_url}
+                                    onChange={(e) => setData('fraud_checker_api_url', e.target.value)}
+                                    placeholder="https://bdcourier.com/api/courier-check"
+                                    disabled={data.fraud_checker_provider === 'internal'}
+                                    error={errors.fraud_checker_api_url}
+                                />
+                            </div>
+
+                            <FormInput
+                                id="fraud_checker_api_key"
+                                label="API Key / Bearer Token"
+                                type="password"
+                                value={data.fraud_checker_api_key}
+                                onChange={(e) => setData('fraud_checker_api_key', e.target.value)}
+                                placeholder="Paste your BDCourier / Fraud Checker API Bearer Token"
+                                disabled={data.fraud_checker_provider === 'internal'}
+                                error={errors.fraud_checker_api_key}
+                            />
+
+                            <div className="p-3.5 rounded-xl bg-[#F4F7FB] dark:bg-[#071324] border border-slate-200 dark:border-[#1C3E63] text-xs text-slate-600 dark:text-[#8EB0CF]">
+                                <strong className="text-slate-800 dark:text-white">How to use:</strong> Open{' '}
+                                <strong>Orders Management</strong>, <strong>Order Details</strong>, or{' '}
+                                <strong>Abandoned Checkouts</strong> and click the{' '}
+                                <span className="text-emerald-500 font-bold">Fraud Check</span> shield icon on any customer to see their risk score, success rate, and courier breakdown.
                             </div>
                         </div>
                     )}

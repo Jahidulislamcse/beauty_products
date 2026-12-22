@@ -31,6 +31,12 @@ class SettingService
         'storefront_btn_radius' => 'rounded',
         'storefront_btn_gradient' => false,
 
+        // Fraud Checker Integration
+        'fraud_checker_enabled' => true,
+        'fraud_checker_provider' => 'internal', // internal | bdcourier | custom
+        'fraud_checker_api_url' => 'https://bdcourier.com/api/courier-check',
+        'fraud_checker_api_key' => '',
+
         // 2. Store & Contact Details
         'support_phone' => '+880 1700-000000',
         'whatsapp_number' => '+880 1700-000000',

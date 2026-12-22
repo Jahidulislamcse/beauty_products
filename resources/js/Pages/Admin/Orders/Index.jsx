@@ -25,8 +25,10 @@ import {
     ChevronRight,
     CreditCard,
     ArrowUpRight,
-    Sparkles
+    Sparkles,
+    ShieldCheck
 } from 'lucide-react';
+import FraudCheckModal from '@/Components/Admin/FraudCheckModal';
 
 export default function OrderIndex({
     orders = { data: [] },
@@ -42,6 +44,7 @@ export default function OrderIndex({
     const [paymentMethodFilter, setPaymentMethodFilter] = useState(filters.payment_method || 'all');
     const [dateFrom, setDateFrom] = useState(filters.date_from || '');
     const [dateTo, setDateTo] = useState(filters.date_to || '');
+    const [fraudTarget, setFraudTarget] = useState(null);
 
     // Quick status update modal state
     const [statusModalOrder, setStatusModalOrder] = useState(null);
@@ -570,6 +573,14 @@ export default function OrderIndex({
                                             {/* Actions */}
                                             <td className="py-3 px-4 text-right">
                                                 <div className="flex items-center justify-end gap-1.5">
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setFraudTarget({ phone: order.customer_phone, name: order.customer_name, ip: order.ip_address })}
+                                                        className="p-1.5 rounded-lg text-slate-400 hover:text-emerald-500 hover:bg-emerald-500/10 transition cursor-pointer"
+                                                        title="Fraud & Courier Check"
+                                                    >
+                                                        <ShieldCheck className="w-4 h-4" />
+                                                    </button>
                                                     <Link
                                                         href={route('admin.orders.show', order.id)}
                                                         className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#071324] transition"
@@ -727,6 +738,14 @@ export default function OrderIndex({
                     </form>
                 </Modal>
             )}
+
+            <FraudCheckModal
+                isOpen={Boolean(fraudTarget)}
+                onClose={() => setFraudTarget(null)}
+                phone={fraudTarget?.phone}
+                customerName={fraudTarget?.name}
+                ipAddress={fraudTarget?.ip}
+            />
         </AdminLayout>
     );
 }

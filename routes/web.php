@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\CourierController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\FraudCheckController;
 use App\Http\Controllers\Admin\HomepageBentoController;
 use App\Http\Controllers\Admin\InventoryController;
 use App\Http\Controllers\Admin\LandingPageController as AdminLandingPageController;
@@ -228,6 +229,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Phase 14: Orders & Fulfillment Management
         Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+        Route::post('/fraud-check', [FraudCheckController::class, 'check'])->name('fraud-check.check');
         Route::get('/abandoned-checkouts', [AdminAbandonedCheckoutController::class, 'index'])->name('abandoned-checkouts.index');
         Route::patch('/abandoned-checkouts/{abandonedCheckout}/note', [AdminAbandonedCheckoutController::class, 'updateNote'])->name('abandoned-checkouts.note');
         Route::post('/abandoned-checkouts/{abandonedCheckout}/create-order', [AdminAbandonedCheckoutController::class, 'createOrder'])->name('abandoned-checkouts.create-order');
