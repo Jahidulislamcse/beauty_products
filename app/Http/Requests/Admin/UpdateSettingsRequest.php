@@ -61,6 +61,10 @@ class UpdateSettingsRequest extends FormRequest
             'remove_site_logo_white' => ['nullable', 'boolean'],
             'remove_site_favicon' => ['nullable', 'boolean'],
             'copyright_text' => ['nullable', 'string', 'max:255'],
+            'storefront_btn_primary_bg' => ['nullable', 'string', 'max:20', 'regex:/^#[0-9A-Fa-f]{3,8}$/'],
+            'storefront_btn_primary_hover' => ['nullable', 'string', 'max:20', 'regex:/^#[0-9A-Fa-f]{3,8}$/'],
+            'storefront_btn_primary_text' => ['nullable', 'string', 'max:20', 'regex:/^#[0-9A-Fa-f]{3,8}$/'],
+            'storefront_btn_secondary_bg' => ['nullable', 'string', 'max:20', 'regex:/^#[0-9A-Fa-f]{3,8}$/'],
 
             // Contact & Store Information
             'support_phone' => ['nullable', 'string', 'max:50'],

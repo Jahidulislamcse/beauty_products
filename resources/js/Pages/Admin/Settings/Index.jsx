@@ -29,7 +29,8 @@ import {
     FileText,
     ExternalLink,
     ChevronDown,
-    Check
+    Check,
+    Palette
 } from 'lucide-react';
 
 function parseBoolean(val, defaultVal = false) {
@@ -83,6 +84,10 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
         remove_site_logo_white: false,
         remove_site_favicon: false,
         copyright_text: settings.copyright_text || '',
+        storefront_btn_primary_bg: settings.storefront_btn_primary_bg || '#e11d48',
+        storefront_btn_primary_hover: settings.storefront_btn_primary_hover || '#be123c',
+        storefront_btn_primary_text: settings.storefront_btn_primary_text || '#ffffff',
+        storefront_btn_secondary_bg: settings.storefront_btn_secondary_bg || '#7c3aed',
 
         // Contact & Store Information
         support_phone: settings.support_phone || '',
@@ -522,6 +527,127 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                                 )}
                                             </div>
                                             {errors.site_favicon && <p className="text-xs text-rose-500">{errors.site_favicon}</p>}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* Storefront Button Colors (Cosmetics Theme) */}
+                                <div className="bg-white dark:bg-[#0E2038] border border-slate-200 dark:border-[#1C3E63]/70 rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
+                                    <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-[#1C3E63]/60">
+                                        <div className="flex items-center gap-2.5">
+                                            <Palette className="w-5 h-5 text-[#D4AF37]" />
+                                            <div>
+                                                <h3 className="text-base font-extrabold text-[#0E2038] dark:text-white">
+                                                    Storefront Button Colors
+                                                </h3>
+                                                <p className="text-[11px] text-slate-500 dark:text-[#8EB0CF]">
+                                                    Customize visitor-side action buttons (Order Now, Add to Cart, Checkout, Shop, View All).
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Quick Cosmetics Presets */}
+                                    <div className="space-y-1.5">
+                                        <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-[#BACDE3]">
+                                            Quick Cosmetics Palettes
+                                        </label>
+                                        <div className="flex flex-wrap gap-2">
+                                            {[
+                                                { name: 'Rose Berry', primary: '#e11d48', hover: '#be123c', text: '#ffffff', secondary: '#7c3aed' },
+                                                { name: 'Blush Pink', primary: '#ec4899', hover: '#db2777', text: '#ffffff', secondary: '#9333ea' },
+                                                { name: 'Coral Peach', primary: '#f97316', hover: '#ea580c', text: '#ffffff', secondary: '#e11d48' },
+                                                { name: 'Botanical Green', primary: '#059669', hover: '#047857', text: '#ffffff', secondary: '#0d9488' },
+                                                { name: 'Luxury Plum', primary: '#7c3aed', hover: '#6d28d9', text: '#ffffff', secondary: '#db2777' },
+                                            ].map((preset) => (
+                                                <button
+                                                    key={preset.name}
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setData((prev) => ({
+                                                            ...prev,
+                                                            storefront_btn_primary_bg: preset.primary,
+                                                            storefront_btn_primary_hover: preset.hover,
+                                                            storefront_btn_primary_text: preset.text,
+                                                            storefront_btn_secondary_bg: preset.secondary,
+                                                        }));
+                                                    }}
+                                                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-[#1C3E63] bg-[#F4F7FB] dark:bg-[#071324] text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-[#D4AF37] transition cursor-pointer"
+                                                >
+                                                    <span className="w-3.5 h-3.5 rounded-full" style={{ backgroundColor: preset.primary }} />
+                                                    <span className="w-3.5 h-3.5 rounded-full -ml-1" style={{ backgroundColor: preset.secondary }} />
+                                                    <span>{preset.name}</span>
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                        {[
+                                            { key: 'storefront_btn_primary_bg', label: 'Primary Button' },
+                                            { key: 'storefront_btn_primary_hover', label: 'Primary Hover' },
+                                            { key: 'storefront_btn_primary_text', label: 'Button Text' },
+                                            { key: 'storefront_btn_secondary_bg', label: 'Secondary / Outline' },
+                                        ].map((item) => (
+                                            <div key={item.key} className="space-y-1.5">
+                                                <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-[#BACDE3]">
+                                                    {item.label}
+                                                </label>
+                                                <div className="flex items-center gap-2 p-2 rounded-xl bg-[#F4F7FB] dark:bg-[#071324] border border-slate-200 dark:border-[#1C3E63]">
+                                                    <input
+                                                        type="color"
+                                                        value={data[item.key]}
+                                                        onChange={(e) => setData(item.key, e.target.value)}
+                                                        className="w-8 h-8 rounded-lg border-0 bg-transparent cursor-pointer"
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        value={data[item.key]}
+                                                        onChange={(e) => setData(item.key, e.target.value)}
+                                                        className="w-full bg-transparent text-xs font-mono font-semibold text-slate-800 dark:text-slate-100 focus:outline-none"
+                                                    />
+                                                </div>
+                                                {errors[item.key] && <p className="text-xs text-rose-500">{errors[item.key]}</p>}
+                                            </div>
+                                        ))}
+                                    </div>
+
+                                    {/* Live Visitor Button Preview */}
+                                    <div className="p-4 rounded-xl bg-[#F8FAFC] border border-slate-200 space-y-2">
+                                        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                                            Live Visitor Button Preview
+                                        </div>
+                                        <div className="flex flex-wrap items-center gap-3">
+                                            <button
+                                                type="button"
+                                                style={{
+                                                    backgroundColor: data.storefront_btn_primary_bg,
+                                                    color: data.storefront_btn_primary_text,
+                                                }}
+                                                className="px-4 py-2 rounded-lg text-xs font-bold shadow-xs"
+                                            >
+                                                Order Now / Place Order
+                                            </button>
+                                            <button
+                                                type="button"
+                                                style={{
+                                                    borderColor: data.storefront_btn_secondary_bg,
+                                                    color: data.storefront_btn_secondary_bg,
+                                                }}
+                                                className="px-4 py-2 rounded-lg text-xs font-bold border-2 bg-white"
+                                            >
+                                                Add To Cart / View All
+                                            </button>
+                                            <button
+                                                type="button"
+                                                style={{
+                                                    backgroundColor: data.storefront_btn_secondary_bg,
+                                                    color: '#ffffff',
+                                                }}
+                                                className="px-4 py-2 rounded-lg text-xs font-bold shadow-xs"
+                                            >
+                                                Promo / Support CTA
+                                            </button>
                                         </div>
                                     </div>
                                 </div>

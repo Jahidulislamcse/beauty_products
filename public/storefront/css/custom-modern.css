@@ -2798,3 +2798,78 @@ header.oubd-header.scrolled,
 
 
 
+
+
+/* --- Dynamic Storefront Button Colors (Controlled from Admin Settings) --- */
+.btn-dark,
+.btn-dark.bg-dark {
+    background-color: var(--sf-btn-primary, #e11d48) !important;
+    border-color: var(--sf-btn-primary, #e11d48) !important;
+    color: var(--sf-btn-primary-text, #ffffff) !important;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.btn-dark:hover,
+.btn-dark:focus,
+.btn-dark:active,
+.btn-dark.bg-dark:hover {
+    background-color: var(--sf-btn-primary-hover, #be123c) !important;
+    border-color: var(--sf-btn-primary-hover, #be123c) !important;
+    color: var(--sf-btn-primary-text, #ffffff) !important;
+    box-shadow: 0 6px 18px -4px rgba(0, 0, 0, 0.22);
+}
+
+.btn-outline-dark {
+    border-color: var(--sf-btn-secondary, #7c3aed) !important;
+    color: var(--sf-btn-secondary, #7c3aed) !important;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-outline-dark:hover,
+.btn-outline-dark:focus,
+.btn-outline-dark:active {
+    background-color: var(--sf-btn-secondary, #7c3aed) !important;
+    border-color: var(--sf-btn-secondary, #7c3aed) !important;
+    color: #ffffff !important;
+}
+
+.oubd-outline-btn {
+    border-color: var(--sf-btn-secondary, #7c3aed) !important;
+    color: var(--sf-btn-secondary, #7c3aed) !important;
+    transition: all 0.2s ease;
+}
+
+.oubd-outline-btn:hover {
+    background-color: var(--sf-btn-secondary, #7c3aed) !important;
+    border-color: var(--sf-btn-secondary, #7c3aed) !important;
+    color: #ffffff !important;
+}
+
+.oubd-split-btn {
+    background-color: var(--sf-btn-secondary, #7c3aed) !important;
+    border-color: var(--sf-btn-secondary, #7c3aed) !important;
+    color: #ffffff !important;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.oubd-split-btn:hover {
+    background-color: var(--sf-btn-primary, #e11d48) !important;
+    border-color: var(--sf-btn-primary, #e11d48) !important;
+    color: var(--sf-btn-primary-text, #ffffff) !important;
+}
+
+.oubd-btn-contact {
+    background-color: var(--sf-btn-secondary, #7c3aed) !important;
+    color: #ffffff !important;
+}
+
+.oubd-btn-contact:hover {
+    background-color: var(--sf-btn-primary, #e11d48) !important;
+    color: var(--sf-btn-primary-text, #ffffff) !important;
+}
+
+.oubd-view-btn.active {
+    background: var(--sf-btn-primary, #e11d48) !important;
+    border-color: var(--sf-btn-primary, #e11d48) !important;
+    color: var(--sf-btn-primary-text, #ffffff) !important;
+}

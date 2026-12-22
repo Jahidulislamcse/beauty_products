@@ -144,6 +144,25 @@
         @if($customHeaderScripts !== '')
             {!! $customHeaderScripts !!}
         @endif
+
+        @php
+            $sfBtnPrimary = preg_match('/^#[0-9A-Fa-f]{3,8}$/', (string) ($trackingSettings['storefront_btn_primary_bg'] ?? ''))
+                ? $trackingSettings['storefront_btn_primary_bg'] : '#e11d48';
+            $sfBtnPrimaryHover = preg_match('/^#[0-9A-Fa-f]{3,8}$/', (string) ($trackingSettings['storefront_btn_primary_hover'] ?? ''))
+                ? $trackingSettings['storefront_btn_primary_hover'] : '#be123c';
+            $sfBtnPrimaryText = preg_match('/^#[0-9A-Fa-f]{3,8}$/', (string) ($trackingSettings['storefront_btn_primary_text'] ?? ''))
+                ? $trackingSettings['storefront_btn_primary_text'] : '#ffffff';
+            $sfBtnSecondary = preg_match('/^#[0-9A-Fa-f]{3,8}$/', (string) ($trackingSettings['storefront_btn_secondary_bg'] ?? ''))
+                ? $trackingSettings['storefront_btn_secondary_bg'] : '#7c3aed';
+        @endphp
+        <style id="dynamic-storefront-theme">
+            :root {
+                --sf-btn-primary: {{ $sfBtnPrimary }};
+                --sf-btn-primary-hover: {{ $sfBtnPrimaryHover }};
+                --sf-btn-primary-text: {{ $sfBtnPrimaryText }};
+                --sf-btn-secondary: {{ $sfBtnSecondary }};
+            }
+        </style>
     @endunless
 </head>
 <body class="{{ (request()->is('admin*') || request()->is('login') || request()->is('register')) ? 'h-full font-sans antialiased bg-[#F4F7FB] text-slate-800 dark:bg-[#071324] dark:text-slate-100 selection:bg-[#D4AF37] selection:text-[#071324] transition-colors duration-200' : 'sb-default' }}">

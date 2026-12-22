@@ -24,6 +24,10 @@ class SettingService
         'site_logo_white' => null,
         'site_favicon' => null,
         'copyright_text' => '© 2026 ORIO STYLE LTD. All rights reserved.',
+        'storefront_btn_primary_bg' => '#e11d48',
+        'storefront_btn_primary_hover' => '#be123c',
+        'storefront_btn_primary_text' => '#ffffff',
+        'storefront_btn_secondary_bg' => '#7c3aed',
 
         // 2. Store & Contact Details
         'support_phone' => '+880 1700-000000',
