@@ -44,6 +44,17 @@ export default function ProductDetail({
     const [isHoverZooming, setIsHoverZooming] = useState(false);
     const [hoverPosition, setHoverPosition] = useState({ x: 50, y: 50 });
 
+    // Auto-cycle product gallery images every 3.5 seconds when not zooming/lightboxed
+    useEffect(() => {
+        if (allImages.length <= 1 || isHoverZooming || isZoomOpen) return;
+
+        const timer = setInterval(() => {
+            setActiveImageIndex((prev) => (prev + 1) % allImages.length);
+        }, 3500);
+
+        return () => clearInterval(timer);
+    }, [allImages.length, isHoverZooming, isZoomOpen, activeImageIndex]);
+
     // Variant selection state
     const variants = product.variants || [];
     const [selectedVariant, setSelectedVariant] = useState(
