@@ -2882,3 +2882,114 @@ header.oubd-header.scrolled,
     border-color: var(--sf-btn-primary, #e11d48) !important;
     color: var(--sf-btn-primary-text, #ffffff) !important;
 }
+
+
+/* --- Enhanced Cosmetics Storefront Experience (/ and Product Detail) --- */
+.oubd-section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 12px;
+    margin-bottom: 18px;
+}
+
+.oubd-section-kicker {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--sf-btn-primary, #e11d48);
+    margin-bottom: 2px;
+}
+
+.oubd-section-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--sf-btn-secondary, #7c3aed);
+    text-decoration: none;
+    white-space: nowrap;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: rgba(124, 58, 237, 0.06);
+    transition: all 0.2s ease;
+}
+
+.oubd-section-more:hover {
+    background: var(--sf-btn-secondary, #7c3aed);
+    color: #ffffff;
+}
+
+.oubd-product-card {
+    border-radius: 14px !important;
+    overflow: hidden;
+    border: 1px solid #f0f0f2 !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+.oubd-product-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(225, 29, 72, 0.22) !important;
+    box-shadow: 0 14px 28px -10px rgba(15, 23, 42, 0.12) !important;
+}
+
+.oubd-product-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+}
+
+.oubd-card-quick-add {
+    font-size: 12px !important;
+    letter-spacing: 0.3px;
+}
+
+.oubd-pd-arrow-btn {
+    opacity: 0.88;
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.oubd-pd-arrow-btn:hover {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.08) !important;
+}
+
+.oubd-pd-thumb-btn.active {
+    border: 2px solid var(--sf-btn-primary, #e11d48) !important;
+    box-shadow: 0 4px 12px rgba(225, 29, 72, 0.18) !important;
+}
+
+.oubd-pd-trust-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.oubd-pd-trust-pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    font-size: 11px;
+    font-weight: 700;
+    color: #334155;
+    text-align: center;
+}
+
+@media (max-width: 575px) {
+    .oubd-pd-trust-strip {
+        grid-template-columns: 1fr;
+    }
+}

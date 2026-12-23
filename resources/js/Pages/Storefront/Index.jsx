@@ -61,10 +61,18 @@ export default function Index({
             {/* 2. Circular Category Strip */}
             <CategoryCircleStrip categories={lookbookCategories} />
 
-            {/* 3. New Arrivals Product Grid Section (6-col desktop, 2-col mobile) */}
+            {/* 3. New Arrivals Product Grid Section */}
             {newArrivals && newArrivals.length > 0 && (
                 <section id="new-arrivals" className="oubd-products-section">
-                    <h2 className="oubd-collection-title">NEW ARRIVALS</h2>
+                    <div className="oubd-section-head">
+                        <div>
+                            <span className="oubd-section-kicker">Fresh Beauty Drops</span>
+                            <h2 className="oubd-collection-title mb-0 text-start">NEW ARRIVALS</h2>
+                        </div>
+                        <Link href="/shop?sort=newest" className="oubd-section-more">
+                            View All <i className="ri-arrow-right-line" />
+                        </Link>
+                    </div>
 
                     <div className="oubd-product-grid">
                         {newArrivals.slice(0, 6).map((product) => (
@@ -79,7 +87,39 @@ export default function Index({
 
                     <div className="oubd-btn-container">
                         <Link href="/shop?sort=newest" className="oubd-outline-btn">
-                            VIEW ALL NEW ARRIVAL
+                            VIEW ALL NEW ARRIVALS
+                        </Link>
+                    </div>
+                </section>
+            )}
+
+            {/* 3b. Best Sellers / Featured Beauty Picks */}
+            {featuredProducts && featuredProducts.length > 0 && (
+                <section id="featured-products" className="oubd-products-section">
+                    <div className="oubd-section-head">
+                        <div>
+                            <span className="oubd-section-kicker">Customer Favorites</span>
+                            <h2 className="oubd-collection-title mb-0 text-start">BEST SELLERS</h2>
+                        </div>
+                        <Link href="/shop?sort=popular" className="oubd-section-more">
+                            Shop All <i className="ri-arrow-right-line" />
+                        </Link>
+                    </div>
+
+                    <div className="oubd-product-grid">
+                        {featuredProducts.slice(0, 6).map((product) => (
+                            <ProductCard
+                                key={product.id}
+                                product={product}
+                                currencySymbol={currencySymbol}
+                                isNew={Boolean(product.is_new_arrival)}
+                            />
+                        ))}
+                    </div>
+
+                    <div className="oubd-btn-container">
+                        <Link href="/shop?sort=popular" className="oubd-outline-btn">
+                            EXPLORE BEST SELLERS
                         </Link>
                     </div>
                 </section>

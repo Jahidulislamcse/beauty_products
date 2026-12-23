@@ -473,6 +473,42 @@ export default function ProductDetail({
                                                 )}
                                             </div>
 
+                                            {/* Prev / Next Gallery Arrows + Counter */}
+                                            {allImages.length > 1 && (
+                                                <>
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            setActiveImageIndex((prev) => (prev - 1 + allImages.length) % allImages.length);
+                                                        }}
+                                                        className="btn btn-light btn-sm rounded-circle position-absolute top-50 start-0 translate-middle-y ms-2 shadow-sm d-flex align-items-center justify-content-center oubd-pd-arrow-btn"
+                                                        style={{ width: '34px', height: '34px', zIndex: 10 }}
+                                                        aria-label="Previous image"
+                                                    >
+                                                        <i className="ri-arrow-left-s-line font-size-18" />
+                                                    </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={(e) => {
+                                                            e.stopPropagation();
+                                                            setActiveImageIndex((prev) => (prev + 1) % allImages.length);
+                                                        }}
+                                                        className="btn btn-light btn-sm rounded-circle position-absolute top-50 end-0 translate-middle-y me-2 shadow-sm d-flex align-items-center justify-content-center oubd-pd-arrow-btn"
+                                                        style={{ width: '34px', height: '34px', zIndex: 10 }}
+                                                        aria-label="Next image"
+                                                    >
+                                                        <i className="ri-arrow-right-s-line font-size-18" />
+                                                    </button>
+                                                    <span
+                                                        className="position-absolute bottom-0 start-0 m-2 m-md-3 px-2.5 py-1 rounded-pill bg-dark bg-opacity-75 text-white font-size-11 fw-semibold"
+                                                        style={{ zIndex: 10 }}
+                                                    >
+                                                        {activeImageIndex + 1} / {allImages.length}
+                                                    </span>
+                                                </>
+                                            )}
+
                                             {/* Zoom Hint Icon */}
                                             <button
                                                 type="button"
@@ -726,10 +762,20 @@ export default function ProductDetail({
                                             </button>
                                         </div>
 
-                                        {/* Delivery Highlight */}
-                                        <div className="d-flex align-items-center gap-2 font-size-13 fw-medium mb-3" style={{ color: '#0b8253' }}>
-                                            <i className="ri-truck-line font-size-16" />
-                                            <span>Fast Nationwide Delivery • Cash on Delivery Available</span>
+                                        {/* Delivery & Beauty Authenticity Trust Pills */}
+                                        <div className="oubd-pd-trust-strip mb-3">
+                                            <div className="oubd-pd-trust-pill">
+                                                <i className="ri-shield-check-line text-success" />
+                                                <span>100% Authentic</span>
+                                            </div>
+                                            <div className="oubd-pd-trust-pill">
+                                                <i className="ri-truck-line text-primary" />
+                                                <span>Fast COD Delivery</span>
+                                            </div>
+                                            <div className="oubd-pd-trust-pill">
+                                                <i className="ri-refresh-line text-warning" />
+                                                <span>7-Day Easy Return</span>
+                                            </div>
                                         </div>
 
                                         {/* Out of Stock Back-In-Stock Alert Form */}

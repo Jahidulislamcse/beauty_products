@@ -13,6 +13,8 @@ export default function ProductCard({
     const isInitiallyWishlisted = Array.isArray(wishlistProductIds) && wishlistProductIds.includes(product.id);
     const [isWishlisted, setIsWishlisted] = useState(isInitiallyWishlisted);
     const [isAnimateHeart, setIsAnimateHeart] = useState(false);
+    const [isAddingCart, setIsAddingCart] = useState(false);
+    const [justAdded, setJustAdded] = useState(false);
 
     useEffect(() => {
         setIsWishlisted(Array.isArray(wishlistProductIds) && wishlistProductIds.includes(product.id));
@@ -32,6 +34,26 @@ export default function ProductCard({
         }, {
             preserveScroll: true,
             preserveState: true,
+        });
+    };
+
+    const handleQuickAddToCart = (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        if (isAddingCart || product.stock_quantity <= 0) return;
+
+        setIsAddingCart(true);
+        router.post('/cart/items', {
+            product_id: product.id,
+            quantity: 1,
+        }, {
+            preserveScroll: true,
+            preserveState: true,
+            onSuccess: () => {
+                setJustAdded(true);
+                setTimeout(() => setJustAdded(false), 1800);
+            },
+            onFinish: () => setIsAddingCart(false),
         });
     };
 
@@ -111,6 +133,24 @@ export default function ProductCard({
                         {currencySymbol}{formattedPrice}
                     </span>
                 </div>
+
+                <button
+                    type="button"
+                    onClick={handleQuickAddToCart}
+                    disabled={isAddingCart || product.stock_quantity <= 0}
+                    className="btn btn-dark btn-sm w-100 mt-2 py-2 fw-bold font-size-12 d-flex align-items-center justify-content-center gap-1.5 oubd-card-quick-add"
+                >
+                    <i className={justAdded ? 'ri-check-line font-size-14' : 'ri-shopping-bag-3-line font-size-14'} />
+                    <span>
+                        {product.stock_quantity <= 0
+                            ? 'Out of Stock'
+                            : justAdded
+                                ? 'Added to Bag'
+                                : isAddingCart
+                                    ? 'Adding...'
+                                    : 'Add to Bag'}
+                    </span>
+                </button>
             </div>
         </div>
     );
