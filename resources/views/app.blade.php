@@ -7,6 +7,19 @@
 
     <title inertia>{{ config('app.name', 'ORIO STYLE') }}</title>
 
+    @php
+        try {
+            $headSettings = app(\App\Services\Settings\SettingService::class)->getAllPublicCached();
+        } catch (\Throwable $e) {
+            $headSettings = [];
+        }
+        $rawFavicon = $headSettings['site_favicon'] ?? ($headSettings['site_logo'] ?? null);
+        $faviconUrl = \App\Support\UrlSanitizer::sanitize($rawFavicon) ?: asset('favicon.ico');
+    @endphp
+    <link rel="icon" href="{{ $faviconUrl }}">
+    <link rel="shortcut icon" href="{{ $faviconUrl }}">
+    <link rel="apple-touch-icon" href="{{ $faviconUrl }}">
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
