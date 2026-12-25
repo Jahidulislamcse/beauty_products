@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
+import { useCurrency } from '@/Utils/currency';
 import Button from '@/Components/Common/Button';
 import Badge from '@/Components/Common/Badge';
 import FormInput from '@/Components/Common/FormInput';
@@ -43,6 +44,8 @@ export default function ProductIndex({
         }
         return 'grid';
     });
+
+    const { format: formatMoney } = useCurrency();
 
     const handleViewModeChange = (mode) => {
         setViewMode(mode);
@@ -333,15 +336,15 @@ export default function ProductIndex({
                         {row.sale_price ? (
                             <div>
                                 <span className="font-bold text-emerald-400">
-                                    ${(parseFloat(row.sale_price) || 0).toFixed(2)}
+                                    {formatMoney(parseFloat(row.sale_price) || 0, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </span>
                                 <span className="text-xs text-slate-500 line-through ml-1.5">
-                                    ${(parseFloat(row.base_price) || 0).toFixed(2)}
+                                    {formatMoney(parseFloat(row.base_price) || 0, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                 </span>
                             </div>
                         ) : (
                             <span className="font-bold text-slate-200">
-                                ${(parseFloat(row.base_price) || 0).toFixed(2)}
+                                {formatMoney(parseFloat(row.base_price) || 0, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                             </span>
                         )}
                     </div>
@@ -713,15 +716,15 @@ export default function ProductIndex({
                                                 {product.sale_price ? (
                                                     <div>
                                                         <span className="text-emerald-400">
-                                                            ${(parseFloat(product.sale_price) || 0).toFixed(2)}
+                                                            {formatMoney(parseFloat(product.sale_price) || 0, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                         </span>
                                                         <span className="text-xs text-slate-500 line-through ml-2">
-                                                            ${(parseFloat(product.base_price) || 0).toFixed(2)}
+                                                            {formatMoney(parseFloat(product.base_price) || 0, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                         </span>
                                                     </div>
                                                 ) : (
                                                     <span className="text-slate-100">
-                                                        ${(parseFloat(product.base_price) || 0).toFixed(2)}
+                                                        {formatMoney(parseFloat(product.base_price) || 0, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                                                     </span>
                                                 )}
 
@@ -814,7 +817,7 @@ export default function ProductIndex({
                                 <div className="flex items-center gap-2 text-xs text-slate-400 mt-0.5">
                                     <span>SKU: {offerModalProduct.sku || 'N/A'}</span>
                                     <span>•</span>
-                                    <span>Regular Price: <strong className="text-slate-200">${Number(offerModalProduct.base_price).toFixed(2)}</strong></span>
+                                    <span>Regular Price: <strong className="text-slate-200">{formatMoney(Number(offerModalProduct.base_price), { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></span>
                                 </div>
                             </div>
                         </div>
