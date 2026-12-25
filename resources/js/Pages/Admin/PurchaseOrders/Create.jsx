@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import { Head, useForm, Link } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
+import { useCurrency } from '@/Utils/currency';
 import Button from '@/Components/Common/Button';
 import FormInput from '@/Components/Common/FormInput';
 import FormSelect from '@/Components/Common/FormSelect';
@@ -25,6 +26,7 @@ export default function PurchaseOrderCreate({
     suggestedPoNumber = '',
     isEdit = false,
 }) {
+    const { currencySymbol, format: formatMoney } = useCurrency();
     // Initial line items
     const initialItems = isEdit && purchaseOrder?.items?.length > 0
         ? purchaseOrder.items.map((item) => ({
@@ -118,9 +120,7 @@ export default function PurchaseOrderCreate({
         return Math.max(0, itemsSubtotal + shipping + tax - discount);
     }, [itemsSubtotal, data.shipping_cost, data.tax_amount, data.discount_amount]);
 
-    const formatCurrency = (val) => {
-        return '৳' + Number(val || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    };
+    const formatCurrency = (val) => formatMoney(val, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     const handleSubmit = (e, statusToSubmit = data.status) => {
         e.preventDefault();
@@ -333,7 +333,7 @@ export default function PurchaseOrderCreate({
                                             {/* Unit Cost */}
                                             <div className="lg:col-span-2">
                                                 <FormInput
-                                                    label="Unit Cost (৳)"
+                                                    label={`Unit Cost (${currencySymbol})`}
                                                     type="number"
                                                     step="0.01"
                                                     min="0"
@@ -395,7 +395,7 @@ export default function PurchaseOrderCreate({
                                 </div>
 
                                 <div className="flex justify-between items-center text-xs">
-                                    <span className="text-slate-400">Shipping / Freight (৳):</span>
+                                    <span className="text-slate-400">Shipping / Freight ({currencySymbol}):</span>
                                     <input
                                         type="number"
                                         step="0.01"
@@ -407,7 +407,7 @@ export default function PurchaseOrderCreate({
                                 </div>
 
                                 <div className="flex justify-between items-center text-xs">
-                                    <span className="text-slate-400">Taxes / Duties (৳):</span>
+                                    <span className="text-slate-400">Taxes / Duties ({currencySymbol}):</span>
                                     <input
                                         type="number"
                                         step="0.01"
@@ -419,7 +419,7 @@ export default function PurchaseOrderCreate({
                                 </div>
 
                                 <div className="flex justify-between items-center text-xs">
-                                    <span className="text-slate-400">Vendor Discount (৳):</span>
+                                    <span className="text-slate-400">Vendor Discount ({currencySymbol}):</span>
                                     <input
                                         type="number"
                                         step="0.01"

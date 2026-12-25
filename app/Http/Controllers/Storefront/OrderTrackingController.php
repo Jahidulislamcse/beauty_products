@@ -51,7 +51,7 @@ class OrderTrackingController extends Controller
                 ]);
         }
 
-        $currencySymbol = (string) $this->settingService->get('default_currency_symbol', '৳');
+        $currencySymbol = (string) $this->settingService->get('currency_symbol', '৳');
         $supportPhone = (string) $this->settingService->get('support_phone', '01XXXXXXXXX');
         $supportEmail = (string) $this->settingService->get('support_email', 'support@oriostyle.com');
 
@@ -137,7 +137,7 @@ class OrderTrackingController extends Controller
             return null;
         }
 
-        $currencySymbol = (string) $this->settingService->get('default_currency_symbol', '৳');
+        $currencySymbol = (string) $this->settingService->get('currency_symbol', '৳');
 
         // Build progressive fulfillment timeline
         $timeline = $this->buildTimeline($order);

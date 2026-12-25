@@ -14,7 +14,7 @@ export default function OrderInvoice({ order = {} }) {
     const supportPhone = settings.support_phone || '+880 1700-000000';
     const supportEmail = settings.support_email || 'support@oriostyle.com';
     const footerNotes = settings.invoice_footer_notes || 'Thank you for shopping with ORIO STYLE! Goods once sold can be exchanged within 07 days with original invoice.';
-    const currencySymbol = order.currency_symbol || settings.default_currency_symbol || '৳';
+    const currencySymbol = order.currency_symbol || settings.currency_symbol || settings.default_currency_symbol || '৳';
 
     const formatCurrency = (amount) => {
         return currencySymbol + Number(amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });

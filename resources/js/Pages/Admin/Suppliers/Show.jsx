@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Head, useForm, router, Link } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
+import { useCurrency } from '@/Utils/currency';
 import Button from '@/Components/Common/Button';
 import Badge from '@/Components/Common/Badge';
 import FormInput from '@/Components/Common/FormInput';
@@ -63,9 +64,8 @@ export default function SupplierShow({ supplier = {}, ledger = { data: [] } }) {
         });
     };
 
-    const formatCurrency = (amount) => {
-        return '৳' + Number(amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    };
+    const { currencySymbol, format: formatMoney } = useCurrency();
+    const formatCurrency = (amount) => formatMoney(amount, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     const payable = Number(supplier.current_balance || 0);
 
@@ -395,7 +395,7 @@ export default function SupplierShow({ supplier = {}, ledger = { data: [] } }) {
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <FormInput
-                            label="Transaction Amount (৳)"
+                            label={`Transaction Amount (${currencySymbol})`}
                             type="number"
                             step="0.01"
                             required

@@ -117,7 +117,7 @@ class CheckoutController extends Controller
         ->where('order_number', $orderNumber)
         ->firstOrFail();
 
-        $currencySymbol = (string) $this->settingService->get('default_currency_symbol', '৳');
+        $currencySymbol = (string) $this->settingService->get('currency_symbol', '৳');
 
         return Inertia::render('Storefront/OrderSuccess', [
             'order' => [

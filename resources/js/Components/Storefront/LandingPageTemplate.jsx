@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { usePage } from '@inertiajs/react';
 import { Check, ShoppingCart, Truck, ShieldCheck, Sparkles, ThumbsUp, Star } from 'lucide-react';
 import { sanitizeImageUrl } from '@/Utils/image';
 
@@ -66,7 +67,7 @@ const SCOPED_CSS = `
 export default function LandingPageTemplate({
     landingPage,
     shippingConfig = { inside_charge: 70, outside_charge: 130 },
-    currencySymbol = '৳',
+    currencySymbol: currencySymbolProp = null,
     isPreview = false,
     previewMode = 'desktop',
     formData = null,
@@ -75,6 +76,8 @@ export default function LandingPageTemplate({
     processing = false,
     errors = {},
 }) {
+    const { props: pageProps = {} } = usePage();
+    const currencySymbol = currencySymbolProp || pageProps?.settings?.currency_symbol || '৳';
     const [localPkgIndex, setLocalPkgIndex] = useState(0);
     const [localZone, setLocalZone] = useState('inside_dhaka');
 

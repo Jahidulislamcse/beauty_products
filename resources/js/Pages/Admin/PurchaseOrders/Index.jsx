@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Head, router, Link } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
+import { useCurrency } from '@/Utils/currency';
 import Button from '@/Components/Common/Button';
 import Badge from '@/Components/Common/Badge';
 import FormInput from '@/Components/Common/FormInput';
@@ -79,9 +80,8 @@ export default function PurchaseOrderIndex({
         applyFilters();
     };
 
-    const formatCurrency = (amount) => {
-        return '৳' + Number(amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    };
+    const { format: formatMoney } = useCurrency();
+    const formatCurrency = (amount) => formatMoney(amount, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     const getStatusBadge = (status) => {
         switch (status) {

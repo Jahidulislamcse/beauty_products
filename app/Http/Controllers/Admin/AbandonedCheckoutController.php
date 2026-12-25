@@ -112,7 +112,7 @@ class AbandonedCheckoutController extends Controller
                 'shipping_charge' => (float) $abandonedCheckout->shipping_charge,
                 'discount_amount' => 0.00,
                 'total_amount' => (float) $abandonedCheckout->total_amount,
-                'currency' => (string) $settingService->get('default_currency_code', 'BDT'),
+                'currency' => (string) $settingService->get('currency_code', 'BDT'),
                 'customer_notes' => 'Recovered from Abandoned Checkout #' . $abandonedCheckout->id,
                 'ip_address' => $abandonedCheckout->ip_address,
                 'normalized_phone' => $normalizedPhone ?: null,

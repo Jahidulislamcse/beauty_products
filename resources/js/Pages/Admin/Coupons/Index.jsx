@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Head, useForm, router } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
+import { useCurrency } from '@/Utils/currency';
 import Button from '@/Components/Common/Button';
 import Badge from '@/Components/Common/Badge';
 import FormInput from '@/Components/Common/FormInput';
@@ -24,6 +25,7 @@ import {
 } from 'lucide-react';
 
 export default function CouponIndex({ coupons = { data: [] }, stats = {}, filters = {} }) {
+    const { currencySymbol } = useCurrency();
     const [searchQuery, setSearchQuery] = useState(filters.search || '');
     const [statusFilter, setStatusFilter] = useState(filters.status || 'all');
 
@@ -278,18 +280,18 @@ export default function CouponIndex({ coupons = { data: [] }, stats = {}, filter
                                                     <span className="font-bold text-gray-900 dark:text-white">
                                                         {c.discount_type === 'percentage'
                                                             ? `${Number(c.discount_value)}% OFF`
-                                                            : `৳${Number(c.discount_value).toLocaleString()} OFF`}
+                                                            : `${currencySymbol}${Number(c.discount_value).toLocaleString()} OFF`}
                                                     </span>
                                                     {c.discount_type === 'percentage' && c.max_discount_cap && (
                                                         <span className="block text-xs text-gray-400">
-                                                            Max cap: ৳{Number(c.max_discount_cap).toLocaleString()}
+                                                            Max cap: {currencySymbol}{Number(c.max_discount_cap).toLocaleString()}
                                                         </span>
                                                     )}
                                                 </td>
 
                                                 <td className="px-6 py-4 font-mono font-medium">
                                                     {Number(c.min_order_amount) > 0 ? (
-                                                        `৳${Number(c.min_order_amount).toLocaleString()}`
+                                                        `${currencySymbol}${Number(c.min_order_amount).toLocaleString()}`
                                                     ) : (
                                                         <span className="text-gray-400">No minimum</span>
                                                     )}
@@ -418,11 +420,11 @@ export default function CouponIndex({ coupons = { data: [] }, stats = {}, filter
                             required
                         >
                             <option value="percentage">Percentage (%)</option>
-                            <option value="fixed">Fixed Amount (৳)</option>
+                            <option value="fixed">Fixed Amount ({currencySymbol})</option>
                         </FormSelect>
 
                         <FormInput
-                            label={data.discount_type === 'percentage' ? 'Percentage Value (%)' : 'Fixed Amount (৳)'}
+                            label={data.discount_type === 'percentage' ? 'Percentage Value (%)' : `Fixed Amount (${currencySymbol})`}
                             type="number"
                             step="0.01"
                             min="0.01"
@@ -435,7 +437,7 @@ export default function CouponIndex({ coupons = { data: [] }, stats = {}, filter
 
                         {data.discount_type === 'percentage' ? (
                             <FormInput
-                                label="Max Discount Cap (৳)"
+                                label={`Max Discount Cap (${currencySymbol})`}
                                 type="number"
                                 step="0.01"
                                 placeholder="e.g. 500 (Optional)"
@@ -445,7 +447,7 @@ export default function CouponIndex({ coupons = { data: [] }, stats = {}, filter
                             />
                         ) : (
                             <FormInput
-                                label="Minimum Spend (৳)"
+                                label={`Minimum Spend (${currencySymbol})`}
                                 type="number"
                                 step="0.01"
                                 min="0"
@@ -460,7 +462,7 @@ export default function CouponIndex({ coupons = { data: [] }, stats = {}, filter
                     {data.discount_type === 'percentage' && (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                             <FormInput
-                                label="Minimum Spend (৳)"
+                                label={`Minimum Spend (${currencySymbol})`}
                                 type="number"
                                 step="0.01"
                                 min="0"
@@ -575,11 +577,11 @@ export default function CouponIndex({ coupons = { data: [] }, stats = {}, filter
                             required
                         >
                             <option value="percentage">Percentage (%)</option>
-                            <option value="fixed">Fixed Amount (৳)</option>
+                            <option value="fixed">Fixed Amount ({currencySymbol})</option>
                         </FormSelect>
 
                         <FormInput
-                            label={data.discount_type === 'percentage' ? 'Percentage Value (%)' : 'Fixed Amount (৳)'}
+                            label={data.discount_type === 'percentage' ? 'Percentage Value (%)' : `Fixed Amount (${currencySymbol})`}
                             type="number"
                             step="0.01"
                             min="0.01"
@@ -590,7 +592,7 @@ export default function CouponIndex({ coupons = { data: [] }, stats = {}, filter
                         />
 
                         <FormInput
-                            label="Max Cap (৳)"
+                            label={`Max Cap (${currencySymbol})`}
                             type="number"
                             step="0.01"
                             placeholder="Optional"
@@ -602,7 +604,7 @@ export default function CouponIndex({ coupons = { data: [] }, stats = {}, filter
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                         <FormInput
-                            label="Minimum Spend (৳)"
+                            label={`Minimum Spend (${currencySymbol})`}
                             type="number"
                             step="0.01"
                             min="0"

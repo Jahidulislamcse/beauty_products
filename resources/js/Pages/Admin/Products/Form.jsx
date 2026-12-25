@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Head, Link, useForm, router } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
+import { useCurrency } from '@/Utils/currency';
 import Button from '@/Components/Common/Button';
 import FormInput from '@/Components/Common/FormInput';
 import FormSelect from '@/Components/Common/FormSelect';
@@ -23,6 +24,7 @@ import {
 } from 'lucide-react';
 
 export default function ProductForm({ product = null, categories = [], brands = [], allProducts = [] }) {
+    const { currencySymbol } = useCurrency();
     const isEditing = Boolean(product && product.id);
     const [activeTab, setActiveTab] = useState('general');
     const [imagePreviews, setImagePreviews] = useState([]);
@@ -505,7 +507,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
                                                 <div className="sm:col-span-2 flex items-center justify-between sm:justify-end gap-2 pb-1">
                                                     {savings > 0 && (
                                                         <span className="text-[11px] font-semibold text-emerald-400">
-                                                            Save ৳{Math.round(savings).toLocaleString()}
+                                                            Save {currencySymbol}{Math.round(savings).toLocaleString()}
                                                         </span>
                                                     )}
                                                     <button
@@ -822,7 +824,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
                                         </div>
 
                                         <div>
-                                            <label className="block text-[10px] text-slate-400 uppercase mb-1">Price Adj (৳)</label>
+                                            <label className="block text-[10px] text-slate-400 uppercase mb-1">Price Adj ({currencySymbol})</label>
                                             <input
                                                 type="number"
                                                 step="0.01"
@@ -931,7 +933,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
                                                 </div>
                                             </div>
                                             <span className="text-xs font-bold text-gold-400 flex-shrink-0">
-                                                ৳{Number(price || 0).toLocaleString()}
+                                                {currencySymbol}{Number(price || 0).toLocaleString()}
                                             </span>
                                         </label>
                                     );

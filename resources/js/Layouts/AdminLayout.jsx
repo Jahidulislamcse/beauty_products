@@ -662,7 +662,7 @@ export default function AdminLayout({ title = '', children }) {
                                     </div>
                                     <div className="mt-2.5 pt-2 border-t border-[#1C3E63] flex items-center justify-between">
                                         <span className="text-xs font-bold text-emerald-400">
-                                            ৳{Number(incomingToast.amount).toLocaleString()}
+                                            {settings?.currency_symbol || '৳'}{Number(incomingToast.amount).toLocaleString()}
                                         </span>
                                         <Link
                                             href={incomingToast.url}
@@ -742,7 +742,7 @@ export default function AdminLayout({ title = '', children }) {
                                                                 <div className="flex items-center justify-between mt-1 text-[11px] text-slate-500 dark:text-slate-300">
                                                                     <span className="truncate max-w-[170px]">{order.customer_name}</span>
                                                                     <span className="font-bold text-emerald-500">
-                                                                        ৳{Number(order.total_amount).toLocaleString()}
+                                                                        {settings?.currency_symbol || '৳'}{Number(order.total_amount).toLocaleString()}
                                                                     </span>
                                                                 </div>
                                                             </Link>

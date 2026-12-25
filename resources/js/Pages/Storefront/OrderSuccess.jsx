@@ -9,7 +9,7 @@ export default function OrderSuccess({
     estimatedDelivery = '24 - 48 Hours',
 }) {
     const { settings = {} } = usePage().props;
-    const currencySymbol = order.currency_symbol || settings.default_currency_symbol || '৳';
+    const currencySymbol = order.currency_symbol || settings.currency_symbol || settings.default_currency_symbol || '৳';
     const siteName = settings.site_name || 'ORIO STYLE';
     const supportPhone = settings.support_phone || '01XXXXXXXXX';
 

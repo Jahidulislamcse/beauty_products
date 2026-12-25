@@ -142,7 +142,7 @@ class LandingPageController extends Controller
                 'shipping_charge' => $shippingCharge,
                 'discount_amount' => 0.00,
                 'total_amount' => $totalAmount,
-                'currency' => (string) $settingService->get('default_currency_code', 'BDT'),
+                'currency' => (string) $settingService->get('currency_code', 'BDT'),
                 'customer_notes' => "Landing Page: {$landingPage->title} ({$packageLabel})",
                 'ip_address' => $trackingPayload['ip_address'] ?? null,
                 'normalized_phone' => $trackingPayload['normalized_phone'] ?? null,

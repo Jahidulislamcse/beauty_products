@@ -6,6 +6,7 @@ import FormInput from '@/Components/Common/FormInput';
 import FormSelect from '@/Components/Common/FormSelect';
 import Modal from '@/Components/Common/Modal';
 import Pagination from '@/Components/Common/Pagination';
+import { useCurrency } from '@/Utils/currency';
 import {
     ShoppingBag,
     Search,
@@ -106,9 +107,8 @@ export default function OrderIndex({
         router.get(route('admin.orders.index'), {}, { preserveState: true, replace: true });
     };
 
-    const formatCurrency = (amount) => {
-        return '৳' + Number(amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    };
+    const { format: formatMoney } = useCurrency();
+    const formatCurrency = (amount) => formatMoney(amount, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     const formatDate = (dateString) => {
         if (!dateString) return '—';

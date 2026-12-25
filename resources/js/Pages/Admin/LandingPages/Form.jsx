@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Head, Link, useForm } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
+import { useCurrency } from '@/Utils/currency';
 import Button from '@/Components/Common/Button';
 import FormInput from '@/Components/Common/FormInput';
 import LandingPageTemplate from '@/Components/Storefront/LandingPageTemplate';
@@ -16,6 +17,7 @@ const COLOR_PRESETS = [
 ];
 
 export default function LandingPageForm({ landingPage = null, products = [] }) {
+    const { currencySymbol } = useCurrency();
     const isEditing = Boolean(landingPage && landingPage.id);
     const [heroPreview, setHeroPreview] = useState(landingPage?.hero_image_url || null);
     const [productDropdownOpen, setProductDropdownOpen] = useState(false);
@@ -323,7 +325,7 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
                                                             </div>
                                                         </div>
                                                         <span className="text-xs font-bold text-gold-400 flex-shrink-0">
-                                                            ৳{Number(price || 0).toLocaleString()}
+                                                            {currencySymbol}{Number(price || 0).toLocaleString()}
                                                         </span>
                                                     </button>
                                                 );
@@ -438,7 +440,7 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
                                 </div>
                                 <div className="sm:col-span-2">
                                     <FormInput
-                                        label="Price (৳)"
+                                        label={`Price (${currencySymbol})`}
                                         type="number"
                                         min="0"
                                         required

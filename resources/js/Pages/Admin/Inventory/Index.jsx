@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Head, router, Link } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
+import { useCurrency } from '@/Utils/currency';
 import Button from '@/Components/Common/Button';
 import Badge from '@/Components/Common/Badge';
 import FormInput from '@/Components/Common/FormInput';
@@ -72,9 +73,8 @@ export default function InventoryIndex({
     const [newThreshold, setNewThreshold] = useState(5);
     const [thresholdProcessing, setThresholdProcessing] = useState(false);
 
-    const formatCurrency = (amount) => {
-        return '৳' + Number(amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    };
+    const { format: formatMoney } = useCurrency();
+    const formatCurrency = (amount) => formatMoney(amount, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     const applyFilters = (tab = activeTab, search = searchQuery) => {
         router.get(

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Head, useForm, router, Link } from '@inertiajs/react';
 import AdminLayout from '@/Layouts/AdminLayout';
+import { useCurrency } from '@/Utils/currency';
 import Button from '@/Components/Common/Button';
 import Badge from '@/Components/Common/Badge';
 import FormInput from '@/Components/Common/FormInput';
@@ -185,9 +186,8 @@ export default function SupplierIndex({ suppliers = { data: [] }, metrics = {}, 
         router.patch(route('admin.suppliers.toggle-active', supplier.id), {}, { preserveScroll: true });
     };
 
-    const formatCurrency = (amount) => {
-        return '৳' + Number(amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    };
+    const { currencySymbol, format: formatMoney } = useCurrency();
+    const formatCurrency = (amount) => formatMoney(amount, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
     const columns = [
         {
@@ -504,7 +504,7 @@ export default function SupplierIndex({ suppliers = { data: [] }, metrics = {}, 
                         />
 
                         <FormInput
-                            label="Initial Opening Balance (৳)"
+                            label={`Initial Opening Balance (${currencySymbol})`}
                             type="number"
                             step="0.01"
                             value={formData.opening_balance}
@@ -689,7 +689,7 @@ export default function SupplierIndex({ suppliers = { data: [] }, metrics = {}, 
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <FormInput
-                            label="Transaction Amount (৳)"
+                            label={`Transaction Amount (${currencySymbol})`}
                             type="number"
                             step="0.01"
                             required

@@ -1921,11 +1921,11 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                                                                 SKU: {selectedPopupProduct.sku || 'N/A'}
                                                                             </span>
                                                                             <span className="text-emerald-600 dark:text-emerald-400 font-bold">
-                                                                                ৳{selectedPopupProduct.sale_price ? Number(selectedPopupProduct.sale_price).toFixed(2) : Number(selectedPopupProduct.base_price).toFixed(2)}
+                                                                                {data.currency_symbol || '৳'}{selectedPopupProduct.sale_price ? Number(selectedPopupProduct.sale_price).toFixed(2) : Number(selectedPopupProduct.base_price).toFixed(2)}
                                                                             </span>
                                                                             {selectedPopupProduct.sale_price && selectedPopupProduct.sale_price < selectedPopupProduct.base_price && (
                                                                                 <span className="line-through text-slate-400">
-                                                                                    ৳{Number(selectedPopupProduct.base_price).toFixed(2)}
+                                                                                    {data.currency_symbol || '৳'}{Number(selectedPopupProduct.base_price).toFixed(2)}
                                                                                 </span>
                                                                             )}
                                                                         </div>
@@ -2029,11 +2029,11 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                                                                                 SKU: {prod.sku || 'N/A'}
                                                                                             </span>
                                                                                             <span className="text-emerald-600 dark:text-emerald-400 font-bold">
-                                                                                                ৳{prod.sale_price ? Number(prod.sale_price).toFixed(2) : Number(prod.base_price).toFixed(2)}
+                                                                                                {data.currency_symbol || '৳'}{prod.sale_price ? Number(prod.sale_price).toFixed(2) : Number(prod.base_price).toFixed(2)}
                                                                                             </span>
                                                                                             {prod.sale_price && prod.sale_price < prod.base_price && (
                                                                                                 <span className="line-through text-slate-400 text-[10px]">
-                                                                                                    ৳{Number(prod.base_price).toFixed(2)}
+                                                                                                    {data.currency_symbol || '৳'}{Number(prod.base_price).toFixed(2)}
                                                                                                 </span>
                                                                                             )}
                                                                                         </div>
@@ -2177,11 +2177,11 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                                                 </div>
                                                                 <div className="text-right shrink-0">
                                                                     <div className="text-xs font-bold text-amber-600">
-                                                                        ৳{p.sale_price || p.base_price}
+                                                                        {data.currency_symbol || '৳'}{p.sale_price || p.base_price}
                                                                     </div>
                                                                     {p.sale_price && (
                                                                         <div className="text-[10px] text-slate-400 line-through">
-                                                                            ৳{p.base_price}
+                                                                            {data.currency_symbol || '৳'}{p.base_price}
                                                                         </div>
                                                                     )}
                                                                 </div>

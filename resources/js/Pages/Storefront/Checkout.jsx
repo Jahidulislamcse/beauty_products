@@ -11,7 +11,7 @@ export default function Checkout({
     customerProfile = null,
 }) {
     const { settings = {} } = usePage().props;
-    const currencySymbol = settings.default_currency_symbol || '৳';
+    const currencySymbol = settings.currency_symbol || settings.default_currency_symbol || '৳';
     const siteName = settings.site_name || 'ORIO STYLE';
 
     // Shipping calculations

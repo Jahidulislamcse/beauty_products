@@ -123,7 +123,7 @@ class CreateOrderAction
                 'shipping_charge' => $shippingCharge,
                 'discount_amount' => $discountAmount,
                 'total_amount' => $totalAmount,
-                'currency' => (string) $this->settingService->get('default_currency_code', 'BDT'),
+                'currency' => (string) $this->settingService->get('currency_code', 'BDT'),
                 'customer_notes' => !empty($payload['customer_notes']) ? trim($payload['customer_notes']) : null,
                 'admin_notes' => null,
                 'ip_address' => $payload['ip_address'] ?? null,
