@@ -29,7 +29,8 @@ import {
     ChevronDown,
     User,
     Activity,
-    Clock
+    Clock,
+    Ban
 } from 'lucide-react';
 import ToastContainer from '@/Components/Common/ToastContainer';
 import Badge from '@/Components/Common/Badge';
@@ -416,6 +417,7 @@ export default function AdminLayout({ title = '', children }) {
                         : null
                 },
                 { name: 'Abandoned Checkouts', href: '/admin/abandoned-checkouts', icon: Clock, current: isItemActive('/admin/abandoned-checkouts') },
+                { name: 'Blocklist (IP / Phone)', href: '/admin/blocklist', icon: Ban, current: isItemActive('/admin/blocklist') },
                 { name: 'Invoices & Thermal', href: '/admin/invoices', icon: FileText, current: isItemActive('/admin/invoices') || currentPath.includes('/invoice') },
                 { name: 'Coupons & Promos', href: '/admin/coupons', icon: Ticket, current: isItemActive('/admin/coupons') },
             ],

@@ -2,6 +2,7 @@
 
 namespace App\Services\Storefront;
 
+use App\Models\BlockedEntity;
 use App\Models\Order;
 use App\Models\User;
 use Illuminate\Http\Request;
@@ -126,6 +127,42 @@ class OrderCooldownService
         $rawPhone = trim((string) ($validated['customer_phone'] ?? ''));
         $ip = $this->resolveIp($request);
         $deviceToken = (string) $request->cookie(self::DEVICE_COOKIE_NAME, '');
+
+        // Enforce Admin Blocklist (Phone, IP, Device)
+        try {
+            $isBlocked = BlockedEntity::query()
+                ->where('is_active', true)
+                ->where(function ($q) use ($phone, $rawPhone, $ip, $deviceToken) {
+                    $hasCondition = false;
+                    if ($phone !== '') {
+                        $q->where(fn ($sub) => $sub->where('type', BlockedEntity::TYPE_PHONE)->where('value', $phone));
+                        $hasCondition = true;
+                    } elseif ($rawPhone !== '') {
+                        $q->where(fn ($sub) => $sub->where('type', BlockedEntity::TYPE_PHONE)->where('value', $rawPhone));
+                        $hasCondition = true;
+                    }
+                    if ($ip !== '') {
+                        $method = $hasCondition ? 'orWhere' : 'where';
+                        $q->{$method}(fn ($sub) => $sub->where('type', BlockedEntity::TYPE_IP)->where('value', $ip));
+                        $hasCondition = true;
+                    }
+                    if ($deviceToken !== '') {
+                        $method = $hasCondition ? 'orWhere' : 'where';
+                        $q->{$method}(fn ($sub) => $sub->where('type', BlockedEntity::TYPE_DEVICE)->where('value', $deviceToken));
+                    }
+                })
+                ->exists();
+
+            if ($isBlocked) {
+                throw ValidationException::withMessages([
+                    'order_limit' => 'Unable to place order. Your contact number, IP, or device has been restricted. Please contact support.',
+                ]);
+            }
+        } catch (ValidationException $e) {
+            throw $e;
+        } catch (\Throwable $e) {
+            // Do not crash checkout if migration hasn't run yet
+        }
         $email = !empty($validated['customer_email']) ? mb_strtolower(trim((string) $validated['customer_email'])) : '';
 
         $deliveryZone = $validated['delivery_zone'] ?? 'inside_dhaka';

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Link } from '@inertiajs/react';
-import { ShieldCheck, ShieldAlert, Shield, X, Loader2, CheckCircle2, AlertTriangle, Settings } from 'lucide-react';
+import { Link, router } from '@inertiajs/react';
+import { ShieldCheck, ShieldAlert, Shield, X, Loader2, CheckCircle2, AlertTriangle, Settings, Ban } from 'lucide-react';
 
 export default function FraudCheckModal({ isOpen, onClose, phone, customerName = '', ipAddress = null }) {
     const [loading, setLoading] = useState(false);
@@ -193,6 +193,41 @@ export default function FraudCheckModal({ isOpen, onClose, phone, customerName =
                                     External Fraud API error: {result.external_error} (showing your store history above).
                                 </div>
                             )}
+
+                            {/* Quick Block Actions */}
+                            <div className="pt-3 border-t border-slate-200 dark:border-[#1C3E63] flex flex-wrap items-center justify-between gap-2">
+                                <span className="text-[11px] font-bold text-slate-400">Quick Action:</span>
+                                <div className="flex flex-wrap gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => {
+                                            if (!confirm(`Block phone ${phone}?`)) return;
+                                            router.post('/admin/blocklist/quick', {
+                                                phone,
+                                                reason: 'Blocked from Fraud Check',
+                                            }, { preserveScroll: true, onSuccess: () => onClose() });
+                                        }}
+                                        className="px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-500 text-xs font-bold hover:bg-rose-500/20 cursor-pointer flex items-center gap-1"
+                                    >
+                                        <Ban className="w-3.5 h-3.5" /> Block Phone
+                                    </button>
+                                    {ipAddress && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                if (!confirm(`Block IP ${ipAddress}?`)) return;
+                                                router.post('/admin/blocklist/quick', {
+                                                    ip_address: ipAddress,
+                                                    reason: 'Blocked from Fraud Check',
+                                                }, { preserveScroll: true, onSuccess: () => onClose() });
+                                            }}
+                                            className="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-500 text-xs font-bold hover:bg-amber-500/20 cursor-pointer flex items-center gap-1"
+                                        >
+                                            <Ban className="w-3.5 h-3.5" /> Block IP
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
                         </>
                     )}
                 </div>

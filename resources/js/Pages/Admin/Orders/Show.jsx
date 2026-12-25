@@ -676,6 +676,65 @@ export default function OrderShow({
                                     {order.city} {order.postal_code ? `- ${order.postal_code}` : ''}
                                 </div>
                             </div>
+
+                            {/* Quick Block Controls (Phone / IP / Device) */}
+                            <div className="pt-3 border-t border-slate-100 dark:border-[#1C3E63]/50 space-y-2">
+                                <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                                    Quick Fraud Block
+                                </div>
+                                {order.ip_address && (
+                                    <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                                        IP: {order.ip_address}
+                                    </div>
+                                )}
+                                <div className="flex flex-wrap gap-1.5">
+                                    {order.customer_phone && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                if (!confirm(`Block phone ${order.customer_phone}?`)) return;
+                                                router.post('/admin/blocklist/quick', {
+                                                    phone: order.customer_phone,
+                                                    reason: `Blocked from Order #${order.order_number}`,
+                                                }, { preserveScroll: true });
+                                            }}
+                                            className="px-2.5 py-1 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-500 text-[11px] font-bold hover:bg-rose-500/20 cursor-pointer"
+                                        >
+                                            Block Phone
+                                        </button>
+                                    )}
+                                    {order.ip_address && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                if (!confirm(`Block IP ${order.ip_address}?`)) return;
+                                                router.post('/admin/blocklist/quick', {
+                                                    ip_address: order.ip_address,
+                                                    reason: `Blocked from Order #${order.order_number}`,
+                                                }, { preserveScroll: true });
+                                            }}
+                                            className="px-2.5 py-1 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-[11px] font-bold hover:bg-amber-500/20 cursor-pointer"
+                                        >
+                                            Block IP
+                                        </button>
+                                    )}
+                                    {order.device_token && (
+                                        <button
+                                            type="button"
+                                            onClick={() => {
+                                                if (!confirm('Block this customer device?')) return;
+                                                router.post('/admin/blocklist/quick', {
+                                                    device_token: order.device_token,
+                                                    reason: `Blocked from Order #${order.order_number}`,
+                                                }, { preserveScroll: true });
+                                            }}
+                                            className="px-2.5 py-1 rounded-lg bg-purple-500/10 border border-purple-500/30 text-purple-500 text-[11px] font-bold hover:bg-purple-500/20 cursor-pointer"
+                                        >
+                                            Block Device
+                                        </button>
+                                    )}
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

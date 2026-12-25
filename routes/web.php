@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\AbandonedCheckoutController as AdminAbandonedCheckoutController;
 use App\Http\Controllers\Admin\Auth\AdminAuthController;
 use App\Http\Controllers\Admin\BannerController;
+use App\Http\Controllers\Admin\BlocklistController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\CouponController;
@@ -230,6 +231,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Phase 14: Orders & Fulfillment Management
         Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
         Route::post('/fraud-check', [FraudCheckController::class, 'check'])->name('fraud-check.check');
+
+        // Blocklist (IP, Phone, Device)
+        Route::get('/blocklist', [BlocklistController::class, 'index'])->name('blocklist.index');
+        Route::post('/blocklist', [BlocklistController::class, 'store'])->name('blocklist.store');
+        Route::post('/blocklist/quick', [BlocklistController::class, 'quickBlock'])->name('blocklist.quick');
+        Route::patch('/blocklist/{blockedEntity}/toggle', [BlocklistController::class, 'toggle'])->name('blocklist.toggle');
+        Route::delete('/blocklist/{blockedEntity}', [BlocklistController::class, 'destroy'])->name('blocklist.destroy');
         Route::get('/abandoned-checkouts', [AdminAbandonedCheckoutController::class, 'index'])->name('abandoned-checkouts.index');
         Route::patch('/abandoned-checkouts/{abandonedCheckout}/note', [AdminAbandonedCheckoutController::class, 'updateNote'])->name('abandoned-checkouts.note');
         Route::post('/abandoned-checkouts/{abandonedCheckout}/create-order', [AdminAbandonedCheckoutController::class, 'createOrder'])->name('abandoned-checkouts.create-order');
