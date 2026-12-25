@@ -534,44 +534,38 @@ export default function ProductDetail({
                                 <div className="col-md-6 col-12">
                                     <div className="product-summary">
                                         {/* Title */}
-                                        <h1 className="fw-bold text-dark mb-2" style={{ fontSize: '24px', lineHeight: 1.3 }}>
+                                        <h1 className="fw-bold text-dark mb-1" style={{ fontSize: '24px', lineHeight: 1.3 }}>
                                             {product.name}
                                         </h1>
 
-                                        {/* Stock & Rating/Category Row */}
-                                        <div className="d-flex flex-wrap align-items-center gap-2 mb-3">
-                                            {isOutOfStock ? (
-                                                <span className="badge bg-danger text-white px-2 py-1 font-size-11">
-                                                    Out of Stock
-                                                </span>
-                                            ) : isLowStock ? (
-                                                <span className="badge bg-warning text-dark px-2 py-1 font-size-11">
-                                                    Only {currentStock} In Stock
-                                                </span>
-                                            ) : (
-                                                <span className="badge px-2 py-1 font-size-11" style={{ backgroundColor: '#ecfdf5', color: '#0b8253', border: '1px solid #a7f3d0' }}>
-                                                    {currentStock} In Stock
-                                                </span>
-                                            )}
-                                            {product.category && (
+                                        {/* by BRAND */}
+                                        {product.brand && (
+                                            <div className="font-size-13 text-muted mb-2.5">
+                                                by{' '}
                                                 <Link
-                                                    href={`/shop?category=${product.category.slug}`}
-                                                    className="font-size-12 text-muted text-decoration-none"
+                                                    href={`/shop?brand=${product.brand.slug}`}
+                                                    className="text-decoration-none fw-semibold text-uppercase"
+                                                    style={{ color: '#2563eb' }}
                                                 >
-                                                    {product.category.name}
+                                                    {product.brand.name}
                                                 </Link>
-                                            )}
-                                        </div>
+                                            </div>
+                                        )}
 
-                                        {/* Price + Quantity Row */}
-                                        <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
-                                            <div className="d-flex align-items-baseline gap-2">
-                                                <span className="fw-bold" style={{ fontSize: '24px', color: '#0b8253' }}>
+                                        {/* Price + Save % + Quantity Stepper */}
+                                        <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
+                                            <div className="d-flex align-items-baseline flex-wrap gap-2">
+                                                <span className="fw-bold" style={{ fontSize: '24px', color: '#dc2626' }}>
                                                     {currencySymbol}{Number(currentPrice).toLocaleString()}
                                                 </span>
                                                 {originalPrice && (
                                                     <span className="text-muted text-decoration-line-through font-size-16">
                                                         {currencySymbol}{Number(originalPrice).toLocaleString()}
+                                                    </span>
+                                                )}
+                                                {hasDiscount && discountPercent && (
+                                                    <span className="font-size-14 fw-medium text-dark">
+                                                        (Save <span className="text-danger fw-bold">{discountPercent}%</span>)
                                                     </span>
                                                 )}
                                             </div>
@@ -600,6 +594,36 @@ export default function ProductDetail({
                                                     <i className="ri-add-line font-size-14" />
                                                 </button>
                                             </div>
+                                        </div>
+
+                                        {/* Star Rating */}
+                                        <div className="d-flex align-items-center gap-1 mb-2" style={{ color: '#f59e0b', fontSize: '15px' }}>
+                                            {[1, 2, 3, 4, 5].map((s) => (
+                                                <i
+                                                    key={s}
+                                                    className={s <= Math.round(Number(product.rating || 5)) ? 'ri-star-fill' : 'ri-star-line'}
+                                                />
+                                            ))}
+                                        </div>
+
+                                        {/* Stock Status */}
+                                        <div className="mb-3">
+                                            {isOutOfStock ? (
+                                                <span className="d-inline-flex align-items-center gap-1.5 font-size-13 fw-bold text-danger">
+                                                    <i className="ri-close-circle-fill font-size-16" />
+                                                    Out of Stock
+                                                </span>
+                                            ) : isLowStock ? (
+                                                <span className="d-inline-flex align-items-center gap-1.5 font-size-13 fw-bold text-warning">
+                                                    <i className="ri-checkbox-circle-fill font-size-16" />
+                                                    Only {currentStock} In Stock
+                                                </span>
+                                            ) : (
+                                                <span className="d-inline-flex align-items-center gap-1.5 font-size-13 fw-bold" style={{ color: '#0b8253' }}>
+                                                    <i className="ri-checkbox-circle-fill font-size-16" />
+                                                    In Stock
+                                                </span>
+                                            )}
                                         </div>
 
                                         {/* Interactive Variant Selector */}
@@ -685,7 +709,7 @@ export default function ProductDetail({
                                             currencySymbol={currencySymbol}
                                         />
 
-                                        {/* Dual Action Buttons: Add To Cart + Order Now + Wishlist */}
+                                        {/* Dual Action Buttons: Add to Bag + Buy Now + Wishlist */}
                                         <div className="d-flex align-items-center gap-2 my-3">
                                             <button
                                                 type="button"
@@ -696,7 +720,7 @@ export default function ProductDetail({
                                                 }`}
                                             >
                                                 <i className="ri-shopping-cart-2-line font-size-15" />
-                                                <span>{isAddingToCart ? 'Adding...' : (isOutOfStock ? 'Sold Out' : 'Add To Cart')}</span>
+                                                <span>{isAddingToCart ? 'Adding...' : (isOutOfStock ? 'Sold Out' : 'Add to Bag')}</span>
                                             </button>
 
                                             <button
@@ -708,7 +732,7 @@ export default function ProductDetail({
                                                 }`}
                                             >
                                                 <i className="ri-shopping-bag-3-line font-size-15" />
-                                                <span>{isOrderingNow ? 'Processing...' : 'Order Now'}</span>
+                                                <span>{isOrderingNow ? 'Processing...' : 'Buy Now'}</span>
                                             </button>
 
                                             <button
@@ -726,10 +750,47 @@ export default function ProductDetail({
                                             </button>
                                         </div>
 
-                                        {/* Delivery Highlight */}
-                                        <div className="d-flex align-items-center gap-2 font-size-13 fw-medium mb-3" style={{ color: '#0b8253' }}>
-                                            <i className="ri-truck-line font-size-16" />
-                                            <span>Fast Nationwide Delivery • Cash on Delivery Available</span>
+                                        {/* Product Meta Card (SKU, Brand, Category, Delivery) */}
+                                        <div className="bg-white border rounded-3 p-3.5 shadow-sm mb-3">
+                                            <div className="row g-2 font-size-13">
+                                                <div className="col-4 text-muted">SKU</div>
+                                                <div className="col-8 fw-medium text-dark font-monospace">
+                                                    {selectedVariant?.sku || product.sku || '—'}
+                                                </div>
+
+                                                {product.brand && (
+                                                    <>
+                                                        <div className="col-4 text-muted">Brand</div>
+                                                        <div className="col-8 fw-medium text-dark text-uppercase">
+                                                            <Link
+                                                                href={`/shop?brand=${product.brand.slug}`}
+                                                                className="text-dark text-decoration-none hover-underline"
+                                                            >
+                                                                {product.brand.name}
+                                                            </Link>
+                                                        </div>
+                                                    </>
+                                                )}
+
+                                                {product.category && (
+                                                    <>
+                                                        <div className="col-4 text-muted">Category</div>
+                                                        <div className="col-8 fw-medium text-dark">
+                                                            <Link
+                                                                href={`/shop?category=${product.category.slug}`}
+                                                                className="text-dark text-decoration-none hover-underline"
+                                                            >
+                                                                {product.category.name}
+                                                            </Link>
+                                                        </div>
+                                                    </>
+                                                )}
+
+                                                <div className="col-4 text-muted">Delivery</div>
+                                                <div className="col-8 fw-medium" style={{ color: '#0b8253' }}>
+                                                    Cash on Delivery Available
+                                                </div>
+                                            </div>
                                         </div>
 
                                         {/* Out of Stock Back-In-Stock Alert Form */}
