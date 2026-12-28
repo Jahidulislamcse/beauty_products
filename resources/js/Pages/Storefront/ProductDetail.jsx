@@ -791,6 +791,11 @@ export default function ProductDetail({
                                                     Cash on Delivery Available
                                                 </div>
                                             </div>
+                                            {product.short_description && (
+                                                <p className="font-size-13 text-secondary mb-0 mt-3 pt-2.5 border-top">
+                                                    {product.short_description}
+                                                </p>
+                                            )}
                                         </div>
 
                                         {/* Out of Stock Back-In-Stock Alert Form */}
@@ -835,29 +840,6 @@ export default function ProductDetail({
                                                 <span>Added <strong>{quantity}x {product.name}</strong> to cart!</span>
                                             </div>
                                         )}
-
-                                        {/* Clean Product Metadata Card (Brand, Type, SKU) */}
-                                        <div className="oubd-pd-meta-card">
-                                            <div className="oubd-pd-meta-row">
-                                                <span className="meta-label">Brand:</span>
-                                                <span className="meta-value">{product.brand?.name || 'ORIO STYLE'}</span>
-                                            </div>
-                                            {product.category && (
-                                                <div className="oubd-pd-meta-row">
-                                                    <span className="meta-label">Category:</span>
-                                                    <span className="meta-value">{product.category.name}</span>
-                                                </div>
-                                            )}
-                                            <div className="oubd-pd-meta-row">
-                                                <span className="meta-label">SKU:</span>
-                                                <span className="meta-value font-mono">{selectedVariant ? selectedVariant.sku : product.sku}</span>
-                                            </div>
-                                            {product.short_description && (
-                                                <p className="font-size-13 text-secondary mb-0 mt-2 pt-2 border-top">
-                                                    {product.short_description}
-                                                </p>
-                                            )}
-                                        </div>
                                     </div>
                                 </div>
                             </div>
