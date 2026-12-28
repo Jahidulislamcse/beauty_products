@@ -206,7 +206,7 @@ export default function Checkout({
                                         <div className="row g-3">
                                             <div className="col-sm-6">
                                                 <div
-                                                    onClick={() => setData('delivery_zone', 'inside_dhaka')}
+                                                    onClick={() => setData(prev => ({ ...prev, delivery_zone: 'inside_dhaka', city: 'Dhaka' }))}
                                                     className={`card h-100 p-3 rounded-4 cursor-pointer border transition-all ${
                                                         data.delivery_zone === 'inside_dhaka'
                                                             ? 'border-dark bg-light shadow-xs'
@@ -221,7 +221,7 @@ export default function Checkout({
                                                                 name="delivery_zone"
                                                                 id="zone-inside"
                                                                 checked={data.delivery_zone === 'inside_dhaka'}
-                                                                onChange={() => setData('delivery_zone', 'inside_dhaka')}
+                                                                onChange={() => setData(prev => ({ ...prev, delivery_zone: 'inside_dhaka', city: 'Dhaka' }))}
                                                                 className="form-check-input mt-0"
                                                             />
                                                             <label htmlFor="zone-inside" className="fw-bold font-size-14 text-dark mb-0 cursor-pointer">
@@ -245,7 +245,7 @@ export default function Checkout({
 
                                             <div className="col-sm-6">
                                                 <div
-                                                    onClick={() => setData('delivery_zone', 'outside_dhaka')}
+                                                    onClick={() => setData(prev => ({ ...prev, delivery_zone: 'outside_dhaka', city: 'Outside Dhaka' }))}
                                                     className={`card h-100 p-3 rounded-4 cursor-pointer border transition-all ${
                                                         data.delivery_zone === 'outside_dhaka'
                                                             ? 'border-dark bg-light shadow-xs'
@@ -260,7 +260,7 @@ export default function Checkout({
                                                                 name="delivery_zone"
                                                                 id="zone-outside"
                                                                 checked={data.delivery_zone === 'outside_dhaka'}
-                                                                onChange={() => setData('delivery_zone', 'outside_dhaka')}
+                                                                onChange={() => setData(prev => ({ ...prev, delivery_zone: 'outside_dhaka', city: 'Outside Dhaka' }))}
                                                                 className="form-check-input mt-0"
                                                             />
                                                             <label htmlFor="zone-outside" className="fw-bold font-size-14 text-dark mb-0 cursor-pointer">
@@ -291,11 +291,11 @@ export default function Checkout({
                                             </label>
                                             <textarea
                                                 name="shipping_address"
-                                                rows="3"
+                                                rows="2"
                                                 value={data.shipping_address}
                                                 onChange={(e) => setData('shipping_address', e.target.value)}
                                                 className={`form-control rounded-3 font-size-14 ${errors.shipping_address ? 'is-invalid' : ''}`}
-                                                placeholder="House/Apartment #, Road #, Sector/Area, Landmark..."
+                                                placeholder="House/Apartment #, Road #, Area/Thana, District..."
                                                 required
                                             />
                                             {errors.shipping_address && (
@@ -303,21 +303,7 @@ export default function Checkout({
                                             )}
                                         </div>
 
-                                        <div className="col-md-6">
-                                            <label className="form-label font-size-12 fw-bold text-uppercase text-muted">
-                                                City / District
-                                            </label>
-                                            <input
-                                                type="text"
-                                                name="city"
-                                                value={data.city}
-                                                onChange={(e) => setData('city', e.target.value)}
-                                                className="form-control rounded-3 font-size-14 py-2.5"
-                                                placeholder="e.g. Dhaka, Chittagong, Sylhet"
-                                            />
-                                        </div>
-
-                                        <div className="col-md-6">
+                                        <div className="col-12">
                                             <label className="form-label font-size-12 fw-bold text-uppercase text-muted">
                                                 Order Notes <span className="text-muted fw-normal font-size-11">(Optional)</span>
                                             </label>
