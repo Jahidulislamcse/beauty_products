@@ -53,7 +53,7 @@ class OrderTrackingController extends Controller
 
         $currencySymbol = (string) $this->settingService->get('currency_symbol', '৳');
         $supportPhone = (string) $this->settingService->get('support_phone', '01XXXXXXXXX');
-        $supportEmail = (string) $this->settingService->get('support_email', 'support@oriostyle.com');
+        $supportEmail = (string) $this->settingService->get('support_email', 'support@LadyShope.com');
 
         return Inertia::render('Storefront/TrackOrder', [
             'trackedOrder' => $trackedOrder,

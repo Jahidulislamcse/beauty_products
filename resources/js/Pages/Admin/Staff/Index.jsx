@@ -654,7 +654,7 @@ export default function StaffIndex({
                             label="Email Address"
                             type="email"
                             required
-                            placeholder="jahid@oriostyle.com"
+                            placeholder="jahid@LadyShope.com"
                             value={formData.email}
                             onChange={(e) => setFormData('email', e.target.value)}
                             error={formErrors.email}
@@ -847,7 +847,7 @@ export default function StaffIndex({
                             label="Email Address"
                             type="email"
                             required
-                            placeholder="jahid@oriostyle.com"
+                            placeholder="jahid@LadyShope.com"
                             value={formData.email}
                             onChange={(e) => setFormData('email', e.target.value)}
                             error={formErrors.email}

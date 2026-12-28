@@ -3,8 +3,8 @@ import { Head, Link } from '@inertiajs/react';
 import StorefrontLayout from '@/Layouts/StorefrontLayout';
 
 export default function About({ settings = {} }) {
-    const siteName = settings.site_name || 'ORIO STYLE';
-    const title = settings.about_title || 'About ORIO STYLE';
+    const siteName = settings.site_name || 'LadyShope';
+    const title = settings.about_title || 'About LadyShope';
     const subtitle = settings.about_subtitle || 'Crafting Contemporary Elegance & Everyday Luxury';
     const content = settings.about_content || '';
     const mission = settings.about_mission || '';
@@ -63,7 +63,7 @@ export default function About({ settings = {} }) {
                                 ) : (
                                     <>
                                         <p className="text-secondary font-size-15 leading-relaxed mb-3">
-                                            Founded with a singular vision to redefine luxury fashion in Bangladesh, ORIO STYLE blends heritage tailoring with modern, forward-thinking silhouettes.
+                                            Founded with a singular vision to redefine luxury fashion in Bangladesh, LadyShope blends heritage tailoring with modern, forward-thinking silhouettes.
                                         </p>
                                         <p className="text-secondary font-size-15 leading-relaxed mb-3">
                                             Each garment is an embodiment of precision—from hand-selected Egyptian Giza cottons to rich jacquard silks and authentic selvedge denim. We believe luxury should be tactile, enduring, and effortlessly versatile.
@@ -84,7 +84,7 @@ export default function About({ settings = {} }) {
                                 <div className="rounded-3 overflow-hidden shadow-lg border border-light">
                                     <img
                                         src="/storefront/img/common/about-1.png"
-                                        alt="About ORIO STYLE Tailoring"
+                                        alt="About LadyShope Tailoring"
                                         className="img-fluid w-100 object-fit-cover"
                                         onError={(e) => {
                                             e.currentTarget.src = '/storefront/img/banner/1.jpg';

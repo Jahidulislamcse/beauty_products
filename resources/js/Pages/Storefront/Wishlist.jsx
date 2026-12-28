@@ -9,7 +9,7 @@ export default function Wishlist({
 }) {
     const { settings = {} } = usePage().props;
     const currencySymbol = settings.currency_symbol || '৳';
-    const siteName = settings.site_name || 'ORIO STYLE';
+    const siteName = settings.site_name || 'LadyShope';
 
     const [movingId, setMovingId] = useState(null);
     const [removingId, setRemovingId] = useState(null);

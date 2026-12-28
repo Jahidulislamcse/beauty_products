@@ -10,9 +10,9 @@
 				</a>
 				<a href="{{ route('home') }}" class="logo">
 					@if(!empty($settings['site_logo']))
-						<img src="{{ $settings['site_logo'] }}" alt="{{ $settings['site_name'] ?? 'ORIO STYLE' }}" style="max-height: 40px;">
+						<img src="{{ $settings['site_logo'] }}" alt="{{ $settings['site_name'] ?? 'LadyShope' }}" style="max-height: 40px;">
 					@else
-						<img src="{{ asset('storefront/img/logo/logo.png') }}" alt="{{ $settings['site_name'] ?? 'ORIO STYLE' }}">
+						<img src="{{ asset('storefront/img/logo/logo.png') }}" alt="{{ $settings['site_name'] ?? 'LadyShope' }}">
 					@endif
 				</a>
 				<a href="javascript:void(0)" class="mn-toggle-menu">

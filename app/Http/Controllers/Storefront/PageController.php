@@ -15,7 +15,7 @@ class PageController extends Controller
     ) {}
 
     /**
-     * Display About ORIO STYLE Page.
+     * Display About LadyShope Page.
      */
     public function about(Request $request): Response
     {

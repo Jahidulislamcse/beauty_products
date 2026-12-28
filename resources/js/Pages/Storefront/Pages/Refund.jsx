@@ -3,7 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import StorefrontLayout from '@/Layouts/StorefrontLayout';
 
 export default function Refund({ settings = {} }) {
-    const siteName = settings.site_name || 'ORIO STYLE';
+    const siteName = settings.site_name || 'LadyShope';
     const title = settings.refund_title || 'Refund, Return & Exchange Policy';
     const content = settings.refund_content || '';
 
@@ -114,7 +114,7 @@ export default function Refund({ settings = {} }) {
                                         })
                                     ) : (
                                         <p>
-                                            At ORIO STYLE, we offer a hassle-free 7-day exchange and refund policy for all qualifying purchases.
+                                            At LadyShope, we offer a hassle-free 7-day exchange and refund policy for all qualifying purchases.
                                         </p>
                                     )}
                                 </div>

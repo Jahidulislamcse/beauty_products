@@ -47,7 +47,7 @@ class WishlistController extends Controller
                 'stock_quantity' => (int) $product->stock_quantity,
                 'is_in_stock' => (int) $product->stock_quantity > 0,
                 'primary_image_url' => $product->primary_image_url,
-                'brand_name' => $product->brand?->name ?? 'ORIO STYLE',
+                'brand_name' => $product->brand?->name ?? 'LadyShope',
                 'created_at' => $record->created_at?->toIso8601String(),
             ];
         })->filter()->values();

@@ -64,7 +64,7 @@ export default function ProductCard({
             <div className="oubd-product-img-wrap">
                 {/* Brand Tag watermark */}
                 <span className="oubd-product-brand-tag">
-                    {product.brand?.name || 'ORIO STYLE'}
+                    {product.brand?.name || 'LadyShope'}
                 </span>
 
                 {/* Top-Right Badges & Wishlist Action (Side-by-Side, Zero Overlap) */}

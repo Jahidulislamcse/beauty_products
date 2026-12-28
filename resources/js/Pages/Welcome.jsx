@@ -3,7 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import { Sparkles, LayoutDashboard, LogIn, LogOut } from 'lucide-react';
 
 export default function Welcome({ appName, auth, settings = {} }) {
-    const siteName = settings?.site_name || appName || 'ORIO STYLE LTD';
+    const siteName = settings?.site_name || appName || 'LadyShope LTD';
     const siteLogo = settings?.site_logo;
     const siteFavicon = settings?.site_favicon;
 

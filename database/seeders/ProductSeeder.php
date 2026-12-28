@@ -410,7 +410,7 @@ class ProductSeeder extends Seeder
                     'is_active' => $pData['is_active'],
                     'is_featured' => $pData['is_featured'],
                     'is_new_arrival' => $pData['is_new_arrival'],
-                    'meta_title' => $pData['name'] . ' - ORIO Style',
+                    'meta_title' => $pData['name'] . ' - LadyShope',
                     'meta_description' => $pData['short_description'],
                 ]
             );

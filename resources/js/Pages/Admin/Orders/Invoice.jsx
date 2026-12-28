@@ -7,13 +7,13 @@ export default function OrderInvoice({ order = {} }) {
     const { settings = {} } = usePage().props;
     const [invoiceMode, setInvoiceMode] = useState('a4'); // 'a4' or 'thermal'
 
-    const siteName = settings.site_name || 'ORIO STYLE';
-    const legalCompanyName = settings.legal_company_name || 'ORIO STYLE E-Commerce Ltd.';
+    const siteName = settings.site_name || 'LadyShope';
+    const legalCompanyName = settings.legal_company_name || 'LadyShope E-Commerce Ltd.';
     const taxBinNumber = settings.tax_bin_number || 'BIN-009823412';
     const storeAddress = settings.store_address || 'House 12, Road 4, Banani, Dhaka - 1213, Bangladesh';
     const supportPhone = settings.support_phone || '+880 1700-000000';
-    const supportEmail = settings.support_email || 'support@oriostyle.com';
-    const footerNotes = settings.invoice_footer_notes || 'Thank you for shopping with ORIO STYLE! Goods once sold can be exchanged within 07 days with original invoice.';
+    const supportEmail = settings.support_email || 'support@LadyShope.com';
+    const footerNotes = settings.invoice_footer_notes || 'Thank you for shopping with LadyShope! Goods once sold can be exchanged within 07 days with original invoice.';
     const currencySymbol = order.currency_symbol || settings.currency_symbol || settings.default_currency_symbol || '৳';
 
     const formatCurrency = (amount) => {

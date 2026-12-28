@@ -5,11 +5,11 @@
 	<meta charset="utf-8">
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<meta name="keywords" content="ecommerce, store, fashion, super store, online shop, {{ $settings['site_name'] ?? 'ORIO STYLE' }}">
+	<meta name="keywords" content="ecommerce, store, fashion, super store, online shop, {{ $settings['site_name'] ?? 'LadyShope' }}">
 	<meta name="description" content="{{ $settings['site_tagline'] ?? 'Enterprise Single-Vendor E-Commerce Platform' }}">
 	<meta name="csrf-token" content="{{ csrf_token() }}">
 
-	<title>@yield('title', ($settings['site_name'] ?? 'ORIO STYLE') . ' - ' . ($settings['site_tagline'] ?? 'E-Commerce Store'))</title>
+	<title>@yield('title', ($settings['site_name'] ?? 'LadyShope') . ' - ' . ($settings['site_tagline'] ?? 'E-Commerce Store'))</title>
 
 	<!-- App Favicon -->
 	@if(!empty($settings['site_favicon']))

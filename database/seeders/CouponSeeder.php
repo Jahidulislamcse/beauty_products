@@ -18,7 +18,7 @@ class CouponSeeder extends Seeder
         $coupons = [
             [
                 'code' => 'ORIO10',
-                'name' => 'Welcome to ORIO Style 10% Off',
+                'name' => 'Welcome to LadyShope 10% Off',
                 'description' => 'Enjoy 10% off your shopping bag across all contemporary luxury menswear and womenswear collections.',
                 'discount_type' => 'percentage',
                 'discount_value' => 10.00,

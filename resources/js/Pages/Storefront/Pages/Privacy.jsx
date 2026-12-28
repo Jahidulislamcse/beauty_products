@@ -3,7 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import StorefrontLayout from '@/Layouts/StorefrontLayout';
 
 export default function Privacy({ settings = {} }) {
-    const siteName = settings.site_name || 'ORIO STYLE';
+    const siteName = settings.site_name || 'LadyShope';
     const title = settings.privacy_title || 'Privacy Policy';
     const content = settings.privacy_content || '';
 
@@ -75,7 +75,7 @@ export default function Privacy({ settings = {} }) {
                                         })
                                     ) : (
                                         <p>
-                                            At ORIO STYLE LTD, protecting your privacy and personal data is our foundational commitment.
+                                            At LadyShope LTD, protecting your privacy and personal data is our foundational commitment.
                                         </p>
                                     )}
                                 </div>
@@ -86,7 +86,7 @@ export default function Privacy({ settings = {} }) {
                                         <p className="text-muted font-size-12 mb-0">Exercise your rights under data privacy regulations.</p>
                                     </div>
                                     <a
-                                        href={`mailto:${settings.support_email || 'privacy@oriostyle.com'}`}
+                                        href={`mailto:${settings.support_email || 'privacy@LadyShope.com'}`}
                                         className="btn btn-dark btn-sm font-size-12 fw-bold px-3 py-2 rounded-1 text-nowrap"
                                     >
                                         Contact Privacy Officer

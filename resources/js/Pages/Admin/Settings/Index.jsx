@@ -365,7 +365,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                             label="Storefront Site Name"
                                             value={data.site_name}
                                             onChange={(e) => setData('site_name', e.target.value)}
-                                            placeholder="e.g. ORIO STYLE LTD"
+                                            placeholder="e.g. LadyShope LTD"
                                             required
                                             error={errors.site_name}
                                             helpText="Rendered in headers, title tags, and outgoing notices."
@@ -386,7 +386,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                         label="Footer Copyright Statement"
                                         value={data.copyright_text}
                                         onChange={(e) => setData('copyright_text', e.target.value)}
-                                        placeholder="e.g. © 2026 ORIO STYLE LTD. All rights reserved."
+                                        placeholder="e.g. © 2026 LadyShope LTD. All rights reserved."
                                         error={errors.copyright_text}
                                     />
                                 </div>
@@ -563,7 +563,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                     </p>
                                     <div className="p-3 bg-[#FDFBF5] dark:bg-[#071324] rounded-xl border border-[#F5E7C2] dark:border-[#D4AF37]/30 text-xs space-y-1">
                                         <span className="font-bold text-[#926F18] dark:text-[#EBD495] block">Current Storefront Name:</span>
-                                        <p className="font-mono text-[#0E2038] dark:text-white font-semibold truncate">{data.site_name || 'ORIO STYLE'}</p>
+                                        <p className="font-mono text-[#0E2038] dark:text-white font-semibold truncate">{data.site_name || 'LadyShope'}</p>
                                     </div>
                                 </div>
                             </div>
@@ -999,7 +999,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                     type="email"
                                     value={data.support_email}
                                     onChange={(e) => setData('support_email', e.target.value)}
-                                    placeholder="support@oriostyle.com"
+                                    placeholder="support@LadyShope.com"
                                     error={errors.support_email}
                                 />
                             </div>
@@ -1221,7 +1221,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                     label="Registered Corporate Legal Name"
                                     value={data.legal_company_name}
                                     onChange={(e) => setData('legal_company_name', e.target.value)}
-                                    placeholder="ORIO STYLE E-Commerce Ltd."
+                                    placeholder="LadyShope E-Commerce Ltd."
                                     error={errors.legal_company_name}
                                     helpText="Printed on official VAT receipts & thermal invoices."
                                 />
@@ -1323,7 +1323,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                     rows={3}
                                     value={data.invoice_footer_notes}
                                     onChange={(e) => setData('invoice_footer_notes', e.target.value)}
-                                    placeholder="Thank you for shopping with ORIO STYLE! Goods once sold can be exchanged within 7 days with original invoice."
+                                    placeholder="Thank you for shopping with LadyShope! Goods once sold can be exchanged within 7 days with original invoice."
                                     className="block w-full py-2 sm:py-2.5 px-3.5 bg-white dark:bg-[#071324] border border-slate-200 dark:border-[#1C3E63] rounded-xl text-[#0E2038] dark:text-white placeholder-slate-400 dark:placeholder-[#5E8CB6] text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/30 focus:border-[#D4AF37] transition font-medium"
                                 />
                                 {errors.invoice_footer_notes && <p className="mt-1 text-xs text-rose-500">{errors.invoice_footer_notes}</p>}
@@ -1377,7 +1377,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                     label="Facebook Page URL"
                                     value={data.facebook_url}
                                     onChange={(e) => setData('facebook_url', e.target.value)}
-                                    placeholder="https://facebook.com/oriostyle"
+                                    placeholder="https://facebook.com/LadyShope"
                                     error={errors.facebook_url}
                                 />
 
@@ -1386,7 +1386,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                     label="Instagram Handle URL"
                                     value={data.instagram_url}
                                     onChange={(e) => setData('instagram_url', e.target.value)}
-                                    placeholder="https://instagram.com/oriostyle"
+                                    placeholder="https://instagram.com/LadyShope"
                                     error={errors.instagram_url}
                                 />
 
@@ -1395,7 +1395,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                     label="YouTube Channel URL"
                                     value={data.youtube_url}
                                     onChange={(e) => setData('youtube_url', e.target.value)}
-                                    placeholder="https://youtube.com/@oriostyle"
+                                    placeholder="https://youtube.com/@LadyShope"
                                     error={errors.youtube_url}
                                 />
 
@@ -1404,7 +1404,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                     label="TikTok Profile URL"
                                     value={data.tiktok_url}
                                     onChange={(e) => setData('tiktok_url', e.target.value)}
-                                    placeholder="https://tiktok.com/@oriostyle"
+                                    placeholder="https://tiktok.com/@LadyShope"
                                     error={errors.tiktok_url}
                                 />
 
@@ -1413,7 +1413,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                     label="Twitter / X Profile URL"
                                     value={data.twitter_url}
                                     onChange={(e) => setData('twitter_url', e.target.value)}
-                                    placeholder="https://x.com/oriostyle"
+                                    placeholder="https://x.com/LadyShope"
                                     error={errors.twitter_url}
                                 />
 
@@ -1422,7 +1422,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                     label="LinkedIn Company Page"
                                     value={data.linkedin_url}
                                     onChange={(e) => setData('linkedin_url', e.target.value)}
-                                    placeholder="https://linkedin.com/company/oriostyle"
+                                    placeholder="https://linkedin.com/company/LadyShope"
                                     error={errors.linkedin_url}
                                 />
                             </div>
@@ -1449,7 +1449,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                 label="Default Storefront Meta Page Title"
                                 value={data.meta_title}
                                 onChange={(e) => setData('meta_title', e.target.value)}
-                                placeholder="ORIO STYLE | Premium Fashion & Lifestyle"
+                                placeholder="LadyShope | Premium Fashion & Lifestyle"
                                 error={errors.meta_title}
                                 helpText="Rendered in search engine results and social previews."
                             />
@@ -1607,7 +1607,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                         hint="Default: /store-locator"
                                     />
                                     <FormInput
-                                        label="About ORIO STYLE URL"
+                                        label="About LadyShope URL"
                                         name="link_about_us"
                                         value={data.link_about_us}
                                         onChange={(e) => setData('link_about_us', e.target.value)}
@@ -1654,7 +1654,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                 </div>
                             </div>
 
-                            {/* 2. About ORIO STYLE Page Content */}
+                            {/* 2. About LadyShope Page Content */}
                             <div className="bg-white dark:bg-[#0E2038] border border-slate-200 dark:border-[#1C3E63]/70 rounded-2xl p-4 sm:p-6 shadow-xs space-y-4">
                                 <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-[#1C3E63]/60">
                                     <h3 className="text-base font-extrabold text-[#0E2038] dark:text-white">
@@ -1672,7 +1672,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                         value={data.about_title}
                                         onChange={(e) => setData('about_title', e.target.value)}
                                         error={errors.about_title}
-                                        placeholder="About ORIO STYLE"
+                                        placeholder="About LadyShope"
                                     />
                                     <FormInput
                                         label="Subtitle / Headline"
@@ -1845,7 +1845,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                         value={data.store_locator_subtitle}
                                         onChange={(e) => setData('store_locator_subtitle', e.target.value)}
                                         error={errors.store_locator_subtitle}
-                                        placeholder="Experience ORIO STYLE collections in person"
+                                        placeholder="Experience LadyShope collections in person"
                                     />
                                 </div>
 

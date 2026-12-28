@@ -3,7 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import StorefrontLayout from '@/Layouts/StorefrontLayout';
 
 export default function Terms({ settings = {} }) {
-    const siteName = settings.site_name || 'ORIO STYLE';
+    const siteName = settings.site_name || 'LadyShope';
     const title = settings.terms_title || 'Terms of Service';
     const content = settings.terms_content || '';
 
@@ -76,7 +76,7 @@ export default function Terms({ settings = {} }) {
                                         })
                                     ) : (
                                         <p>
-                                            Welcome to ORIO STYLE LTD. By accessing or using our services, you agree to comply with our Terms of Service.
+                                            Welcome to LadyShope LTD. By accessing or using our services, you agree to comply with our Terms of Service.
                                         </p>
                                     )}
                                 </div>
@@ -87,7 +87,7 @@ export default function Terms({ settings = {} }) {
                                         <p className="text-muted font-size-12 mb-0">Our legal compliance counsel is available for inquiry.</p>
                                     </div>
                                     <a
-                                        href={`mailto:${settings.support_email || 'legal@oriostyle.com'}`}
+                                        href={`mailto:${settings.support_email || 'legal@LadyShope.com'}`}
                                         className="btn btn-dark btn-sm font-size-12 fw-bold px-3 py-2 rounded-1 text-nowrap"
                                     >
                                         Contact Legal Desk

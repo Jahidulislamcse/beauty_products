@@ -35,7 +35,7 @@ export default function FaqAndSupportSection() {
     const rawNumber = settings.whatsapp_number || settings.support_phone || '+880 1700-000000';
     const cleanNumber = String(rawNumber).replace(/[^0-9]/g, '');
     const formattedNumber = (cleanNumber.length === 11 && cleanNumber.startsWith('01')) ? `88${cleanNumber}` : cleanNumber;
-    const siteName = settings.site_name || 'ORIO STYLE';
+    const siteName = settings.site_name || 'LadyShope';
     const waUrl = formattedNumber
         ? `https://wa.me/${formattedNumber}?text=${encodeURIComponent(`Hello ${siteName}, I need help with an order/inquiry.`)}`
         : 'https://wa.me/8801700000000';

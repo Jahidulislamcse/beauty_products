@@ -5,14 +5,14 @@ import { sanitizeImageUrl } from '@/Utils/image';
 const DEFAULT_SLIDES = [
     {
         id: 1,
-        title: "ORIO STYLE Luxury Collection",
+        title: "LadyShope Luxury Collection",
         subtitle: 'Elegance & Modern Distinction with Artisan Tailoring',
         link_url: '#new-arrivals',
         image_url: '/storefront/img/hero/2.jpg',
     },
     {
         id: 2,
-        title: "ORIO STYLE Signature Edition",
+        title: "LadyShope Signature Edition",
         subtitle: 'Elevate your wardrobe with bespoke shirts, panjabis and contemporary essentials',
         link_url: '/shop',
         image_url: '/storefront/img/hero/1.jpg',

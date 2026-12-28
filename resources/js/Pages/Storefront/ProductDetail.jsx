@@ -461,7 +461,7 @@ export default function ProductDetail({
 
     return (
         <StorefrontLayout navCategories={navCategories} headerSolid={true}>
-            <Head title={`${product.name} | ORIO STYLE`} />
+            <Head title={`${product.name} | LadyShope`} />
 
             {/* --- Breadcrumb Bar --- */}
             <div className="oubd-breadcrumb-strip py-2 py-md-3 border-bottom" style={{ backgroundColor: '#fcfcfc' }}>
@@ -933,7 +933,7 @@ export default function ProductDetail({
                                             <div className="row g-2 font-size-13">
                                                 <div className="col-sm-6">
                                                     <span className="text-muted">Brand:</span>{' '}
-                                                    <strong className="text-dark">{product.brand?.name || 'ORIO STYLE'}</strong>
+                                                    <strong className="text-dark">{product.brand?.name || 'LadyShope'}</strong>
                                                 </div>
                                                 <div className="col-sm-6">
                                                     <span className="text-muted">Category:</span>{' '}

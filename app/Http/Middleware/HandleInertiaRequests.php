@@ -51,7 +51,7 @@ class HandleInertiaRequests extends Middleware
 
         return [
             ...parent::share($request),
-            'appName' => $settings['site_name'] ?? config('app.name', 'ORIO STYLE'),
+            'appName' => $settings['site_name'] ?? config('app.name', 'LadyShope'),
             'settings' => $settings,
             'navCategories' => fn () => app(CategoryService::class)->getStorefrontNavTree(),
             'auth' => [

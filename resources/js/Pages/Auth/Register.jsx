@@ -5,7 +5,7 @@ import ThemeToggle from '@/Components/Common/ThemeToggle';
 
 export default function Register() {
     const { settings, flash } = usePage().props;
-    const siteName = settings?.site_name || 'ORIO STYLE LTD';
+    const siteName = settings?.site_name || 'LadyShope LTD';
     const siteLogo = settings?.site_logo;
     const siteFavicon = settings?.site_favicon;
 

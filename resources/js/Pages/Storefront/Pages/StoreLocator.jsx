@@ -3,9 +3,9 @@ import { Head, Link } from '@inertiajs/react';
 import StorefrontLayout from '@/Layouts/StorefrontLayout';
 
 export default function StoreLocator({ settings = {}, locations = [] }) {
-    const siteName = settings.site_name || 'ORIO STYLE';
+    const siteName = settings.site_name || 'LadyShope';
     const title = settings.store_locator_title || 'Flagship Stores & Studios';
-    const subtitle = settings.store_locator_subtitle || 'Experience ORIO STYLE collections in person at our bespoke retail spaces.';
+    const subtitle = settings.store_locator_subtitle || 'Experience LadyShope collections in person at our bespoke retail spaces.';
     const mapEmbedUrl = settings.store_locator_map_embed || 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3651.0474775463456!2d90.40428357597148!3d23.781320387570415!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3755c70c0c0587b1%3A0xc48c08182741d40c!2sBanani%2C%20Dhaka!5e0!3m2!1sen!2sbd!4v1715000000000!5m2!1sen!2sbd';
 
     const defaultLocations = [
@@ -159,7 +159,7 @@ export default function StoreLocator({ settings = {}, locations = [] }) {
                                         allowFullScreen=""
                                         loading="lazy"
                                         referrerPolicy="no-referrer-when-downgrade"
-                                        title="ORIO STYLE Store Location Map"
+                                        title="LadyShope Store Location Map"
                                     />
                                 </div>
                             </div>

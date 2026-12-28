@@ -11,10 +11,10 @@ export default function TrackOrder({
     userRecentOrders = [],
     currencySymbol = '৳',
     supportPhone = '01XXXXXXXXX',
-    supportEmail = 'support@oriostyle.com',
+    supportEmail = 'support@LadyShope.com',
 }) {
     const { auth = {}, settings = {} } = usePage().props;
-    const siteName = settings.site_name || 'ORIO STYLE';
+    const siteName = settings.site_name || 'LadyShope';
 
     const [orderNumber, setOrderNumber] = useState(searchedOrderNumber || '');
     const [phone, setPhone] = useState(searchedPhone || '');

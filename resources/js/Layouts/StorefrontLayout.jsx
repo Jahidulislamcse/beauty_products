@@ -37,7 +37,7 @@ function formatSocialUrl(platform, url) {
     }
 }
 
-function formatWhatsAppUrl(phone, siteName = 'ORIO STYLE') {
+function formatWhatsAppUrl(phone, siteName = 'LadyShope') {
     if (!phone) return null;
     const cleanNumber = String(phone).replace(/[^0-9]/g, '');
     if (!cleanNumber) return null;
@@ -80,7 +80,7 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
         ? directNavCategories
         : (sharedNavCategories || []);
 
-    const siteName = settings.site_name || 'ORIO STYLE';
+    const siteName = settings.site_name || 'LadyShope';
     const siteLogo = sanitizeImageUrl(settings.site_logo) || null;
     const siteLogoWhite = sanitizeImageUrl(settings.site_logo_white) || siteLogo;
     const currencySymbol = settings.currency_symbol || '৳';
@@ -956,9 +956,9 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
                                     </li>
                                     <li className="mb-2">
                                         {(settings.link_about_us || '/about-us').startsWith('http') ? (
-                                            <a href={settings.link_about_us || '/about-us'} target="_blank" rel="noopener noreferrer" className="text-muted text-decoration-none">About ORIO STYLE</a>
+                                            <a href={settings.link_about_us || '/about-us'} target="_blank" rel="noopener noreferrer" className="text-muted text-decoration-none">About LadyShope</a>
                                         ) : (
-                                            <Link href={settings.link_about_us || '/about-us'} className="text-muted text-decoration-none">About ORIO STYLE</Link>
+                                            <Link href={settings.link_about_us || '/about-us'} className="text-muted text-decoration-none">About LadyShope</Link>
                                         )}
                                     </li>
                                     <li className="mb-2">

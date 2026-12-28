@@ -4,7 +4,7 @@ import { Shield, Lock, Mail, Eye, EyeOff, ArrowRight, ArrowLeft, AlertCircle } f
 
 export default function AdminLogin({ status }) {
     const { settings = {}, flash = {} } = usePage().props;
-    const siteName = settings?.site_name || 'ORIO STYLE Backoffice';
+    const siteName = settings?.site_name || 'LadyShope Backoffice';
     const siteLogo = settings?.site_logo;
 
     const [showPassword, setShowPassword] = useState(false);

@@ -12,7 +12,7 @@ export default function Checkout({
 }) {
     const { settings = {} } = usePage().props;
     const currencySymbol = settings.currency_symbol || settings.default_currency_symbol || '৳';
-    const siteName = settings.site_name || 'ORIO STYLE';
+    const siteName = settings.site_name || 'LadyShope';
 
     // Shipping calculations
     const insideCharge = Number(shippingConfig.inside_charge || 70);

@@ -1,6 +1,6 @@
 @extends('storefront.layouts.app')
 
-@section('title', ($settings['site_name'] ?? 'ORIO STYLE') . ' - Enterprise Storefront')
+@section('title', ($settings['site_name'] ?? 'LadyShope') . ' - Enterprise Storefront')
 
 @section('content')
 <!-- Main Content Container Start -->

@@ -23,7 +23,7 @@ export default function Index({
     bentoSlots = {},
     categoryShowcases = [],
 }) {
-    const siteName = settings.site_name || 'ORIO STYLE';
+    const siteName = settings.site_name || 'LadyShope';
     const siteTagline = settings.site_tagline || 'Elevate Your Everyday Luxury & Contemporary Fashion';
     const currencySymbol = settings.currency_symbol || '৳';
 

@@ -58,7 +58,7 @@
 			</div>
 			<div class="row pt-4 border-top">
 				<div class="col-md-6">
-					<p class="mb-0 text-muted">{{ $settings['copyright_text'] ?? '© 2026 ORIO STYLE LTD. All rights reserved.' }}</p>
+					<p class="mb-0 text-muted">{{ $settings['copyright_text'] ?? '© 2026 LadyShope LTD. All rights reserved.' }}</p>
 				</div>
 				<div class="col-md-6 text-md-end">
 					<img src="{{ asset('storefront/img/banner/payment.png') }}" alt="Payment Methods" style="max-height: 30px;">

@@ -3,7 +3,7 @@ import { Head, Link } from '@inertiajs/react';
 import StorefrontLayout from '@/Layouts/StorefrontLayout';
 
 export default function Blogs({ settings = {}, posts = [] }) {
-    const siteName = settings.site_name || 'ORIO STYLE';
+    const siteName = settings.site_name || 'LadyShope';
     const title = settings.blogs_title || 'ORIO Journal & Style Editorial';
     const subtitle = settings.blogs_subtitle || 'Curated narratives on luxury tailoring, seasonal styling inspiration, and textile craftsmanship.';
 
@@ -16,7 +16,7 @@ export default function Blogs({ settings = {}, posts = [] }) {
             date: 'Nov 12, 2026',
             image: '/storefront/img/blog/1.jpg',
             excerpt: 'An insider look into collar spread geometry, French plackets, and 120s two-ply Egyptian cotton weaves that define boardroom dominance.',
-            content: 'A luxury shirt is not merely stitched; it is engineered. The collar structure must retain its posture under a tailored blazer without wilting. At ORIO STYLE, we utilize high-density interlinings and genuine mother-of-pearl buttons, ensuring every shirt maintains its crisp architecture through countless executive meetings.\n\nFrom the precise 22-stitches-per-inch seam tension to split-yoke shoulder mobility, our master tailors preserve classical savile row techniques adapted for the contemporary Asian climate.',
+            content: 'A luxury shirt is not merely stitched; it is engineered. The collar structure must retain its posture under a tailored blazer without wilting. At LadyShope, we utilize high-density interlinings and genuine mother-of-pearl buttons, ensuring every shirt maintains its crisp architecture through countless executive meetings.\n\nFrom the precise 22-stitches-per-inch seam tension to split-yoke shoulder mobility, our master tailors preserve classical savile row techniques adapted for the contemporary Asian climate.',
         },
         {
             id: 2,
@@ -26,7 +26,7 @@ export default function Blogs({ settings = {}, posts = [] }) {
             date: 'Nov 08, 2026',
             image: '/storefront/img/blog/2.jpg',
             excerpt: 'Exploring how traditional jacquard handloom motifs merge with contemporary slim-cut silhouettes for modern celebrations.',
-            content: 'The traditional Panjabi has evolved into a global symbol of refined ethnic luxury. By combining lightweight semi-pure silk jacquard with subtle metallic threadwork along the placket, ORIO STYLE Panjabis offer royal distinction while keeping you comfortable through extended festive evenings.\n\nEach garment undergoes three rounds of steam shaping and hand-finished button loop alignment, guaranteeing unmatched grace during Eid, weddings, and grand occasions.',
+            content: 'The traditional Panjabi has evolved into a global symbol of refined ethnic luxury. By combining lightweight semi-pure silk jacquard with subtle metallic threadwork along the placket, LadyShope Panjabis offer royal distinction while keeping you comfortable through extended festive evenings.\n\nEach garment undergoes three rounds of steam shaping and hand-finished button loop alignment, guaranteeing unmatched grace during Eid, weddings, and grand occasions.',
         },
         {
             id: 3,
@@ -216,7 +216,7 @@ export default function Blogs({ settings = {}, posts = [] }) {
                             </div>
 
                             <div className="modal-footer border-top px-4 py-3 bg-light d-flex justify-content-between">
-                                <span className="text-muted font-size-12">Published by ORIO STYLE Editorial Desk</span>
+                                <span className="text-muted font-size-12">Published by LadyShope Editorial Desk</span>
                                 <button
                                     type="button"
                                     className="btn btn-dark btn-sm px-4 py-2 font-size-12 fw-bold rounded-1"

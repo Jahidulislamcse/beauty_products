@@ -100,8 +100,8 @@ export default function Shop({
     }
 
     const pageTitle = activeCategory
-        ? `${activeCategory.name} | ORIO STYLE`
-        : (filters.search ? `Search: "${filters.search}" | ORIO STYLE` : 'Shop All Collections | ORIO STYLE');
+        ? `${activeCategory.name} | LadyShope`
+        : (filters.search ? `Search: "${filters.search}" | LadyShope` : 'Shop All Collections | LadyShope');
 
     const bannerImage = sanitizeImageUrl(
         activeCategory?.banner_url ||
@@ -367,7 +367,7 @@ export default function Shop({
                                                     </Link>
                                                     <div className="flex-grow-1 min-width-0">
                                                         <div className="font-size-11 text-uppercase text-muted mb-1">
-                                                            {product.brand?.name || 'ORIO STYLE'}
+                                                            {product.brand?.name || 'LadyShope'}
                                                             {product.category ? ` • ${product.category.name}` : ''}
                                                         </div>
                                                         <Link href={`/products/${product.slug}`} className="fw-bold text-dark text-decoration-none font-size-15 d-block mb-1">

@@ -15,7 +15,7 @@ class BannerSeeder extends Seeder
         $banners = [
             // Hero Banners
             [
-                'title' => 'ORIO STYLE Luxury Collection',
+                'title' => 'LadyShope Luxury Collection',
                 'subtitle' => 'Elegance & Modern Distinction with Artisan Tailoring',
                 'badge_text' => 'SIGNATURE',
                 'button_text' => 'EXPLORE NOW',
@@ -26,7 +26,7 @@ class BannerSeeder extends Seeder
                 'is_active' => true,
             ],
             [
-                'title' => 'ORIO STYLE Signature Edition',
+                'title' => 'LadyShope Signature Edition',
                 'subtitle' => 'Elevate your wardrobe with bespoke shirts, thobes and panjabis',
                 'badge_text' => 'NEW DROP',
                 'button_text' => 'SHOP COLLECTION',

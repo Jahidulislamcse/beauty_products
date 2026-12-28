@@ -436,7 +436,7 @@ export default function AdminLayout({ title = '', children }) {
         },
     ];
 
-    const siteName = settings?.site_name || 'ORIO STYLE LTD';
+    const siteName = settings?.site_name || 'LadyShope LTD';
     const siteLogo = settings?.site_logo;
     const siteFavicon = settings?.site_favicon;
 
