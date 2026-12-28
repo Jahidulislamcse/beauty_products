@@ -81,14 +81,23 @@ class SettingsController extends Controller
             $settingService->deleteSettingFile('site_favicon');
         }
 
+        // 4. Handle Brand Story Image Upload & Removal
+        if ($request->hasFile('brand_story_image')) {
+            $settingService->uploadSettingFile($request->file('brand_story_image'), 'brand_story_image', 'pages');
+        } elseif ($request->boolean('remove_brand_story_image')) {
+            $settingService->deleteSettingFile('brand_story_image');
+        }
+
         // Exclude file inputs and removal booleans from direct batch assignment
         $cleanSettings = collect($validated)->except([
             'site_logo',
             'site_logo_white',
             'site_favicon',
+            'brand_story_image',
             'remove_site_logo',
             'remove_site_logo_white',
             'remove_site_favicon',
+            'remove_brand_story_image',
         ])->toArray();
 
         // 4. Batch update remaining text/number/boolean settings

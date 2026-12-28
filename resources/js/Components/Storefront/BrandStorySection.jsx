@@ -1,16 +1,32 @@
 import React, { useState } from 'react';
+import { usePage } from '@inertiajs/react';
+import { sanitizeImageUrl } from '@/Utils/image';
 
 export default function BrandStorySection() {
     const [activeTab, setActiveTab] = useState('mission');
+    const { settings = {} } = usePage().props;
+
+    const storyImage = sanitizeImageUrl(
+        settings.brand_story_image,
+        '/storefront/img/banner/1.jpg'
+    );
+    const missionTitle = settings.brand_mission_title || 'Elegance in Every Choice';
+    const missionDesc =
+        settings.about_mission ||
+        'To deliver uncompromising excellence and authentic contemporary design, empowering our patrons to express understated elegance with confidence.';
+    const visionTitle = settings.brand_vision_title || 'Inspiring Modern Luxury';
+    const visionDesc =
+        settings.about_vision ||
+        'To become a premier contemporary lifestyle and beauty house, celebrated for quality, ethical standards, and timeless sophistication.';
 
     return (
         <section className="oubd-brand-story-section">
             <div className="oubd-story-grid">
-                {/* Left Column: Physical Retail Store Photo */}
+                {/* Left Column: Brand Story Photo */}
                 <div className="oubd-story-img-wrap">
                     <img
-                        src="/storefront/img/banner/1.jpg"
-                        alt="ORIO STYLE Flagship Store"
+                        src={storyImage}
+                        alt={settings.site_name || 'Brand Story'}
                         loading="lazy"
                     />
                 </div>
@@ -35,13 +51,11 @@ export default function BrandStorySection() {
                     </div>
 
                     <h2 className="oubd-story-title">
-                        {activeTab === 'mission' ? 'Elegance in Every Choice' : 'Inspiring Modern Luxury'}
+                        {activeTab === 'mission' ? missionTitle : visionTitle}
                     </h2>
 
                     <p className="oubd-story-desc">
-                        {activeTab === 'mission'
-                            ? 'At ORIO STYLE, we aim to inspire individuals to dress with effortless confidence, refined modesty, and modern sophistication through premium apparel crafted with uncompromising attention to detail.'
-                            : 'To become the premier contemporary lifestyle brand, pioneering sustainable craftsmanship, ethical standards, and timeless luxury for discerning customers worldwide.'}
+                        {activeTab === 'mission' ? missionDesc : visionDesc}
                     </p>
                 </div>
             </div>

@@ -150,6 +150,12 @@ class UpdateSettingsRequest extends FormRequest
             'about_content' => ['nullable', 'string', 'max:20000'],
             'about_mission' => ['nullable', 'string', 'max:5000'],
             'about_vision' => ['nullable', 'string', 'max:5000'],
+            'brand_story_image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+            'remove_brand_story_image' => ['nullable', 'boolean'],
+            'brand_mission_title' => ['nullable', 'string', 'max:255'],
+            'brand_vision_title' => ['nullable', 'string', 'max:255'],
+            'footer_brand_description' => ['nullable', 'string', 'max:1000'],
+            'footer_brand_story_label' => ['nullable', 'string', 'max:150'],
 
             'store_locator_title' => ['nullable', 'string', 'max:255'],
             'store_locator_subtitle' => ['nullable', 'string', 'max:500'],

@@ -898,12 +898,12 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
                                 )}
                             </Link>
                             <p className="font-size-13 text-muted line-height-22 mb-2" style={{ maxWidth: '380px' }}>
-                                Experience premium lifestyle and contemporary fashion curated by ORIO STYLE. Uncompromising craftsmanship, refined aesthetics, and everyday luxury.
+                                {settings.footer_brand_description || 'Experience authentic beauty, skincare, and cosmetics curated with care. Uncompromising quality, refined aesthetics, and everyday luxury.'}
                             </p>
                             <div className="mb-3">
-                                <a href="javascript:void(0)" className="text-dark fw-bold font-size-13 text-decoration-underline">
-                                    Discover Our Brand Story ↗
-                                </a>
+                                <Link href={settings.link_about_us || '/about-us'} className="text-dark fw-bold font-size-13 text-decoration-underline">
+                                    {settings.footer_brand_story_label || 'Discover Our Brand Story ↗'}
+                                </Link>
                             </div>
 
                             {/* Circular Social Icons from Database */}

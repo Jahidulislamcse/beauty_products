@@ -166,6 +166,12 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
         about_content: settings.about_content || '',
         about_mission: settings.about_mission || '',
         about_vision: settings.about_vision || '',
+        brand_story_image: null,
+        remove_brand_story_image: false,
+        brand_mission_title: settings.brand_mission_title || '',
+        brand_vision_title: settings.brand_vision_title || '',
+        footer_brand_description: settings.footer_brand_description || '',
+        footer_brand_story_label: settings.footer_brand_story_label || '',
 
         store_locator_title: settings.store_locator_title || '',
         store_locator_subtitle: settings.store_locator_subtitle || '',
@@ -1658,9 +1664,28 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                 </div>
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <FormInput
+                                        label="Homepage Mission Headline"
+                                        name="brand_mission_title"
+                                        value={data.brand_mission_title}
+                                        onChange={(e) => setData('brand_mission_title', e.target.value)}
+                                        error={errors.brand_mission_title}
+                                        placeholder="Elegance in Every Choice"
+                                    />
+                                    <FormInput
+                                        label="Homepage Vision Headline"
+                                        name="brand_vision_title"
+                                        value={data.brand_vision_title}
+                                        onChange={(e) => setData('brand_vision_title', e.target.value)}
+                                        error={errors.brand_vision_title}
+                                        placeholder="Inspiring Modern Luxury"
+                                    />
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div className="space-y-1.5">
                                         <label className="block text-xs font-bold text-[#0E2038] dark:text-white uppercase tracking-wider">
-                                            Mission Statement
+                                            Mission Statement (Homepage &amp; About Us)
                                         </label>
                                         <textarea
                                             rows={3}
@@ -1673,7 +1698,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
 
                                     <div className="space-y-1.5">
                                         <label className="block text-xs font-bold text-[#0E2038] dark:text-white uppercase tracking-wider">
-                                            Vision Statement
+                                            Vision Statement (Homepage &amp; About Us)
                                         </label>
                                         <textarea
                                             rows={3}
@@ -1681,6 +1706,80 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                             onChange={(e) => setData('about_vision', e.target.value)}
                                             placeholder="Our vision statement..."
                                             className="text-xs sm:text-sm block w-full py-2.5 px-3.5 bg-white dark:bg-[#071324] border border-slate-200 dark:border-[#1C3E63] rounded-xl text-[#0E2038] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/30 focus:border-[#D4AF37] transition font-medium"
+                                        />
+                                    </div>
+                                </div>
+
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100 dark:border-[#1C3E63]/60">
+                                    <div className="space-y-1.5">
+                                        <label className="block text-xs font-bold text-[#0E2038] dark:text-white uppercase tracking-wider">
+                                            Homepage Brand Story Image
+                                        </label>
+                                        <div className="flex items-center gap-3">
+                                            {(data.brand_story_image || (!data.remove_brand_story_image && settings.brand_story_image)) && (
+                                                <img
+                                                    src={
+                                                        data.brand_story_image
+                                                            ? URL.createObjectURL(data.brand_story_image)
+                                                            : (settings.brand_story_image?.startsWith('http') || settings.brand_story_image?.startsWith('/')
+                                                                ? settings.brand_story_image
+                                                                : `/storage/${settings.brand_story_image}`)
+                                                    }
+                                                    alt="Brand Story Preview"
+                                                    className="w-16 h-16 rounded-xl object-cover border border-slate-200 dark:border-[#1C3E63]"
+                                                />
+                                            )}
+                                            <div className="flex-1 space-y-1.5">
+                                                <input
+                                                    type="file"
+                                                    accept="image/*"
+                                                    onChange={(e) => {
+                                                        const file = e.target.files?.[0] || null;
+                                                        setData((prev) => ({
+                                                            ...prev,
+                                                            brand_story_image: file,
+                                                            remove_brand_story_image: false,
+                                                        }));
+                                                    }}
+                                                    className="block w-full text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#D4AF37]/15 file:text-[#0E2038] dark:file:text-[#D4AF37] cursor-pointer"
+                                                />
+                                                {settings.brand_story_image && !data.remove_brand_story_image && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setData((prev) => ({
+                                                            ...prev,
+                                                            brand_story_image: null,
+                                                            remove_brand_story_image: true,
+                                                        }))}
+                                                        className="text-[11px] font-bold text-rose-500 hover:underline cursor-pointer"
+                                                    >
+                                                        Reset to default image
+                                                    </button>
+                                                )}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="space-y-3">
+                                        <div className="space-y-1.5">
+                                            <label className="block text-xs font-bold text-[#0E2038] dark:text-white uppercase tracking-wider">
+                                                Footer Brand Description
+                                            </label>
+                                            <textarea
+                                                rows={2}
+                                                value={data.footer_brand_description}
+                                                onChange={(e) => setData('footer_brand_description', e.target.value)}
+                                                placeholder="Experience authentic beauty, skincare, and cosmetics curated with care..."
+                                                className="text-xs sm:text-sm block w-full py-2 px-3 bg-white dark:bg-[#071324] border border-slate-200 dark:border-[#1C3E63] rounded-xl text-[#0E2038] dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#D4AF37]/30 focus:border-[#D4AF37] transition font-medium"
+                                            />
+                                        </div>
+                                        <FormInput
+                                            label="Footer Brand Story Link Label"
+                                            name="footer_brand_story_label"
+                                            value={data.footer_brand_story_label}
+                                            onChange={(e) => setData('footer_brand_story_label', e.target.value)}
+                                            error={errors.footer_brand_story_label}
+                                            placeholder="Discover Our Brand Story ↗"
                                         />
                                     </div>
                                 </div>

@@ -114,6 +114,11 @@ class SettingService
         'about_content' => "Founded with a singular vision to redefine luxury fashion in Bangladesh, ORIO STYLE blends heritage tailoring with modern, forward-thinking silhouettes.\n\nEach garment is an embodiment of precision—from hand-selected Egyptian Giza cottons to rich jacquard silks and authentic selvedge denim. We believe luxury should be tactile, enduring, and effortlessly versatile, designed for the discerning individual who appreciates subtle sophistication over fleeting trends.",
         'about_mission' => 'To deliver uncompromising sartorial excellence and authentic contemporary design, empowering our patrons to express understated elegance with confidence.',
         'about_vision' => 'To become South Asia’s benchmark luxury lifestyle house, celebrated globally for ethical craftsmanship, fabric innovation, and timeless sophistication.',
+        'brand_story_image' => '/storefront/img/banner/1.jpg',
+        'brand_mission_title' => 'Elegance in Every Choice',
+        'brand_vision_title' => 'Inspiring Modern Luxury',
+        'footer_brand_description' => 'Experience authentic beauty, skincare, and cosmetics curated with care. Uncompromising quality, refined aesthetics, and everyday luxury.',
+        'footer_brand_story_label' => 'Discover Our Brand Story ↗',
 
         // 10. Store Locator Page Content
         'store_locator_title' => 'Flagship Stores & Studios',
@@ -181,6 +186,8 @@ class SettingService
         'pages' => [
             'link_track_order', 'link_store_locator', 'link_about_us', 'link_blogs', 'link_terms', 'link_privacy', 'link_refund',
             'about_title', 'about_subtitle', 'about_content', 'about_mission', 'about_vision',
+            'brand_story_image', 'brand_mission_title', 'brand_vision_title',
+            'footer_brand_description', 'footer_brand_story_label',
             'store_locator_title', 'store_locator_subtitle', 'store_locator_map_embed', 'store_locations',
             'blogs_title', 'blogs_subtitle', 'blog_posts',
             'terms_title', 'terms_content',
