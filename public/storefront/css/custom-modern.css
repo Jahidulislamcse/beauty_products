@@ -1292,15 +1292,9 @@ header.oubd-header.scrolled,
 
 .oubd-product-grid {
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
+    grid-template-columns: repeat(var(--sf-product-grid-cols, 4), 1fr);
     gap: 12px;
     padding: 0 12px;
-}
-
-@media (max-width: 1399px) {
-    .oubd-product-grid {
-        grid-template-columns: repeat(4, 1fr);
-    }
 }
 
 @media (max-width: 991px) {
@@ -2288,15 +2282,9 @@ header.oubd-header.scrolled,
 /* Shop Grid: Strict 2-Column Grid on Mobile devices */
 .oubd-shop-product-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(var(--sf-product-grid-cols, 4), 1fr);
     gap: 16px;
     width: 100%;
-}
-
-@media (min-width: 1400px) {
-    .oubd-shop-product-grid {
-        grid-template-columns: repeat(4, 1fr);
-    }
 }
 
 @media (max-width: 991px) {

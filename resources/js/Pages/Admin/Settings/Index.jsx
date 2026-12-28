@@ -92,6 +92,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
         storefront_btn_radius: settings.storefront_btn_radius || 'rounded',
         storefront_btn_gradient: parseBoolean(settings.storefront_btn_gradient, false),
         storefront_product_card_ratio: settings.storefront_product_card_ratio || '1/1',
+        storefront_product_grid_cols: String(settings.storefront_product_grid_cols || '4'),
 
         // Fraud Checker Integration
         fraud_checker_enabled: parseBoolean(settings.fraud_checker_enabled, true),
@@ -797,6 +798,39 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                                             <div className="text-xs font-bold leading-tight">{ratio.label}</div>
                                                             <div className="text-[10px] opacity-75 leading-tight">{ratio.sub}</div>
                                                         </div>
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+
+                                        {/* Step 5: Product Cards Per Row (Desktop) */}
+                                        <div className="pt-3 border-t border-slate-100 dark:border-[#1C3E63]/60 space-y-2">
+                                            <div className="flex items-center justify-between">
+                                                <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-[#BACDE3]">
+                                                    Product Cards Per Row (Desktop)
+                                                </label>
+                                                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                                                    Tablet shows 3, Mobile shows 2
+                                                </span>
+                                            </div>
+                                            <div className="grid grid-cols-3 gap-2.5">
+                                                {[
+                                                    { id: '4', label: '4 Cards / Row', sub: 'Spacious (Default)' },
+                                                    { id: '5', label: '5 Cards / Row', sub: 'Balanced' },
+                                                    { id: '6', label: '6 Cards / Row', sub: 'Compact' },
+                                                ].map((opt) => (
+                                                    <button
+                                                        key={opt.id}
+                                                        type="button"
+                                                        onClick={() => setData('storefront_product_grid_cols', opt.id)}
+                                                        className={`p-2.5 rounded-xl border text-left transition cursor-pointer ${
+                                                            String(data.storefront_product_grid_cols) === opt.id
+                                                                ? 'border-[#D4AF37] bg-[#D4AF37]/15 text-[#0E2038] dark:text-white shadow-xs'
+                                                                : 'border-slate-200 dark:border-[#1C3E63] text-slate-600 dark:text-slate-300 hover:border-slate-300'
+                                                        }`}
+                                                    >
+                                                        <div className="text-xs font-bold leading-tight">{opt.label}</div>
+                                                        <div className="text-[10px] opacity-75 leading-tight mt-0.5">{opt.sub}</div>
                                                     </button>
                                                 ))}
                                             </div>

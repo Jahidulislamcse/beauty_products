@@ -69,6 +69,8 @@ class UpdateSettingsRequest extends FormRequest
             'storefront_btn_secondary_bg' => ['nullable', 'string', 'max:20', 'regex:/^#[0-9A-Fa-f]{3,8}$/'],
             'storefront_btn_radius' => ['nullable', 'string', 'in:rounded,pill,sharp'],
             'storefront_btn_gradient' => ['nullable', 'boolean'],
+            'storefront_product_card_ratio' => ['nullable', 'string', 'in:1/1,3/4,4/5,4/3'],
+            'storefront_product_grid_cols' => ['nullable', 'in:4,5,6'],
             'fraud_checker_enabled' => ['nullable', 'boolean'],
             'fraud_checker_provider' => ['nullable', 'string', 'in:internal,bdcourier,custom'],
             'fraud_checker_api_url' => ['nullable', 'url', 'max:255'],

@@ -184,6 +184,8 @@
                 '4/3' => '4 / 3',
                 default => '1 / 1',
             };
+            $sfProductGridColsRaw = (int) ($trackingSettings['storefront_product_grid_cols'] ?? 4);
+            $sfProductGridCols = in_array($sfProductGridColsRaw, [4, 5, 6], true) ? $sfProductGridColsRaw : 4;
         @endphp
         <style id="dynamic-storefront-theme">
             :root {
@@ -194,6 +196,7 @@
                 --sf-btn-secondary: {{ $sfBtnSecondary }};
                 --sf-btn-radius: {{ $sfBtnRadius }};
                 --sf-product-card-ratio: {{ $sfProductCardRatio }};
+                --sf-product-grid-cols: {{ $sfProductGridCols }};
             }
         </style>
     @endunless

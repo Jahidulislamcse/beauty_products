@@ -30,6 +30,8 @@ class SettingService
         'storefront_btn_secondary_bg' => '#7c3aed',
         'storefront_btn_radius' => 'rounded',
         'storefront_btn_gradient' => false,
+        'storefront_product_card_ratio' => '1/1',
+        'storefront_product_grid_cols' => '4',
 
         // Fraud Checker Integration
         'fraud_checker_enabled' => true,
