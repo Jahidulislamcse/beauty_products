@@ -1095,45 +1095,6 @@ export default function ProductDetail({
                 </div>
             )}
 
-            {/* --- Mobile Sticky Quick Buy Bar --- */}
-            <div className="oubd-mobile-sticky-buy d-lg-none">
-                <div className="d-flex align-items-center justify-content-between gap-3">
-                    <div className="min-width-0">
-                        <div className="fw-bold text-dark font-size-15 font-mono text-truncate">
-                            {currencySymbol}{Number(currentPrice).toLocaleString()}
-                            {originalPrice && (
-                                <span className="text-muted text-decoration-line-through font-size-11 ms-1.5 font-normal">
-                                    {currencySymbol}{Number(originalPrice).toLocaleString()}
-                                </span>
-                            )}
-                        </div>
-                        <div className="font-size-10 text-muted text-truncate">
-                            {selectedVariant ? selectedVariant.name : (variants.length > 0 ? 'Select Size / Variant' : 'In Stock')}
-                        </div>
-                    </div>
-                    <button
-                        type="button"
-                        onClick={handleAddToCart}
-                        disabled={isOutOfStock || isAddingToCart}
-                        className={`btn py-2 px-3 text-uppercase fw-bold font-size-12 tracking-wider d-flex align-items-center justify-content-center gap-1.5 rounded-pill shadow-sm flex-shrink-0 ${
-                            isOutOfStock ? 'btn-secondary disabled' : 'btn-dark'
-                        }`}
-                        style={{ minWidth: '135px' }}
-                    >
-                        {isAddingToCart ? (
-                            <>
-                                <span className="spinner-border spinner-border-sm text-warning" role="status" aria-hidden="true" />
-                                <span>Adding...</span>
-                            </>
-                        ) : (
-                            <>
-                                <i className="ri-shopping-bag-3-line font-size-14" />
-                                <span>{isOutOfStock ? 'Sold Out' : 'Add to Cart'}</span>
-                            </>
-                        )}
-                    </button>
-                </div>
-            </div>
         </StorefrontLayout>
     );
 }

@@ -289,27 +289,19 @@ export default function FrequentlyBoughtTogether({
                         </div>
                     </div>
 
-                    <div className="d-flex align-items-center gap-2">
-                        <button
-                            type="button"
-                            onClick={() => submitBundle(false)}
-                            disabled={isSubmitting || isOrderingCombo || checkedCount === 0}
-                            className="btn btn-outline-dark btn-sm flex-grow-1 py-2 fw-semibold font-size-12 d-flex align-items-center justify-content-center gap-1.5"
-                        >
-                            <i className="ri-shopping-cart-2-line font-size-14" />
-                            <span>{isSubmitting ? 'Adding...' : 'Add Combo to Bag'}</span>
-                        </button>
-
-                        <button
-                            type="button"
-                            onClick={() => submitBundle(true)}
-                            disabled={isSubmitting || isOrderingCombo || checkedCount === 0}
-                            className="btn btn-dark btn-sm flex-grow-1 py-2 fw-semibold font-size-12 d-flex align-items-center justify-content-center gap-1.5"
-                        >
-                            <i className="ri-shopping-bag-3-line font-size-14" />
-                            <span>{isOrderingCombo ? 'Processing...' : 'Order Combo Now'}</span>
-                        </button>
-                    </div>
+                    <button
+                        type="button"
+                        onClick={() => submitBundle(false)}
+                        disabled={isSubmitting || isOrderingCombo || checkedCount === 0}
+                        className="btn btn-outline-dark btn-sm w-100 py-2 fw-semibold font-size-12 d-flex align-items-center justify-content-center gap-1.5"
+                    >
+                        <i className="ri-add-circle-line font-size-15" />
+                        <span>
+                            {isSubmitting
+                                ? 'Adding Combo...'
+                                : `Add Selected Combo (${checkedCount}) to Bag`}
+                        </span>
+                    </button>
                 </div>
             </div>
         </section>
