@@ -2882,3 +2882,26 @@ header.oubd-header.scrolled,
     border-color: var(--sf-btn-primary, #e11d48) !important;
     color: var(--sf-btn-primary-text, #ffffff) !important;
 }
+
+/* --- Global Customer-Side Typography (Plus Jakarta Sans) --- */
+body.sb-default,
+body.sb-default h1,
+body.sb-default h2,
+body.sb-default h3,
+body.sb-default h4,
+body.sb-default h5,
+body.sb-default h6,
+body.sb-default p,
+body.sb-default a,
+body.sb-default button,
+body.sb-default input,
+body.sb-default select,
+body.sb-default textarea,
+body.sb-default label,
+body.sb-default .btn,
+body.sb-default .form-control,
+body.sb-default .oubd-product-title,
+body.sb-default .oubd-section-title,
+body.sb-default .oubd-cat-card-name {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
