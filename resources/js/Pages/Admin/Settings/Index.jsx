@@ -91,6 +91,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
         storefront_btn_secondary_bg: settings.storefront_btn_secondary_bg || '#7c3aed',
         storefront_btn_radius: settings.storefront_btn_radius || 'rounded',
         storefront_btn_gradient: parseBoolean(settings.storefront_btn_gradient, false),
+        storefront_product_card_ratio: settings.storefront_product_card_ratio || '1/1',
 
         // Fraud Checker Integration
         fraud_checker_enabled: parseBoolean(settings.fraud_checker_enabled, true),
@@ -751,6 +752,47 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                                         {data.storefront_btn_gradient ? 'ON' : 'OFF'}
                                                     </span>
                                                 </button>
+                                            </div>
+                                        </div>
+
+                                        {/* Step 4: Product Card Image Ratio */}
+                                        <div className="pt-3 border-t border-slate-100 dark:border-[#1C3E63]/60 space-y-2">
+                                            <div className="flex items-center justify-between">
+                                                <label className="block text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-[#BACDE3]">
+                                                    Product Card Image Ratio
+                                                </label>
+                                                <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                                                    Applies to storefront product cards
+                                                </span>
+                                            </div>
+                                            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                                                {[
+                                                    { id: '1/1', label: 'Square', sub: '1:1 (Default)', w: 'w-5', h: 'h-5' },
+                                                    { id: '3/4', label: 'Portrait', sub: '3:4 Tall', w: 'w-4', h: 'h-5' },
+                                                    { id: '4/5', label: 'Editorial', sub: '4:5', w: 'w-4', h: 'h-5' },
+                                                    { id: '4/3', label: 'Landscape', sub: '4:3 Wide', w: 'w-6', h: 'h-4' },
+                                                ].map((ratio) => (
+                                                    <button
+                                                        key={ratio.id}
+                                                        type="button"
+                                                        onClick={() => setData('storefront_product_card_ratio', ratio.id)}
+                                                        className={`p-2.5 rounded-xl border text-left transition cursor-pointer flex items-center gap-2.5 ${
+                                                            data.storefront_product_card_ratio === ratio.id
+                                                                ? 'border-[#D4AF37] bg-[#D4AF37]/15 text-[#0E2038] dark:text-white shadow-xs'
+                                                                : 'border-slate-200 dark:border-[#1C3E63] text-slate-600 dark:text-slate-300 hover:border-slate-300'
+                                                        }`}
+                                                    >
+                                                        <span className={`${ratio.w} ${ratio.h} rounded-sm border-2 flex-shrink-0 ${
+                                                            data.storefront_product_card_ratio === ratio.id
+                                                                ? 'border-[#D4AF37] bg-[#D4AF37]/20'
+                                                                : 'border-slate-400/70'
+                                                        }`} />
+                                                        <div className="min-w-0">
+                                                            <div className="text-xs font-bold leading-tight">{ratio.label}</div>
+                                                            <div className="text-[10px] opacity-75 leading-tight">{ratio.sub}</div>
+                                                        </div>
+                                                    </button>
+                                                ))}
                                             </div>
                                         </div>
                                     </div>

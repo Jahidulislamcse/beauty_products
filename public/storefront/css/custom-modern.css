@@ -1338,7 +1338,7 @@ header.oubd-header.scrolled,
 .oubd-product-img-wrap {
     position: relative;
     width: 100%;
-    aspect-ratio: 3 / 4;
+    aspect-ratio: var(--sf-product-card-ratio, 1 / 1);
     overflow: hidden;
     background-color: #f8f8f8;
 }

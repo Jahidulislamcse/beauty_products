@@ -177,6 +177,13 @@
             $sfBtnBg = $sfBtnGradient
                 ? "linear-gradient(135deg, {$sfBtnPrimary} 0%, {$sfBtnSecondary} 100%)"
                 : $sfBtnPrimary;
+            $sfProductCardRatioKey = (string) ($trackingSettings['storefront_product_card_ratio'] ?? '1/1');
+            $sfProductCardRatio = match ($sfProductCardRatioKey) {
+                '3/4' => '3 / 4',
+                '4/5' => '4 / 5',
+                '4/3' => '4 / 3',
+                default => '1 / 1',
+            };
         @endphp
         <style id="dynamic-storefront-theme">
             :root {
@@ -186,6 +193,7 @@
                 --sf-btn-primary-text: {{ $sfBtnPrimaryText }};
                 --sf-btn-secondary: {{ $sfBtnSecondary }};
                 --sf-btn-radius: {{ $sfBtnRadius }};
+                --sf-product-card-ratio: {{ $sfProductCardRatio }};
             }
         </style>
     @endunless
