@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { Link } from '@inertiajs/react';
 
 export default function CategoryCircleStrip({
@@ -9,6 +9,22 @@ export default function CategoryCircleStrip({
     activeSlug = null,
 }) {
     const trackRef = useRef(null);
+    const [canScrollLeft, setCanScrollLeft] = useState(false);
+    const [canScrollRight, setCanScrollRight] = useState(false);
+
+    const updateScrollIndicators = useCallback(() => {
+        const el = trackRef.current;
+        if (!el) return;
+        const maxScroll = el.scrollWidth - el.clientWidth;
+        setCanScrollLeft(el.scrollLeft > 8);
+        setCanScrollRight(maxScroll > 8 && el.scrollLeft < maxScroll - 8);
+    }, []);
+
+    useEffect(() => {
+        updateScrollIndicators();
+        window.addEventListener('resize', updateScrollIndicators);
+        return () => window.removeEventListener('resize', updateScrollIndicators);
+    }, [categories.length, showAllItem, updateScrollIndicators]);
 
     if (!categories || categories.length === 0) return null;
 
@@ -82,24 +98,12 @@ export default function CategoryCircleStrip({
                 <div className="oubd-cat-grid-header">
                     <h2 className="oubd-cat-grid-heading">Shop By Categories</h2>
                     <div className="d-flex align-items-center gap-2">
-                        <div className="d-none d-md-flex align-items-center gap-1 me-2">
-                            <button
-                                type="button"
-                                onClick={() => handleSlide('prev')}
-                                className="oubd-cat-slide-btn"
-                                aria-label="Previous categories"
-                            >
-                                <i className="ri-arrow-left-s-line" />
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => handleSlide('next')}
-                                className="oubd-cat-slide-btn"
-                                aria-label="Next categories"
-                            >
-                                <i className="ri-arrow-right-s-line" />
-                            </button>
-                        </div>
+                        {(canScrollLeft || canScrollRight) && (
+                            <span className="oubd-cat-slide-hint d-none d-sm-inline-flex align-items-center gap-1 font-size-11 text-muted me-1">
+                                <span>Slide for more</span>
+                                <i className="ri-arrow-right-line" />
+                            </span>
+                        )}
                         <Link href="/shop" className="oubd-cat-grid-all-link">
                             <span>Shop All Products</span>
                             <i className="ri-arrow-right-s-line" />
@@ -108,35 +112,63 @@ export default function CategoryCircleStrip({
                 </div>
             )}
 
-            <div className="oubd-cat-grid-box" ref={trackRef}>
-                {items.map((cat, index) => {
-                    const imgSrc =
-                        cat.image_url ||
-                        (cat.images && cat.images[0]) ||
-                        `/storefront/img/category/${(index % 10) + 1}.jpg`;
-                    const href = cat.slug
-                        ? `/shop?category=${encodeURIComponent(cat.slug)}`
-                        : '/shop';
+            <div className="position-relative">
+                {canScrollLeft && (
+                    <button
+                        type="button"
+                        onClick={() => handleSlide('prev')}
+                        className="oubd-cat-float-arrow left"
+                        aria-label="Previous categories"
+                    >
+                        <i className="ri-arrow-left-s-line" />
+                    </button>
+                )}
 
-                    return (
-                        <Link
-                            key={cat.id || index}
-                            href={href}
-                            className="oubd-cat-grid-cell"
-                        >
-                            <div className="oubd-cat-grid-thumb">
-                                <img
-                                    src={imgSrc}
-                                    alt={cat.title || cat.name || 'Category'}
-                                    loading="lazy"
-                                />
-                            </div>
-                            <span className="oubd-cat-grid-label">
-                                {cat.title || cat.name}
-                            </span>
-                        </Link>
-                    );
-                })}
+                <div
+                    className="oubd-cat-grid-box"
+                    ref={trackRef}
+                    onScroll={updateScrollIndicators}
+                >
+                    {items.map((cat, index) => {
+                        const imgSrc =
+                            cat.image_url ||
+                            (cat.images && cat.images[0]) ||
+                            `/storefront/img/category/${(index % 10) + 1}.jpg`;
+                        const href = cat.slug
+                            ? `/shop?category=${encodeURIComponent(cat.slug)}`
+                            : '/shop';
+
+                        return (
+                            <Link
+                                key={cat.id || index}
+                                href={href}
+                                className="oubd-cat-grid-cell"
+                            >
+                                <div className="oubd-cat-grid-thumb">
+                                    <img
+                                        src={imgSrc}
+                                        alt={cat.title || cat.name || 'Category'}
+                                        loading="lazy"
+                                    />
+                                </div>
+                                <span className="oubd-cat-grid-label">
+                                    {cat.title || cat.name}
+                                </span>
+                            </Link>
+                        );
+                    })}
+                </div>
+
+                {canScrollRight && (
+                    <button
+                        type="button"
+                        onClick={() => handleSlide('next')}
+                        className="oubd-cat-float-arrow right"
+                        aria-label="Next categories"
+                    >
+                        <i className="ri-arrow-right-s-line" />
+                    </button>
+                )}
             </div>
         </section>
     );
