@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Link } from '@inertiajs/react';
 
 export default function CategoryCircleStrip({
@@ -8,7 +8,19 @@ export default function CategoryCircleStrip({
     showAllItem = true,
     activeSlug = null,
 }) {
+    const trackRef = useRef(null);
+
     if (!categories || categories.length === 0) return null;
+
+    const handleSlide = (direction) => {
+        const el = trackRef.current;
+        if (!el) return;
+        const step = Math.max(el.clientWidth * 0.75, 220);
+        el.scrollBy({
+            left: direction === 'next' ? step : -step,
+            behavior: 'smooth',
+        });
+    };
 
     if (variant === 'strip') {
         return (
@@ -62,21 +74,41 @@ export default function CategoryCircleStrip({
             image_url: firstImg,
         });
     }
-    categories.slice(0, showAllItem ? 11 : 12).forEach((cat) => items.push(cat));
+    categories.forEach((cat) => items.push(cat));
 
     return (
         <section className="oubd-cat-grid-section" aria-label="Shop By Categories">
             {showHeader && (
                 <div className="oubd-cat-grid-header">
                     <h2 className="oubd-cat-grid-heading">Shop By Categories</h2>
-                    <Link href="/shop" className="oubd-cat-grid-all-link">
-                        <span>Shop All Products</span>
-                        <i className="ri-arrow-right-s-line" />
-                    </Link>
+                    <div className="d-flex align-items-center gap-2">
+                        <div className="d-none d-md-flex align-items-center gap-1 me-2">
+                            <button
+                                type="button"
+                                onClick={() => handleSlide('prev')}
+                                className="oubd-cat-slide-btn"
+                                aria-label="Previous categories"
+                            >
+                                <i className="ri-arrow-left-s-line" />
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => handleSlide('next')}
+                                className="oubd-cat-slide-btn"
+                                aria-label="Next categories"
+                            >
+                                <i className="ri-arrow-right-s-line" />
+                            </button>
+                        </div>
+                        <Link href="/shop" className="oubd-cat-grid-all-link">
+                            <span>Shop All Products</span>
+                            <i className="ri-arrow-right-s-line" />
+                        </Link>
+                    </div>
                 </div>
             )}
 
-            <div className="oubd-cat-grid-box">
+            <div className="oubd-cat-grid-box" ref={trackRef}>
                 {items.map((cat, index) => {
                     const imgSrc =
                         cat.image_url ||
