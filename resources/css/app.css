@@ -87,3 +87,38 @@ html.light select,
 html.light textarea {
     color: #0f172a;
 }
+
+/* Best Combo bump & pointing arrow animation */
+@keyframes oubdComboBump {
+    0%, 70%, 100% {
+        transform: translateY(0) scale(1);
+    }
+    78% {
+        transform: translateY(-3px) scale(1.012);
+    }
+    86% {
+        transform: translateY(0) scale(1);
+    }
+    92% {
+        transform: translateY(-2px) scale(1.006);
+    }
+}
+
+@keyframes oubdComboArrow {
+    0%, 100% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(4px);
+    }
+}
+
+.oubd-combo-bump {
+    animation: oubdComboBump 2.4s ease-in-out infinite;
+    will-change: transform;
+}
+
+.oubd-combo-arrow {
+    animation: oubdComboArrow 0.85s ease-in-out infinite;
+    will-change: transform;
+}

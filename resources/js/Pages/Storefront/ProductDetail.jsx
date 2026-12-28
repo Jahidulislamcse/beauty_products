@@ -153,6 +153,7 @@ export default function ProductDetail({
     };
 
     const [isAddingToCart, setIsAddingToCart] = useState(false);
+    const [selectedComboItems, setSelectedComboItems] = useState([]);
 
     const handleAddToCart = () => {
         if (isOutOfStock || isAddingToCart) return;
@@ -164,6 +165,54 @@ export default function ProductDetail({
             setIsAddingToCart(false);
         }, 3000);
 
+        const onSuccess = () => {
+            clearTimeout(safetyTimer);
+            setIsAddingToCart(false);
+            setAddedNotice(true);
+            setTimeout(() => setAddedNotice(false), 3500);
+            trackAddToCart({
+                id: product.id,
+                name: product.name,
+                price: currentPrice,
+                quantity,
+                currency: settings.currency_code || 'BDT',
+            });
+            window.dispatchEvent(new CustomEvent('open-cart'));
+        };
+
+        const onError = () => {
+            clearTimeout(safetyTimer);
+            setIsAddingToCart(false);
+        };
+
+        const onFinish = () => {
+            clearTimeout(safetyTimer);
+            setIsAddingToCart(false);
+        };
+
+        if (selectedComboItems.length > 0) {
+            router.post(
+                route('bundles.add-to-cart'),
+                {
+                    items: [
+                        {
+                            product_id: product.id,
+                            variant_id: selectedVariant ? selectedVariant.id : null,
+                            quantity: quantity,
+                        },
+                        ...selectedComboItems,
+                    ],
+                },
+                {
+                    preserveScroll: true,
+                    onSuccess,
+                    onError,
+                    onFinish,
+                }
+            );
+            return;
+        }
+
         router.post(
             route('cart.items.store'),
             {
@@ -173,28 +222,9 @@ export default function ProductDetail({
             },
             {
                 preserveScroll: true,
-                onSuccess: () => {
-                    clearTimeout(safetyTimer);
-                    setIsAddingToCart(false);
-                    setAddedNotice(true);
-                    setTimeout(() => setAddedNotice(false), 3500);
-                    trackAddToCart({
-                        id: product.id,
-                        name: product.name,
-                        price: currentPrice,
-                        quantity,
-                        currency: settings.currency_code || 'BDT',
-                    });
-                    window.dispatchEvent(new CustomEvent('open-cart'));
-                },
-                onError: () => {
-                    clearTimeout(safetyTimer);
-                    setIsAddingToCart(false);
-                },
-                onFinish: () => {
-                    clearTimeout(safetyTimer);
-                    setIsAddingToCart(false);
-                },
+                onSuccess,
+                onError,
+                onFinish,
             }
         );
     };
@@ -202,6 +232,39 @@ export default function ProductDetail({
     const handleOrderNow = () => {
         if (isOutOfStock || isOrderingNow) return;
         setIsOrderingNow(true);
+
+        const onSuccess = () => {
+            trackAddToCart({
+                id: product.id,
+                name: product.name,
+                price: currentPrice,
+                quantity,
+                currency: settings.currency_code || 'BDT',
+            });
+            router.visit('/checkout');
+        };
+
+        if (selectedComboItems.length > 0) {
+            router.post(
+                route('bundles.add-to-cart'),
+                {
+                    items: [
+                        {
+                            product_id: product.id,
+                            variant_id: selectedVariant ? selectedVariant.id : null,
+                            quantity: quantity,
+                        },
+                        ...selectedComboItems,
+                    ],
+                },
+                {
+                    onSuccess,
+                    onFinish: () => setIsOrderingNow(false),
+                }
+            );
+            return;
+        }
+
         router.post(
             route('cart.items.store'),
             {
@@ -210,16 +273,7 @@ export default function ProductDetail({
                 quantity: quantity,
             },
             {
-                onSuccess: () => {
-                    trackAddToCart({
-                        id: product.id,
-                        name: product.name,
-                        price: currentPrice,
-                        quantity,
-                        currency: settings.currency_code || 'BDT',
-                    });
-                    router.visit('/checkout');
-                },
+                onSuccess,
                 onFinish: () => setIsOrderingNow(false),
             }
         );
@@ -704,6 +758,7 @@ export default function ProductDetail({
                                             mainProduct={product}
                                             bundles={product.bundles || []}
                                             currencySymbol={currencySymbol}
+                                            onSelectionChange={setSelectedComboItems}
                                         />
 
                                         {/* Dual Action Buttons: Add to Bag + Buy Now + Wishlist */}
