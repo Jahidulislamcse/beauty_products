@@ -411,7 +411,7 @@ export default function ProductDetail({
 
             {/* --- Breadcrumb Bar --- */}
             <div className="oubd-breadcrumb-strip py-2 py-md-3 border-bottom" style={{ backgroundColor: '#fcfcfc' }}>
-                <div className="container-fluid px-3 px-md-4" style={{ maxWidth: '1600px' }}>
+                <div className="container-fluid px-2 px-md-3" style={{ maxWidth: '1600px' }}>
                     <nav aria-label="breadcrumb">
                         <ol className="breadcrumb mb-0 font-size-11 font-size-md-12 text-uppercase tracking-wider flex-nowrap overflow-auto text-nowrap pb-1">
                             <li className="breadcrumb-item">
@@ -437,10 +437,10 @@ export default function ProductDetail({
 
             {/* --- Main Product Section (Clean 2-Column Gallery & Summary) --- */}
             <section className="py-3 py-md-4">
-                <div className="container" style={{ maxWidth: '1240px' }}>
-                    <div className="row g-4 g-lg-5 align-items-start">
+                <div className="container-fluid px-2 px-md-3" style={{ maxWidth: '1600px' }}>
+                    <div className="row g-3 g-lg-4 align-items-start">
                         <div className="col-12">
-                            <div className="row g-4 g-lg-5 align-items-start">
+                            <div className="row g-3 g-lg-4 align-items-start">
 
                                 {/* --- Product Gallery (Main Image + Bottom Thumbnails) --- */}
                                 <div className="col-md-6 col-12">
