@@ -152,8 +152,8 @@ export default function FrequentlyBoughtTogether({
     };
 
     return (
-        <section className="oubd-bundle-section my-3 p-3 rounded-3 bg-light border">
-            <div className="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom gap-2 flex-wrap">
+        <section className="oubd-bundle-section my-3 p-2.5 p-md-3 rounded-3 bg-light border overflow-hidden">
+            <div className="d-flex align-items-center justify-content-between pb-2 mb-2.5 border-bottom gap-2 flex-wrap">
                 <div className="d-flex align-items-center gap-2">
                     <span className="badge bg-dark text-white fw-bold font-size-10 text-uppercase tracking-wider px-2 py-1">
                         Best Combo
@@ -178,7 +178,7 @@ export default function FrequentlyBoughtTogether({
                 {/* Main Product Row */}
                 <label
                     htmlFor="bundle-main-check"
-                    className={`d-flex align-items-center gap-2.5 p-2 rounded-3 border bg-white cursor-pointer transition ${
+                    className={`d-flex align-items-center gap-2 p-2 rounded-3 border bg-white cursor-pointer transition w-100 overflow-hidden ${
                         selectedMap.main ? 'border-dark' : 'opacity-50'
                     }`}
                 >
@@ -193,10 +193,10 @@ export default function FrequentlyBoughtTogether({
                         src={getImage(mainProduct)}
                         alt={mainProduct.name}
                         className="rounded-2 border flex-shrink-0"
-                        style={{ width: '44px', height: '44px', objectFit: 'cover' }}
+                        style={{ width: '42px', height: '42px', objectFit: 'cover' }}
                         loading="lazy"
                     />
-                    <div className="flex-grow-1 min-width-0">
+                    <div className="flex-grow-1 overflow-hidden" style={{ minWidth: 0 }}>
                         <div className="font-size-12 fw-semibold text-dark text-truncate">
                             <span className="text-muted me-1">This item:</span>
                             {mainProduct.name}
@@ -216,13 +216,13 @@ export default function FrequentlyBoughtTogether({
                     return (
                         <div
                             key={b.product.id}
-                            className={`p-2 rounded-3 border bg-white transition ${
+                            className={`p-2 rounded-3 border bg-white transition w-100 overflow-hidden ${
                                 isChecked ? 'border-dark' : 'opacity-50'
                             }`}
                         >
                             <label
                                 htmlFor={`bundle-check-${b.product.id}`}
-                                className="d-flex align-items-center gap-2.5 cursor-pointer mb-0"
+                                className="d-flex align-items-center gap-2 cursor-pointer mb-0 w-100 overflow-hidden"
                             >
                                 <input
                                     className="form-check-input mt-0 cursor-pointer flex-shrink-0"
@@ -235,10 +235,10 @@ export default function FrequentlyBoughtTogether({
                                     src={getImage(b.product)}
                                     alt={b.product.name}
                                     className="rounded-2 border flex-shrink-0"
-                                    style={{ width: '44px', height: '44px', objectFit: 'cover' }}
+                                    style={{ width: '42px', height: '42px', objectFit: 'cover' }}
                                     loading="lazy"
                                 />
-                                <div className="flex-grow-1 min-width-0">
+                                <div className="flex-grow-1 overflow-hidden" style={{ minWidth: 0 }}>
                                     <div className="font-size-12 fw-semibold text-dark text-truncate">
                                         <span className="text-success me-1">+ {b.badgeLabel}:</span>
                                         {b.product.name}

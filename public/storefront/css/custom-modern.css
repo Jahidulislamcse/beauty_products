@@ -333,11 +333,11 @@ header.oubd-header.scrolled,
 
 @media (max-width: 575px) {
     .oubd-mobile-header {
-        margin: 0 16px;
+        margin: 0 10px;
     }
     .oubd-main-container {
-        margin-left: 16px;
-        margin-right: 16px;
+        margin-left: 10px;
+        margin-right: 10px;
     }
 }
 
