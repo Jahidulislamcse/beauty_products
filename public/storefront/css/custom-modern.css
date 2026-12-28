@@ -29,7 +29,7 @@ header.oubd-header.scrolled,
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
-    padding: 10px 0 !important;
+    padding: 16px 0 !important;
     max-width: 100% !important;
     margin: 0 !important;
     width: 100% !important;
@@ -44,7 +44,7 @@ header.oubd-header.scrolled,
 }
 
 .oubd-brand-logo img {
-    max-height: 32px !important;
+    max-height: 40px !important;
     width: auto !important;
     object-fit: contain !important;
     display: block !important;
@@ -52,7 +52,7 @@ header.oubd-header.scrolled,
 
 .oubd-brand-logo .brand-text {
     font-family: var(--font-serif, 'Playfair Display', Georgia, serif) !important;
-    font-size: 20px !important;
+    font-size: 23px !important;
     font-weight: 700 !important;
     letter-spacing: 0.5px !important;
     color: #111111 !important;
@@ -223,7 +223,7 @@ header.oubd-header.scrolled,
     display: none;
     align-items: center;
     justify-content: space-between;
-    padding: 10px 0;
+    padding: 14px 0;
     margin: 0 24px;
     background-color: #ffffff;
     border-bottom: none;
@@ -256,14 +256,14 @@ header.oubd-header.scrolled,
 .oubd-mobile-header .brand-text {
     color: #111111 !important;
     font-family: var(--font-serif, 'Playfair Display', Georgia, serif) !important;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: 700;
     letter-spacing: 1px;
     text-shadow: none !important;
 }
 
 .oubd-mobile-header .oubd-brand-logo img {
-    max-height: 24px;
+    max-height: 30px;
 }
 
 .oubd-mobile-header .oubd-action-btn {
