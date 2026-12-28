@@ -435,14 +435,12 @@ export default function ProductDetail({
                 </div>
             </div>
 
-            {/* --- Main Product Section (Main Content + Right Recommended Sidebar) --- */}
+            {/* --- Main Product Section (Clean 2-Column Gallery & Summary) --- */}
             <section className="py-3 py-md-4">
-                <div className="container-fluid px-0" style={{ maxWidth: '1600px' }}>
-                    <div className="row g-4 align-items-start">
-
-                        {/* === LEFT / CENTER MAIN COLUMN === */}
-                        <div className="col-xl-9 col-lg-8 col-12">
-                            <div className="row g-4">
+                <div className="container" style={{ maxWidth: '1240px' }}>
+                    <div className="row g-4 g-lg-5 align-items-start">
+                        <div className="col-12">
+                            <div className="row g-4 g-lg-5 align-items-start">
 
                                 {/* --- Product Gallery (Main Image + Bottom Thumbnails) --- */}
                                 <div className="col-md-6 col-12">
@@ -532,7 +530,7 @@ export default function ProductDetail({
 
                                 {/* --- Product Info & Purchase Controls --- */}
                                 <div className="col-md-6 col-12">
-                                    <div className="product-summary">
+                                    <div className="product-summary bg-white border rounded-4 p-4 shadow-xs">
                                         {/* Title */}
                                         <h1 className="fw-bold text-dark mb-1" style={{ fontSize: '24px', lineHeight: 1.3 }}>
                                             {product.name}
@@ -596,18 +594,17 @@ export default function ProductDetail({
                                             </div>
                                         </div>
 
-                                        {/* Star Rating */}
-                                        <div className="d-flex align-items-center gap-1 mb-2" style={{ color: '#f59e0b', fontSize: '15px' }}>
-                                            {[1, 2, 3, 4, 5].map((s) => (
-                                                <i
-                                                    key={s}
-                                                    className={s <= Math.round(Number(product.rating || 5)) ? 'ri-star-fill' : 'ri-star-line'}
-                                                />
-                                            ))}
-                                        </div>
-
-                                        {/* Stock Status */}
-                                        <div className="mb-3">
+                                        {/* Star Rating + Stock Status (Compact Single Row) */}
+                                        <div className="d-flex flex-wrap align-items-center gap-3 mb-3 pb-3 border-bottom">
+                                            <div className="d-flex align-items-center gap-1" style={{ color: '#f59e0b', fontSize: '15px' }}>
+                                                {[1, 2, 3, 4, 5].map((s) => (
+                                                    <i
+                                                        key={s}
+                                                        className={s <= Math.round(Number(product.rating || 5)) ? 'ri-star-fill' : 'ri-star-line'}
+                                                    />
+                                                ))}
+                                            </div>
+                                            <span className="text-muted">•</span>
                                             {isOutOfStock ? (
                                                 <span className="d-inline-flex align-items-center gap-1.5 font-size-13 fw-bold text-danger">
                                                     <i className="ri-close-circle-fill font-size-16" />
@@ -923,67 +920,25 @@ export default function ProductDetail({
                             </div>
                         </div>
 
-                        {/* === RIGHT SIDEBAR: RECOMMENDED FOR YOU === */}
+                        {/* === RECOMMENDED FOR YOU (CLEAN HORIZONTAL GRID) === */}
                         {relatedProducts && relatedProducts.length > 0 && (
-                            <aside className="col-xl-3 col-lg-4 col-12">
-                                <div className="oubd-pd-rec-sidebar">
-                                    <div className="oubd-pd-rec-header">
-                                        RECOMMENDED FOR YOU
-                                    </div>
-
-                                    <div className="oubd-pd-rec-list">
-                                        {relatedProducts.map((rec) => {
-                                            const recRawImg =
-                                                rec.primary_image_url ||
-                                                rec.primary_image?.image_url ||
-                                                rec.images?.[0]?.image_url ||
-                                                rec.primary_image?.image_path ||
-                                                rec.images?.[0]?.image_path ||
-                                                rec.image ||
-                                                '/storefront/img/product/1.jpg';
-                                            const recImg = sanitizeImageUrl(recRawImg, '/storefront/img/product/1.jpg');
-                                            const recPrice = parseFloat(rec.sale_price || rec.effective_price || rec.base_price || 0);
-                                            const recStock = rec.stock_quantity ?? 0;
-
-                                            return (
-                                                <div key={rec.id} className="oubd-pd-rec-card">
-                                                    <div className="d-flex gap-2.5 align-items-start">
-                                                        <Link href={`/products/${rec.slug}`} className="oubd-pd-rec-thumb">
-                                                            <img src={recImg} alt={rec.name} loading="lazy" />
-                                                        </Link>
-                                                        <div className="flex-grow-1 min-width-0">
-                                                            <Link
-                                                                href={`/products/${rec.slug}`}
-                                                                className="oubd-pd-rec-title"
-                                                            >
-                                                                {rec.name}
-                                                            </Link>
-                                                            <div className="d-flex align-items-center justify-content-between gap-2 mt-1">
-                                                                <span className="oubd-pd-rec-price">
-                                                                    {currencySymbol}{Number(recPrice).toLocaleString()}
-                                                                </span>
-                                                                <span className="oubd-pd-rec-stock">
-                                                                    {recStock > 0 ? `${recStock} In Stock` : 'Sold Out'}
-                                                                </span>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-
-                                                    <button
-                                                        type="button"
-                                                        onClick={() => handleQuickAddRecommended(rec)}
-                                                        disabled={recStock <= 0 || addingRecId === rec.id}
-                                                        className="btn btn-dark btn-sm w-100 mt-2 fw-semibold font-size-12 d-flex align-items-center justify-content-center gap-1.5"
-                                                    >
-                                                        <i className="ri-shopping-cart-2-line font-size-13" />
-                                                        <span>{addingRecId === rec.id ? 'Adding...' : 'Add To Cart'}</span>
-                                                    </button>
-                                                </div>
-                                            );
-                                        })}
-                                    </div>
+                            <div className="col-12 mt-4">
+                                <div className="d-flex items-center justify-content-between mb-3">
+                                    <h3 className="fw-bold text-dark mb-0" style={{ fontSize: '18px' }}>
+                                        You May Also Like
+                                    </h3>
+                                    <Link href="/shop" className="font-size-13 fw-semibold text-decoration-none text-muted">
+                                        View All &rarr;
+                                    </Link>
                                 </div>
-                            </aside>
+                                <div className="row g-3">
+                                    {relatedProducts.slice(0, 4).map((rec) => (
+                                        <div key={rec.id} className="col-6 col-md-4 col-lg-3">
+                                            <ProductCard product={rec} currencySymbol={currencySymbol} />
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
                         )}
 
                     </div>
