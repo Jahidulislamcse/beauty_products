@@ -525,7 +525,7 @@ export default function BrandIndex({ brands = { data: [] }, stats = {}, filters 
                         value={data.name}
                         onChange={(e) => setData('name', e.target.value)}
                         error={errors.name}
-                        placeholder="e.g., Nike, Samsung, Orio Luxury"
+                        placeholder="e.g., Glow Botanicals, Pure Skin, Velvet Touch"
                     />
 
                     <FormInput

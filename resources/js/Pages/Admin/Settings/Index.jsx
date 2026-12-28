@@ -1268,7 +1268,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                     onChange={(e) => setData('order_prefix', e.target.value)}
                                     placeholder="ORD-"
                                     error={errors.order_prefix}
-                                    helpText="Example: ORD-10023, ORIO-5021."
+                                    helpText="Example: ORD-10023, INV-5021."
                                 />
                             </div>
 
@@ -1891,7 +1891,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                         value={data.blogs_title}
                                         onChange={(e) => setData('blogs_title', e.target.value)}
                                         error={errors.blogs_title}
-                                        placeholder="ORIO Journal & Style Editorial"
+                                        placeholder="Brand Journal & Editorial"
                                     />
                                     <FormInput
                                         label="Journal Subtitle"
@@ -2250,7 +2250,7 @@ export default function SettingsIndex({ settings = {}, products = [], system = {
                                                 name="popup_coupon_code"
                                                 value={data.popup_coupon_code}
                                                 onChange={(e) => setData('popup_coupon_code', e.target.value)}
-                                                placeholder="e.g. ORIO10"
+                                                placeholder="e.g. SAVE10"
                                                 error={errors.popup_coupon_code}
                                             />
                                         </div>

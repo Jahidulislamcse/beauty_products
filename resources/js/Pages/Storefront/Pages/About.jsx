@@ -148,7 +148,7 @@ export default function About({ settings = {} }) {
                 <div className="container">
                     <div className="text-center mb-5">
                         <span className="text-warning fw-bold text-uppercase font-size-12 tracking-wider d-block mb-1">
-                            The ORIO Standard
+                            The {siteName} Standard
                         </span>
                         <h2 className="fw-black text-dark text-uppercase fs-3">
                             Pillars of Craftsmanship

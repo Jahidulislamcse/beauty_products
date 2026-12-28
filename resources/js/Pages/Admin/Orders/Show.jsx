@@ -139,7 +139,7 @@ export default function OrderShow({
 
     return (
         <AdminLayout title={`Order ${order.order_number}`}>
-            <Head title={`Order ${order.order_number} | ORIO Admin`} />
+            <Head title={`Order ${order.order_number}`} />
 
             <div className="space-y-6">
                 {/* --- Top Navigation & Quick Actions --- */}

@@ -129,7 +129,7 @@ class SettingService
         'store_locations' => '[{"name":"Banani Flagship Studio","address":"House #12, Road #04, Block-B, Banani, Dhaka-1213","phone":"+880 1700-000001","hours":"Sat - Thu: 10:00 AM - 10:00 PM | Fri: 3:00 PM - 10:00 PM","status":"Open Today"},{"name":"Dhanmondi Experience Centre","address":"Plot #27, Road #16 (New), Dhanmondi, Dhaka-1209","phone":"+880 1700-000002","hours":"Sat - Thu: 10:00 AM - 10:00 PM | Fri: 3:00 PM - 10:00 PM","status":"Open Today"},{"name":"Uttara Retail Lounge","address":"Sector #03, Rabindra Sarani, Uttara, Dhaka-1230","phone":"+880 1700-000003","hours":"Sat - Thu: 10:00 AM - 10:00 PM | Fri: 3:00 PM - 10:00 PM","status":"Open Today"}]',
 
         // 11. Blogs & Editorial Content
-        'blogs_title' => 'ORIO Journal & Style Editorial',
+        'blogs_title' => 'Brand Journal & Editorial',
         'blogs_subtitle' => 'Curated narratives on luxury tailoring, seasonal styling inspiration, and textile craftsmanship.',
         'blog_posts' => '[{"id":1,"title":"The Architecture of the Perfect Executive Shirt","category":"Tailoring & Craft","read_time":"4 min read","date":"Nov 12, 2026","image":"/storefront/img/blog/1.jpg","excerpt":"An insider look into collar spread geometry, French plackets, and 120s two-ply Egyptian cotton weaves that define boardroom dominance.","content":"A luxury shirt is not merely stitched; it is engineered. The collar structure must retain its posture under a tailored blazer without wilting. At LadyShope, we utilize high-density interlinings and genuine mother-of-pearl buttons, ensuring every shirt maintains its crisp architecture through countless executive meetings."},{"id":2,"title":"Festive Elegance: The Heritage of Jacquard Silk Panjabi","category":"Ethnic Couture","read_time":"5 min read","date":"Nov 08, 2026","image":"/storefront/img/blog/2.jpg","excerpt":"Exploring how traditional jacquard handloom motifs merge with contemporary slim-cut silhouettes for modern celebrations.","content":"The traditional Panjabi has evolved into a global symbol of refined ethnic luxury. By combining lightweight semi-pure silk jacquard with subtle metallic threadwork along the placket, LadyShope Panjabis offer royal distinction while keeping you comfortable through extended festive evenings."},{"id":3,"title":"Caring for Selvedge Denim & Premium Natural Cottons","category":"Fabric Care Guide","read_time":"3 min read","date":"Nov 02, 2026","image":"/storefront/img/blog/3.jpg","excerpt":"Essential care rules from our textile experts to preserve natural indigo dyes and ensure your wardrobe lasts a decade.","content":"Raw and selvedge denim molds to your lifestyle over time, developing unique honeycombs and whiskers. Always wash inside out with cold water and mild detergent. Avoid machine drying; instead, hang dry in a shaded, well-ventilated space to preserve fabric tension and color brilliance."}]',
 
@@ -149,7 +149,7 @@ class SettingService
         'popup_title' => 'EXCLUSIVE SPECIAL OFFER',
         'popup_subtitle' => 'Unlock a limited-time luxury discount on our handcrafted signature piece!',
         'popup_badge_text' => 'FLASH DEAL',
-        'popup_coupon_code' => 'ORIO10',
+        'popup_coupon_code' => 'SAVE10',
         'popup_button_text' => 'Claim Offer Now',
         'popup_delay_seconds' => 3,
         'popup_show_once_per_session' => true,

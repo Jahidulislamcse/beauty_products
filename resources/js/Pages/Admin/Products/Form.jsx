@@ -80,7 +80,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
         const prefix = nameStr
             .replace(/[^a-zA-Z0-9]/g, '')
             .substring(0, 4)
-            .toUpperCase() || 'ORIO';
+            .toUpperCase() || 'SKU';
         const randomNum = Math.floor(1000 + Math.random() * 9000);
         return `${prefix}-${randomNum}`;
     };
@@ -345,7 +345,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
                                 />
                                 <button
                                     type="button"
-                                    onClick={() => setData('sku', generateSKU(data.name || 'ORIO'))}
+                                    onClick={() => setData('sku', generateSKU(data.name || 'SKU'))}
                                     className="text-[11px] text-gold-400 hover:underline mt-1 inline-block"
                                 >
                                     Generate Random SKU

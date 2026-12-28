@@ -271,7 +271,7 @@ export default function OrderIndex({
 
     return (
         <AdminLayout title="Orders & Fulfillment">
-            <Head title="Orders Management | ORIO Admin" />
+            <Head title="Orders Management" />
 
             <div className="space-y-6">
                 {/* --- Header & Title --- */}

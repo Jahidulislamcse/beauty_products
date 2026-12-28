@@ -5,17 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title inertia>{{ config('app.name', 'LadyShope') }}</title>
-
     @php
         try {
             $headSettings = app(\App\Services\Settings\SettingService::class)->getAllPublicCached();
         } catch (\Throwable $e) {
             $headSettings = [];
         }
+        $dynamicSiteTitle = $headSettings['site_name'] ?? config('app.name', 'Store');
         $rawFavicon = $headSettings['site_favicon'] ?? ($headSettings['site_logo'] ?? null);
         $faviconUrl = \App\Support\UrlSanitizer::sanitize($rawFavicon) ?: asset('favicon.ico');
     @endphp
+    <title inertia>{{ $dynamicSiteTitle }}</title>
     <link rel="icon" href="{{ $faviconUrl }}">
     <link rel="shortcut icon" href="{{ $faviconUrl }}">
     <link rel="apple-touch-icon" href="{{ $faviconUrl }}">

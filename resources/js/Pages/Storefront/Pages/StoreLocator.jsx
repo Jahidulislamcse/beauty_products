@@ -129,7 +129,7 @@ export default function StoreLocator({ settings = {}, locations = [] }) {
                                     Schedule a complimentary 1-on-1 styling appointment with our master tailors at any of our flagship branches.
                                 </p>
                                 <a
-                                    href={`https://wa.me/${(settings.whatsapp_number || '+8801700000000').replace(/[^0-9]/g, '')}?text=Hi%20ORIO%20STYLE,%20I%20would%20like%20to%20book%20a%20private%20styling%20session.`}
+                                    href={`https://wa.me/${(settings.whatsapp_number || '+8801700000000').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi ${settings.site_name || 'Store'}, I would like to book a private consultation.`)}`}
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="btn btn-warning text-dark fw-bold btn-sm font-size-12 px-3 py-2 w-100 rounded-1"

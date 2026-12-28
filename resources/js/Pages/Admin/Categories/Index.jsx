@@ -1474,7 +1474,7 @@ export default function CategoryIndex({ categories = [], parentOptions = [], sta
                             label="Meta Page Title"
                             value={data.meta_title}
                             onChange={(e) => setData('meta_title', e.target.value)}
-                            placeholder="e.g. Premium Men's Formal Shirts Online | ORIO"
+                            placeholder="e.g. Premium Skincare & Beauty Products Online"
                             error={errors.meta_title}
                         />
                         <FormInput

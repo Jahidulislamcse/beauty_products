@@ -6,8 +6,23 @@ import { createInertiaApp, router } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { trackPageView } from './Utils/pixel';
 
+let currentSiteName = import.meta.env.VITE_APP_NAME || 'Store';
+try {
+    const appEl = document.getElementById('app');
+    if (appEl?.dataset?.page) {
+        const parsed = JSON.parse(appEl.dataset.page);
+        if (parsed?.props?.settings?.site_name) {
+            currentSiteName = parsed.props.settings.site_name;
+        }
+    }
+} catch (e) {}
+
 let isInitialPageLoad = true;
-router.on('navigate', () => {
+router.on('navigate', (event) => {
+    const nextSiteName = event?.detail?.page?.props?.settings?.site_name;
+    if (nextSiteName) {
+        currentSiteName = nextSiteName;
+    }
     if (isInitialPageLoad) {
         isInitialPageLoad = false;
         return;
@@ -15,10 +30,8 @@ router.on('navigate', () => {
     trackPageView();
 });
 
-const appName = import.meta.env.VITE_APP_NAME || 'ORIO E-Commerce';
-
 createInertiaApp({
-    title: (title) => `${title} - ${appName}`,
+    title: (title) => (title ? `${title} - ${currentSiteName}` : currentSiteName),
     resolve: async (name) => {
         try {
             return await resolvePageComponent(`./Pages/${name}.jsx`, import.meta.glob('./Pages/**/*.jsx'));

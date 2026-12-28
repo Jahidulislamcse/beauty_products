@@ -155,7 +155,7 @@ export default function Refund({ settings = {} }) {
                                         <p className="text-muted font-size-12 mb-0">Our concierge support team is ready on WhatsApp.</p>
                                     </div>
                                     <a
-                                        href={`https://wa.me/${(settings.whatsapp_number || '+8801700000000').replace(/[^0-9]/g, '')}?text=Hi%20ORIO%20STYLE,%20I%20would%20like%20to%20request%20an%20exchange/refund.`}
+                                        href={`https://wa.me/${(settings.whatsapp_number || '+8801700000000').replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hi ${settings.site_name || 'Store'}, I would like to request an exchange/refund.`)}`}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="btn btn-success btn-sm font-size-12 fw-bold px-3 py-2 rounded-1 text-nowrap"

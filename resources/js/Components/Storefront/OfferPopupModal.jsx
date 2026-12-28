@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 
 export default function OfferPopupModal({ offerPopup = null, currencySymbol = 'à§³' }) {
+    const { settings = {} } = usePage().props;
+    const siteName = settings?.site_name || 'Featured';
     const [isOpen, setIsOpen] = useState(false);
     const [copied, setCopied] = useState(false);
     const [dontShowAgain, setDontShowAgain] = useState(true);
@@ -120,7 +122,7 @@ export default function OfferPopupModal({ offerPopup = null, currencySymbol = 'à
                             style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.65), transparent)' }}
                         >
                             <span className="font-size-11 fw-bold text-uppercase tracking-wider text-warning d-block">
-                                {product.category_name || 'ORIO Exclusive'}
+                                {product.category_name || siteName}
                             </span>
                         </div>
                     </div>

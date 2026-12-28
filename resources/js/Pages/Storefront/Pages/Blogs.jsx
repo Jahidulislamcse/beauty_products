@@ -3,8 +3,8 @@ import { Head, Link } from '@inertiajs/react';
 import StorefrontLayout from '@/Layouts/StorefrontLayout';
 
 export default function Blogs({ settings = {}, posts = [] }) {
-    const siteName = settings.site_name || 'LadyShope';
-    const title = settings.blogs_title || 'ORIO Journal & Style Editorial';
+    const siteName = settings.site_name || 'Store';
+    const title = settings.blogs_title || `${siteName} Journal`;
     const subtitle = settings.blogs_subtitle || 'Curated narratives on luxury tailoring, seasonal styling inspiration, and textile craftsmanship.';
 
     const defaultPosts = [

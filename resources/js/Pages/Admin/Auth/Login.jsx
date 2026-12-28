@@ -42,7 +42,7 @@ export default function AdminLogin({ status }) {
                         )}
                     </div>
                     <div className="flex items-center gap-2">
-                        <span className="text-xl font-black tracking-wider text-white">ORIO</span>
+                        <span className="text-xl font-black tracking-wider text-white">{siteName}</span>
                         <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 border border-amber-500/30 font-semibold uppercase tracking-widest">
                             Admin Portal
                         </span>
@@ -84,7 +84,7 @@ export default function AdminLogin({ status }) {
                                     name="email"
                                     value={data.email}
                                     onChange={(e) => setData('email', e.target.value)}
-                                    placeholder="admin@orio.com"
+                                    placeholder="admin@example.com"
                                     required
                                     autoFocus
                                     autoComplete="username"

@@ -884,7 +884,7 @@ export default function ProductIndex({
                                     value={offerCouponCode}
                                     onChange={(e) => setOfferCouponCode(e.target.value)}
                                     className="w-full py-2 px-3 bg-navy-950 border border-slate-700 rounded-xl text-white text-xs font-mono focus:border-gold-400 focus:outline-none"
-                                    placeholder="ORIO10"
+                                    placeholder="SAVE10"
                                 />
                             </div>
                         </div>
