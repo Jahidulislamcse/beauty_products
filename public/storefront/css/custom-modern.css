@@ -9,9 +9,10 @@ header.oubd-header,
     border-bottom: none !important;
     position: sticky !important;
     top: 0 !important;
-    width: auto !important;
+    width: calc(100% - 96px) !important;
+    max-width: 1240px !important;
     padding: 0 !important;
-    margin: 0 48px !important;
+    margin: 0 auto !important;
     z-index: 1000 !important;
     box-shadow: none !important;
     transition: all 0.3s ease;
@@ -317,15 +318,25 @@ header.oubd-header.scrolled,
     color: #9ca3af;
 }
 
-/* --- Main Container Left/Right Margin --- */
+/* --- Main Container Width & Centering --- */
 .oubd-main-container {
-    margin-left: 48px;
-    margin-right: 48px;
-    width: auto;
+    max-width: 1240px;
+    width: calc(100% - 96px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.oubd-footer-inner {
+    max-width: 1240px;
+    width: calc(100% - 96px);
+    margin-left: auto;
+    margin-right: auto;
 }
 
 @media (max-width: 991px) {
-    .oubd-main-container {
+    .oubd-main-container,
+    .oubd-footer-inner {
+        width: auto;
         margin-left: 24px;
         margin-right: 24px;
     }
@@ -335,7 +346,9 @@ header.oubd-header.scrolled,
     .oubd-mobile-header {
         margin: 0 10px;
     }
-    .oubd-main-container {
+    .oubd-main-container,
+    .oubd-footer-inner {
+        width: auto;
         margin-left: 10px;
         margin-right: 10px;
     }

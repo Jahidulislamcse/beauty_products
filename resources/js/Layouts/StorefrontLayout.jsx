@@ -886,7 +886,7 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
 
             {/* --- Modern Footer matching Screenshots --- */}
             <footer style={{ backgroundColor: '#ffffff', color: '#111111', borderTop: '1px solid #eeeeee', padding: '50px 0 24px 0', marginTop: 'auto' }}>
-                <div className="container-fluid" style={{ maxWidth: '1600px' }}>
+                <div className="oubd-footer-inner">
                     <div className="row g-4">
                         {/* Column 1: Logo, Investment Blurb, Social Media */}
                         <div className="col-lg-4 col-md-12 mb-3">
