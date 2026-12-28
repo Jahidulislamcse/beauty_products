@@ -88,37 +88,47 @@ html.light textarea {
     color: #0f172a;
 }
 
-/* Best Combo bump & pointing arrow animation */
+/* Best Combo 3D bump & pointing arrow animation */
 @keyframes oubdComboBump {
-    0%, 70%, 100% {
-        transform: translateY(0) scale(1);
+    0%, 45%, 100% {
+        transform: perspective(700px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
-    78% {
-        transform: translateY(-3px) scale(1.012);
+    55% {
+        transform: perspective(700px) translate3d(0, -6px, 18px) rotateX(6deg) scale(1.03);
+        box-shadow: 0 14px 24px -6px rgba(220, 38, 38, 0.22), 0 6px 10px -4px rgba(15, 23, 42, 0.12);
     }
-    86% {
-        transform: translateY(0) scale(1);
+    64% {
+        transform: perspective(700px) translate3d(0, 1px, 0) rotateX(-2deg) scale(0.995);
+        box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
     }
-    92% {
-        transform: translateY(-2px) scale(1.006);
+    73% {
+        transform: perspective(700px) translate3d(0, -4px, 12px) rotateX(4deg) scale(1.02);
+        box-shadow: 0 10px 18px -5px rgba(220, 38, 38, 0.18);
+    }
+    82% {
+        transform: perspective(700px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
     }
 }
 
 @keyframes oubdComboArrow {
     0%, 100% {
-        transform: translateX(0);
+        transform: perspective(400px) translate3d(0, 0, 0) rotateY(0deg) scale(1);
     }
     50% {
-        transform: translateX(4px);
+        transform: perspective(400px) translate3d(6px, 0, 10px) rotateY(-18deg) scale(1.2);
     }
 }
 
 .oubd-combo-bump {
-    animation: oubdComboBump 2.4s ease-in-out infinite;
-    will-change: transform;
+    animation: oubdComboBump 1.9s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+    transform-style: preserve-3d;
+    will-change: transform, box-shadow;
 }
 
 .oubd-combo-arrow {
-    animation: oubdComboArrow 0.85s ease-in-out infinite;
+    animation: oubdComboArrow 0.75s ease-in-out infinite;
+    transform-style: preserve-3d;
     will-change: transform;
 }
