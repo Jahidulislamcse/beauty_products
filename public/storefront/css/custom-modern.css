@@ -435,7 +435,7 @@ header.oubd-header.scrolled,
 .oubd-cat-grid-box {
     display: grid;
     grid-auto-flow: column;
-    grid-auto-columns: 25%;
+    grid-auto-columns: 16.6667%;
     gap: 0;
     background-color: transparent;
     border: none;
