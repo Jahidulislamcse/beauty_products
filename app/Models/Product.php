@@ -24,6 +24,7 @@ class Product extends Model
         'sku',
         'short_description',
         'description',
+        'how_to_use',
         'base_price',
         'sale_price',
         'cost_price',

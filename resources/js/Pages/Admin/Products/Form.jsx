@@ -50,6 +50,7 @@ export default function ProductForm({ product = null, categories = [], brands = 
         brand_id: product?.brand_id ? String(product.brand_id) : '',
         short_description: product?.short_description || '',
         description: product?.description || '',
+        how_to_use: product?.how_to_use || '',
         base_price: product?.base_price ?? '',
         sale_price: product?.sale_price ?? '',
         cost_price: product?.cost_price ?? '',
@@ -391,6 +392,20 @@ export default function ProductForm({ product = null, categories = [], brands = 
                                 className="w-full bg-navy-950 border border-slate-700/80 rounded-lg p-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-gold-500/50"
                             />
                             {errors.description && <p className="text-xs text-red-400 mt-1">{errors.description}</p>}
+                        </div>
+
+                        <div>
+                            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1.5">
+                                How to Use
+                            </label>
+                            <textarea
+                                rows={4}
+                                value={data.how_to_use}
+                                onChange={(e) => setData('how_to_use', e.target.value)}
+                                placeholder="Step-by-step usage instructions (e.g. Apply gently on clean skin twice daily...)"
+                                className="w-full bg-navy-950 border border-slate-700/80 rounded-lg p-3 text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-gold-500/50"
+                            />
+                            {errors.how_to_use && <p className="text-xs text-red-400 mt-1">{errors.how_to_use}</p>}
                         </div>
                     </div>
                 )}

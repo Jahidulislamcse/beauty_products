@@ -901,6 +901,7 @@ export default function ProductDetail({
                                 <div className="oubd-pd-tab-nav" role="tablist">
                                     {[
                                         { key: 'description', label: 'Description' },
+                                        { key: 'how_to_use', label: 'How to Use' },
                                         { key: 'details', label: 'Specifications' },
                                         { key: 'shipping', label: 'Shipping & Returns' },
                                         { key: 'faqs', label: 'FAQs' },
@@ -924,6 +925,14 @@ export default function ProductDetail({
                                             <h5 className="fw-bold text-dark font-size-16 mb-2">Description</h5>
                                             <div className="font-size-14 text-secondary line-height-24" style={{ whiteSpace: 'pre-line' }}>
                                                 {product.description || product.short_description || 'Authentic quality product curated for everyday care and style.'}
+                                            </div>
+                                        </div>
+                                    )}
+                                    {activeTab === 'how_to_use' && (
+                                        <div>
+                                            <h5 className="fw-bold text-dark font-size-16 mb-2">How to Use</h5>
+                                            <div className="font-size-14 text-secondary line-height-24" style={{ whiteSpace: 'pre-line' }}>
+                                                {product.how_to_use || 'Apply as directed on the product packaging. Store in a cool, dry place away from direct sunlight.'}
                                             </div>
                                         </div>
                                     )}
