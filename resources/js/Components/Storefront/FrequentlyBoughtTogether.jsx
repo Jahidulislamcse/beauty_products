@@ -50,6 +50,7 @@ export default function FrequentlyBoughtTogether({
     });
 
     const [isSubmitting, setIsSubmitting] = useState(false);
+    const [isOrderingCombo, setIsOrderingCombo] = useState(false);
     const [feedbackMessage, setFeedbackMessage] = useState(null);
 
     const toggleItem = (key) => {
@@ -91,10 +92,14 @@ export default function FrequentlyBoughtTogether({
     }, [selectedMap, bundleItems, mainPrice]);
 
     // Handle 1-click bundle purchase
-    const handleAddBundleToCart = () => {
+    const submitBundle = (redirectToCheckout = false) => {
         if (checkedCount === 0) return;
 
-        setIsSubmitting(true);
+        if (redirectToCheckout) {
+            setIsOrderingCombo(true);
+        } else {
+            setIsSubmitting(true);
+        }
         setFeedbackMessage(null);
 
         const itemsToAdd = [];
@@ -120,13 +125,20 @@ export default function FrequentlyBoughtTogether({
         router.post('/bundles/add-to-cart', {
             items: itemsToAdd,
         }, {
-            preserveScroll: true,
+            preserveScroll: !redirectToCheckout,
             onSuccess: () => {
-                setFeedbackMessage('Best combo items added to your cart!');
-                window.dispatchEvent(new CustomEvent('open-cart'));
-                setTimeout(() => setFeedbackMessage(null), 4000);
+                if (redirectToCheckout) {
+                    router.visit('/checkout');
+                } else {
+                    setFeedbackMessage('Combo added to your bag!');
+                    window.dispatchEvent(new CustomEvent('open-cart'));
+                    setTimeout(() => setFeedbackMessage(null), 4000);
+                }
             },
-            onFinish: () => setIsSubmitting(false),
+            onFinish: () => {
+                setIsSubmitting(false);
+                setIsOrderingCombo(false);
+            },
         });
     };
 
@@ -141,15 +153,18 @@ export default function FrequentlyBoughtTogether({
 
     return (
         <section className="oubd-bundle-section my-3 p-3 rounded-3 bg-light border">
-            <div className="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom gap-2">
+            <div className="d-flex align-items-center justify-content-between pb-2 mb-3 border-bottom gap-2 flex-wrap">
                 <div className="d-flex align-items-center gap-2">
                     <span className="badge bg-dark text-white fw-bold font-size-10 text-uppercase tracking-wider px-2 py-1">
                         Best Combo
                     </span>
                     <span className="fw-bold font-size-13 text-dark">
-                        Buy Together &amp; Save 5%
+                        Buy Together &amp; Save {totalSavings > 0 ? `${currencySymbol}${Math.round(totalSavings).toLocaleString()}` : '5%'}
                     </span>
                 </div>
+                <span className="font-size-11 text-muted">
+                    Select items below
+                </span>
             </div>
 
             {feedbackMessage && (
@@ -159,116 +174,142 @@ export default function FrequentlyBoughtTogether({
                 </div>
             )}
 
-            <div className="d-flex flex-column gap-3">
-                {/* Visual Image Flow with '+' operators */}
-                <div>
-                    <div className="d-flex align-items-center flex-wrap gap-2">
-                        {/* Main Product Image Card */}
-                        <div className={`oubd-bundle-card ${selectedMap.main ? 'active' : 'opacity-40'}`}>
-                            <div className="oubd-bundle-img-wrap" style={{ width: '54px', height: '54px' }}>
-                                <img src={getImage(mainProduct)} alt={mainProduct.name} loading="lazy" />
-                            </div>
+            <div className="d-flex flex-column gap-2.5">
+                {/* Main Product Row */}
+                <label
+                    htmlFor="bundle-main-check"
+                    className={`d-flex align-items-center gap-2.5 p-2 rounded-3 border bg-white cursor-pointer transition ${
+                        selectedMap.main ? 'border-dark' : 'opacity-50'
+                    }`}
+                >
+                    <input
+                        className="form-check-input mt-0 cursor-pointer flex-shrink-0"
+                        type="checkbox"
+                        id="bundle-main-check"
+                        checked={!!selectedMap.main}
+                        onChange={() => toggleItem('main')}
+                    />
+                    <img
+                        src={getImage(mainProduct)}
+                        alt={mainProduct.name}
+                        className="rounded-2 border flex-shrink-0"
+                        style={{ width: '44px', height: '44px', objectFit: 'cover' }}
+                        loading="lazy"
+                    />
+                    <div className="flex-grow-1 min-width-0">
+                        <div className="font-size-12 fw-semibold text-dark text-truncate">
+                            <span className="text-muted me-1">This item:</span>
+                            {mainProduct.name}
                         </div>
+                        <div className="font-size-12 fw-bold text-dark">
+                            {currencySymbol}{Number(mainPrice).toLocaleString()}
+                        </div>
+                    </div>
+                </label>
 
-                        {/* Plus operators and companions */}
-                        {bundleItems.map((b) => (
-                            <React.Fragment key={b.product.id}>
-                                <div className="oubd-bundle-plus font-size-14 text-muted fw-bold">
-                                    +
-                                </div>
-                                <div className={`oubd-bundle-card ${selectedMap[b.product.id] ? 'active' : 'opacity-40'}`}>
-                                    <div className="oubd-bundle-img-wrap" style={{ width: '54px', height: '54px' }}>
-                                        <img src={getImage(b.product)} alt={b.product.name} loading="lazy" />
+                {/* Companion Items Rows */}
+                {bundleItems.map((b) => {
+                    const compPrice = parseFloat(b.product.effective_price || b.product.base_price || 0);
+                    const variants = b.product.variants || [];
+                    const isChecked = !!selectedMap[b.product.id];
+
+                    return (
+                        <div
+                            key={b.product.id}
+                            className={`p-2 rounded-3 border bg-white transition ${
+                                isChecked ? 'border-dark' : 'opacity-50'
+                            }`}
+                        >
+                            <label
+                                htmlFor={`bundle-check-${b.product.id}`}
+                                className="d-flex align-items-center gap-2.5 cursor-pointer mb-0"
+                            >
+                                <input
+                                    className="form-check-input mt-0 cursor-pointer flex-shrink-0"
+                                    type="checkbox"
+                                    id={`bundle-check-${b.product.id}`}
+                                    checked={isChecked}
+                                    onChange={() => toggleItem(b.product.id)}
+                                />
+                                <img
+                                    src={getImage(b.product)}
+                                    alt={b.product.name}
+                                    className="rounded-2 border flex-shrink-0"
+                                    style={{ width: '44px', height: '44px', objectFit: 'cover' }}
+                                    loading="lazy"
+                                />
+                                <div className="flex-grow-1 min-width-0">
+                                    <div className="font-size-12 fw-semibold text-dark text-truncate">
+                                        <span className="text-success me-1">+ {b.badgeLabel}:</span>
+                                        {b.product.name}
+                                    </div>
+                                    <div className="font-size-12 fw-bold text-dark">
+                                        {currencySymbol}{Number(compPrice).toLocaleString()}
                                     </div>
                                 </div>
-                            </React.Fragment>
-                        ))}
-                    </div>
-
-                    {/* Interactive Item Checklist */}
-                    <div className="mt-2 pt-2 border-top">
-                        {/* Main item check */}
-                        <div className="form-check d-flex align-items-center gap-2 mb-1 font-size-12">
-                            <input
-                                className="form-check-input mt-0 cursor-pointer"
-                                type="checkbox"
-                                id="bundle-main-check"
-                                checked={!!selectedMap.main}
-                                onChange={() => toggleItem('main')}
-                            />
-                            <label className="form-check-label cursor-pointer d-flex align-items-center flex-wrap gap-1" htmlFor="bundle-main-check">
-                                <span className="fw-semibold text-dark">This item:</span>
-                                <span>{mainProduct.name}</span>
-                                <span className="fw-bold text-dark">({currencySymbol}{Number(mainPrice).toLocaleString()})</span>
                             </label>
-                        </div>
 
-                        {/* Companion items check */}
-                        {bundleItems.map((b) => {
-                            const compPrice = parseFloat(b.product.effective_price || b.product.base_price || 0);
-                            const variants = b.product.variants || [];
-
-                            return (
-                                <div key={b.product.id} className="form-check d-flex align-items-center gap-2 mb-1 font-size-12">
-                                    <input
-                                        className="form-check-input mt-0 cursor-pointer"
-                                        type="checkbox"
-                                        id={`bundle-check-${b.product.id}`}
-                                        checked={!!selectedMap[b.product.id]}
-                                        onChange={() => toggleItem(b.product.id)}
-                                    />
-                                    <label className="form-check-label cursor-pointer d-flex align-items-center flex-wrap gap-2" htmlFor={`bundle-check-${b.product.id}`}>
-                                        <span className="fw-semibold text-dark">{b.badgeLabel}:</span>
-                                        <span>{b.product.name}</span>
-                                        <span className="fw-bold text-dark">({currencySymbol}{Number(compPrice).toLocaleString()})</span>
-
-                                        {/* Variant selection dropdown if available */}
-                                        {variants.length > 0 && selectedMap[b.product.id] && (
-                                            <select
-                                                className="form-select form-select-sm py-0 px-2 font-size-11 d-inline-block w-auto border-secondary-subtle"
-                                                value={selectedVariants[b.product.id] || ''}
-                                                onChange={(e) => {
-                                                    const val = e.target.value;
-                                                    setSelectedVariants(prev => ({ ...prev, [b.product.id]: val }));
-                                                }}
-                                            >
-                                                {variants.map(v => (
-                                                    <option key={v.id} value={v.id} disabled={v.stock_quantity <= 0}>
-                                                        {v.title || v.name || `${v.size || ''} ${v.color || ''}`.trim()} {v.stock_quantity <= 0 ? '(Sold Out)' : ''}
-                                                    </option>
-                                                ))}
-                                            </select>
-                                        )}
-                                    </label>
+                            {variants.length > 0 && isChecked && (
+                                <div className="mt-2 ps-4">
+                                    <select
+                                        className="form-select form-select-sm font-size-12 border-secondary-subtle"
+                                        value={selectedVariants[b.product.id] || ''}
+                                        onChange={(e) => {
+                                            const val = e.target.value;
+                                            setSelectedVariants(prev => ({ ...prev, [b.product.id]: val }));
+                                        }}
+                                    >
+                                        {variants.map(v => (
+                                            <option key={v.id} value={v.id} disabled={v.stock_quantity <= 0}>
+                                                {v.title || v.name || `${v.size || ''} ${v.color || ''}`.trim()} {v.stock_quantity <= 0 ? '(Sold Out)' : ''}
+                                            </option>
+                                        ))}
+                                    </select>
                                 </div>
-                            );
-                        })}
-                    </div>
-                </div>
+                            )}
+                        </div>
+                    );
+                })}
 
-                {/* Price summary & 1-click CTA */}
-                <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top">
-                    <div>
-                        <span className="font-size-12 text-muted me-1">Combo Price:</span>
-                        <span className="fw-bold font-size-16 text-dark">
-                            {currencySymbol}{Math.round(totalDiscounted).toLocaleString()}
+                {/* Clear Total & Dual Combo Actions (Add to Bag / Order Combo Now) */}
+                <div className="pt-2 mt-1 border-top">
+                    <div className="d-flex align-items-center justify-content-between mb-2.5">
+                        <span className="font-size-12 text-muted fw-medium">
+                            Combo Total ({checkedCount} {checkedCount === 1 ? 'item' : 'items'}):
                         </span>
-                        {totalSavings > 0 && (
-                            <span className="text-decoration-line-through text-muted font-size-12 ms-2">
-                                {currencySymbol}{Math.round(totalOriginal).toLocaleString()}
+                        <div className="d-flex align-items-baseline gap-2">
+                            <span className="fw-bold font-size-16 text-dark">
+                                {currencySymbol}{Math.round(totalDiscounted).toLocaleString()}
                             </span>
-                        )}
+                            {totalSavings > 0 && (
+                                <span className="text-decoration-line-through text-muted font-size-12">
+                                    {currencySymbol}{Math.round(totalOriginal).toLocaleString()}
+                                </span>
+                            )}
+                        </div>
                     </div>
 
-                    <button
-                        type="button"
-                        onClick={handleAddBundleToCart}
-                        disabled={isSubmitting || checkedCount === 0}
-                        className="btn btn-dark btn-sm px-3 py-2 fw-semibold font-size-12 d-flex align-items-center gap-1.5"
-                    >
-                        <i className="ri-shopping-bag-3-line font-size-14" />
-                        <span>{isSubmitting ? 'Adding...' : `Add Combo (${checkedCount})`}</span>
-                    </button>
+                    <div className="d-flex align-items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={() => submitBundle(false)}
+                            disabled={isSubmitting || isOrderingCombo || checkedCount === 0}
+                            className="btn btn-outline-dark btn-sm flex-grow-1 py-2 fw-semibold font-size-12 d-flex align-items-center justify-content-center gap-1.5"
+                        >
+                            <i className="ri-shopping-cart-2-line font-size-14" />
+                            <span>{isSubmitting ? 'Adding...' : 'Add Combo to Bag'}</span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() => submitBundle(true)}
+                            disabled={isSubmitting || isOrderingCombo || checkedCount === 0}
+                            className="btn btn-dark btn-sm flex-grow-1 py-2 fw-semibold font-size-12 d-flex align-items-center justify-content-center gap-1.5"
+                        >
+                            <i className="ri-shopping-bag-3-line font-size-14" />
+                            <span>{isOrderingCombo ? 'Processing...' : 'Order Combo Now'}</span>
+                        </button>
+                    </div>
                 </div>
             </div>
         </section>
