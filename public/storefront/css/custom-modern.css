@@ -359,8 +359,18 @@ header.oubd-header.scrolled,
     width: 100%;
     position: relative;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: 14px;
     background-color: #071324;
+    transform-style: preserve-3d;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg);
+    box-shadow: 0 10px 26px -6px rgba(15, 23, 42, 0.16), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, box-shadow;
+}
+
+.oubd-hero-container:hover {
+    transform: perspective(1200px) translate3d(0, -6px, 12px) rotateX(1.5deg);
+    box-shadow: 0 22px 42px -10px rgba(15, 23, 42, 0.24), 0 10px 18px -6px rgba(15, 23, 42, 0.12);
 }
 
 .oubd-hero-slider-wrap {
@@ -586,6 +596,16 @@ header.oubd-header.scrolled,
     border: 1px solid #f0f0f0;
     background-color: #f8f5f2;
     min-height: 220px;
+    transform-style: preserve-3d;
+    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg);
+    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.07), 0 2px 6px rgba(15, 23, 42, 0.04);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, box-shadow;
+}
+
+.oubd-shop-split-hero:hover {
+    transform: perspective(1200px) translate3d(0, -5px, 10px) rotateX(1.5deg);
+    box-shadow: 0 18px 34px -8px rgba(15, 23, 42, 0.15), 0 8px 14px -6px rgba(15, 23, 42, 0.08);
 }
 
 .oubd-shop-split-left {
@@ -899,10 +919,21 @@ header.oubd-header.scrolled,
 .oubd-bento-card {
     position: relative;
     overflow: hidden;
+    border-radius: 10px;
     background-color: #111111;
     display: block;
     text-decoration: none;
     cursor: pointer;
+    transform-style: preserve-3d;
+    transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, box-shadow;
+}
+
+.oubd-bento-card:hover {
+    transform: perspective(1000px) translate3d(0, -6px, 12px) rotateX(2deg);
+    box-shadow: 0 18px 32px -8px rgba(15, 23, 42, 0.24), 0 8px 14px -6px rgba(15, 23, 42, 0.12);
 }
 
 .oubd-bento-card-tall {
