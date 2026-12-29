@@ -359,18 +359,8 @@ header.oubd-header.scrolled,
     width: 100%;
     position: relative;
     overflow: hidden;
-    border-radius: 14px;
+    border-radius: 12px;
     background-color: #071324;
-    transform-style: preserve-3d;
-    transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg);
-    box-shadow: 0 10px 26px -6px rgba(15, 23, 42, 0.16), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform, box-shadow;
-}
-
-.oubd-hero-container:hover {
-    transform: perspective(1200px) translate3d(0, -6px, 12px) rotateX(1.5deg);
-    box-shadow: 0 22px 42px -10px rgba(15, 23, 42, 0.24), 0 10px 18px -6px rgba(15, 23, 42, 0.12);
 }
 
 .oubd-hero-slider-wrap {
@@ -501,6 +491,16 @@ header.oubd-header.scrolled,
     overflow: hidden;
     background-color: #f5f5f5;
     border: none;
+    transform-style: preserve-3d;
+    transform: perspective(600px) translate3d(0, 0, 0) rotateX(0deg);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1), 0 2px 4px rgba(15, 23, 42, 0.06);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, box-shadow;
+}
+
+.oubd-cat-grid-cell:hover .oubd-cat-grid-thumb {
+    transform: perspective(600px) translate3d(0, -6px, 14px) rotateX(6deg) scale(1.06);
+    box-shadow: 0 14px 26px -6px rgba(15, 23, 42, 0.22), 0 6px 10px -4px rgba(15, 23, 42, 0.12);
 }
 
 .oubd-cat-grid-thumb img {
@@ -754,6 +754,16 @@ header.oubd-header.scrolled,
     display: flex;
     align-items: center;
     justify-content: center;
+    transform-style: preserve-3d;
+    transform: perspective(600px) translate3d(0, 0, 0) rotateX(0deg);
+    box-shadow: 0 6px 14px rgba(15, 23, 42, 0.1), 0 2px 4px rgba(15, 23, 42, 0.06);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform, box-shadow;
+}
+
+.oubd-cat-circle-item:hover .oubd-cat-circle-thumb {
+    transform: perspective(600px) translate3d(0, -6px, 14px) rotateX(6deg) scale(1.06);
+    box-shadow: 0 14px 26px -6px rgba(15, 23, 42, 0.22), 0 6px 10px -4px rgba(15, 23, 42, 0.12);
 }
 
 .oubd-cat-circle-thumb img {
