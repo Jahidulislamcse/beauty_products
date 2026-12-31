@@ -1329,6 +1329,15 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
                                 <i className="ri-arrow-right-line" />
                             </Link>
 
+                            <Link
+                                href="/cart"
+                                className="btn btn-outline-dark w-100 py-2 text-uppercase fw-semibold font-size-12 tracking-wider d-flex align-items-center justify-content-center gap-1.5"
+                                onClick={() => setIsCartOpen(false)}
+                            >
+                                <i className="ri-shopping-cart-2-line font-size-14" />
+                                <span>View Full Cart</span>
+                            </Link>
+
                             <div className="d-flex justify-content-between align-items-center pt-2">
                                 <button
                                     type="button"

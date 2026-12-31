@@ -5,10 +5,13 @@ namespace App\Http\Controllers\Storefront;
 use App\Http\Controllers\Controller;
 use App\Models\Cart;
 use App\Models\CartItem;
+use App\Models\Product;
 use App\Services\Storefront\CartService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class CartController extends Controller
 {
@@ -34,15 +37,32 @@ class CartController extends Controller
     }
 
     /**
-     * Get current active cart data.
+     * Get current active cart data or render the Cart page.
      */
-    public function index(Request $request): JsonResponse
+    public function index(Request $request): JsonResponse|Response
     {
         $cart = $this->getCart($request);
+        $payload = $this->cartService->formatCartPayload($cart);
 
-        return response()->json([
-            'success' => true,
-            'cart' => $this->cartService->formatCartPayload($cart),
+        if ($request->wantsJson() && !$request->header('X-Inertia')) {
+            return response()->json([
+                'success' => true,
+                'cart' => $payload,
+            ]);
+        }
+
+        $cartProductIds = collect($payload['items'] ?? [])->pluck('product_id')->filter()->all();
+        $recommendedProducts = Product::query()
+            ->active()
+            ->when(!empty($cartProductIds), fn ($q) => $q->whereNotIn('id', $cartProductIds))
+            ->with(['category:id,name,slug', 'brand:id,name,slug', 'primaryImage', 'images'])
+            ->latest()
+            ->take(4)
+            ->get();
+
+        return Inertia::render('Storefront/Cart', [
+            'cart' => $payload,
+            'recommendedProducts' => $recommendedProducts,
         ]);
     }
 

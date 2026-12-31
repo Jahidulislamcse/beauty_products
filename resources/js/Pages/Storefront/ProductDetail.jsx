@@ -761,7 +761,7 @@ export default function ProductDetail({
                                             onSelectionChange={setSelectedComboItems}
                                         />
 
-                                        {/* Dual Action Buttons: Add to Bag + Buy Now + Wishlist */}
+                                        {/* Dual Action Buttons: Add to Cart + Buy Now + Wishlist */}
                                         <div className="d-flex align-items-center gap-2 my-3">
                                             <button
                                                 type="button"
@@ -772,7 +772,7 @@ export default function ProductDetail({
                                                 }`}
                                             >
                                                 <i className="ri-shopping-cart-2-line font-size-15" />
-                                                <span>{isAddingToCart ? 'Adding...' : (isOutOfStock ? 'Sold Out' : 'Add to Bag')}</span>
+                                                <span>{isAddingToCart ? 'Adding...' : (isOutOfStock ? 'Sold Out' : 'Add to Cart')}</span>
                                             </button>
 
                                             <button
