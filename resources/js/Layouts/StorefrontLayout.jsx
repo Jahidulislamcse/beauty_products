@@ -54,6 +54,7 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
     const currentPath = (url || '').split('?')[0].replace(/\/+$/, '') || '/';
     const isHome = currentPath === '/';
     const [isCartOpen, setIsCartOpen] = useState(false);
+    const [showDrawerPromo, setShowDrawerPromo] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isSearchOpen, setIsSearchOpen] = useState(false);
     const [isAccountMenuOpen, setIsAccountMenuOpen] = useState(false);
@@ -1065,10 +1066,10 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
                 }}
             >
                 {/* Drawer Header */}
-                <div className="d-flex align-items-center justify-content-between p-3 border-bottom bg-light">
+                <div className="d-flex align-items-center justify-content-between px-3 py-2.5 border-bottom bg-white">
                     <div className="d-flex align-items-center gap-2">
-                        <i className="ri-shopping-bag-3-line font-size-18 text-warning" />
-                        <span className="fw-bold fs-6 text-uppercase text-dark tracking-wider">
+                        <i className="ri-shopping-cart-2-line font-size-18 text-dark" />
+                        <span className="fw-bold font-size-14 text-uppercase text-dark tracking-wider">
                             Shopping Cart
                         </span>
                         <span className="badge bg-dark rounded-pill font-size-11 px-2 py-1">
@@ -1085,21 +1086,21 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
 
                 {/* Free Shipping Progress Notification */}
                 {(cart?.count || 0) > 0 && (
-                    <div className="p-3 bg-light border-bottom">
+                    <div className="px-3 py-2 bg-light border-bottom">
                         {cart.is_free_shipping ? (
-                            <div className="d-flex align-items-center gap-2 text-success font-size-12 fw-bold">
-                                <i className="ri-truck-fill font-size-16" />
-                                <span>🎉 Congratulations! You qualify for FREE Delivery!</span>
+                            <div className="d-flex align-items-center gap-2 text-success font-size-12 fw-semibold">
+                                <i className="ri-truck-fill font-size-15 flex-shrink-0" />
+                                <span>Free Delivery unlocked!</span>
                             </div>
                         ) : (
                             <div>
-                                <div className="d-flex justify-content-between align-items-center font-size-12 mb-1">
+                                <div className="d-flex justify-content-between align-items-center font-size-11 mb-1">
                                     <span className="text-muted">
-                                        Add <strong className="text-dark">{currencySymbol}{Number(cart.amount_for_free_shipping || 0).toLocaleString()}</strong> more for Free Delivery
+                                        Add <strong className="text-dark">{currencySymbol}{Number(cart.amount_for_free_shipping || 0).toLocaleString()}</strong> for Free Delivery
                                     </span>
                                     <span className="fw-bold text-dark">{cart.free_shipping_progress || 0}%</span>
                                 </div>
-                                <div className="progress" style={{ height: '6px' }}>
+                                <div className="progress" style={{ height: '5px' }}>
                                     <div
                                         className="progress-bar bg-warning"
                                         role="progressbar"
@@ -1115,19 +1116,19 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
                 )}
 
                 {/* Drawer Content / Items List */}
-                <div className="flex-grow-1 overflow-y-auto p-3">
+                <div className="flex-grow-1 p-3" style={{ overflowY: 'auto', overflowX: 'hidden', backgroundColor: '#fafafa' }}>
                     {cart?.items && cart.items.length > 0 ? (
-                        <div className="d-flex flex-column gap-3">
+                        <div className="d-flex flex-column gap-2.5">
                             {cart.items.map((item) => (
                                 <div
                                     key={item.id}
-                                    className="d-flex gap-3 pb-3 border-bottom position-relative align-items-start"
+                                    className="d-flex gap-2.5 p-2.5 bg-white border rounded-3 shadow-xs align-items-start"
                                 >
                                     {/* Thumbnail */}
                                     <Link
                                         href={`/products/${item.product_slug}`}
-                                        className="flex-shrink-0 border rounded overflow-hidden bg-light"
-                                        style={{ width: '64px', height: '80px' }}
+                                        className="flex-shrink-0 border rounded-2 overflow-hidden bg-light"
+                                        style={{ width: '68px', height: '68px' }}
                                         onClick={() => setIsCartOpen(false)}
                                     >
                                         {item.image_url ? (
@@ -1139,46 +1140,71 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
                                             />
                                         ) : (
                                             <div className="w-100 h-100 d-flex align-items-center justify-content-center text-muted">
-                                                <i className="ri-image-line font-size-20" />
+                                                <i className="ri-image-line font-size-18" />
                                             </div>
                                         )}
                                     </Link>
 
                                     {/* Details */}
-                                    <div className="flex-grow-1 min-width-0">
-                                        <Link
-                                            href={`/products/${item.product_slug}`}
-                                            className="text-dark fw-bold font-size-13 text-decoration-none text-truncate d-block mb-1 hover-text-warning"
-                                            onClick={() => setIsCartOpen(false)}
-                                        >
-                                            {item.product_name}
-                                        </Link>
+                                    <div className="flex-grow-1" style={{ minWidth: 0, overflow: 'hidden' }}>
+                                        <div className="d-flex align-items-start justify-content-between gap-2">
+                                            <Link
+                                                href={`/products/${item.product_slug}`}
+                                                className="text-dark fw-semibold font-size-13 text-decoration-none d-block"
+                                                style={{
+                                                    lineHeight: '1.3',
+                                                    wordBreak: 'break-word',
+                                                    display: '-webkit-box',
+                                                    WebkitLineClamp: 2,
+                                                    WebkitBoxOrient: 'vertical',
+                                                    overflow: 'hidden',
+                                                }}
+                                                onClick={() => setIsCartOpen(false)}
+                                            >
+                                                {item.product_name}
+                                            </Link>
+                                            <button
+                                                type="button"
+                                                className="btn btn-sm text-muted p-0 border-0 flex-shrink-0 hover-text-danger"
+                                                style={{ lineHeight: 1 }}
+                                                onClick={() => handleRemoveItem(item.id)}
+                                                title="Remove item"
+                                                aria-label="Remove item"
+                                            >
+                                                <i className="ri-delete-bin-6-line font-size-15" />
+                                            </button>
+                                        </div>
 
-                                        {item.variant_summary && (
-                                            <span className="badge bg-light text-muted border font-size-11 mb-1.5 d-inline-block">
-                                                {item.variant_summary}
+                                        <div className="d-flex flex-wrap align-items-center gap-1.5 mt-1">
+                                            {item.variant_summary && (
+                                                <span className="badge bg-light text-secondary border font-size-10 fw-normal">
+                                                    {item.variant_summary}
+                                                </span>
+                                            )}
+                                            <span className="font-size-11 text-muted">
+                                                {currencySymbol}{Number(item.unit_price || 0).toLocaleString()} each
                                             </span>
-                                        )}
+                                        </div>
 
-                                        <div className="d-flex align-items-center justify-content-between mt-2 flex-wrap gap-2">
+                                        <div className="d-flex align-items-center justify-content-between mt-2 pt-1.5 border-top border-light">
                                             {/* Quantity Switcher */}
-                                            <div className="d-flex align-items-center border rounded bg-white">
+                                            <div className="d-inline-flex align-items-center border rounded-2 bg-light">
                                                 <button
                                                     type="button"
                                                     className="btn btn-sm btn-link text-dark p-0 d-flex align-items-center justify-content-center text-decoration-none"
-                                                    style={{ width: '28px', height: '28px' }}
+                                                    style={{ width: '26px', height: '26px' }}
                                                     onClick={() => handleUpdateQuantity(item.id, item.quantity - 1)}
                                                     title="Decrease quantity"
                                                 >
                                                     <i className="ri-subtract-line font-size-12" />
                                                 </button>
-                                                <span className="px-2 font-size-12 fw-bold font-mono">
+                                                <span className="px-2 font-size-12 fw-bold bg-white d-flex align-items-center border-start border-end" style={{ height: '26px' }}>
                                                     {item.quantity}
                                                 </span>
                                                 <button
                                                     type="button"
                                                     className="btn btn-sm btn-link text-dark p-0 d-flex align-items-center justify-content-center text-decoration-none"
-                                                    style={{ width: '28px', height: '28px' }}
+                                                    style={{ width: '26px', height: '26px' }}
                                                     onClick={() => handleUpdateQuantity(item.id, item.quantity + 1)}
                                                     disabled={item.quantity >= item.available_stock}
                                                     title={item.quantity >= item.available_stock ? 'Max available stock reached' : 'Increase quantity'}
@@ -1188,23 +1214,11 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
                                             </div>
 
                                             {/* Line Total */}
-                                            <div className="text-end">
-                                                <span className="fw-bold font-size-14 text-dark font-mono text-nowrap">
-                                                    {currencySymbol}{Number(item.line_total).toLocaleString()}
-                                                </span>
-                                            </div>
+                                            <span className="fw-bold font-size-14 text-dark text-nowrap">
+                                                {currencySymbol}{Number(item.line_total).toLocaleString()}
+                                            </span>
                                         </div>
                                     </div>
-
-                                    {/* Remove Button */}
-                                    <button
-                                        type="button"
-                                        className="btn btn-sm text-muted p-1 hover-text-danger border-0 flex-shrink-0"
-                                        onClick={() => handleRemoveItem(item.id)}
-                                        title="Remove item"
-                                    >
-                                        <i className="ri-delete-bin-line font-size-16" />
-                                    </button>
                                 </div>
                             ))}
                         </div>
@@ -1230,135 +1244,109 @@ export default function StorefrontLayout({ children, navCategories: directNavCat
 
                 {/* Drawer Footer */}
                 {cart?.items && cart.items.length > 0 && (
-                    <div className="p-3 border-top bg-light">
-                        {/* Promotional Coupon Box */}
-                        <div className="mb-3 pb-3 border-bottom">
+                    <div className="px-3 py-2.5 border-top bg-white shadow-sm">
+                        {/* Collapsible Promotional Coupon */}
+                        <div className="mb-2">
                             {cart.coupon ? (
-                                <div className="d-flex align-items-center justify-content-between p-2 rounded bg-white border border-success border-opacity-50">
-                                    <div className="d-flex align-items-center gap-2">
-                                        <i className="ri-coupon-3-fill text-success font-size-16" />
-                                        <div>
-                                            <span className="fw-bold text-success font-size-12 tracking-wider">
-                                                {cart.coupon.code}
-                                            </span>
-                                            <span className="text-muted font-size-11 d-block">
-                                                Saved {currencySymbol}{Number(cart.discount_amount || 0).toLocaleString()}
-                                            </span>
-                                        </div>
+                                <div className="d-flex align-items-center justify-content-between px-2.5 py-1.5 rounded bg-success-subtle border border-success-subtle">
+                                    <div className="d-flex align-items-center gap-2 font-size-12">
+                                        <i className="ri-coupon-3-fill text-success" />
+                                        <span className="fw-bold text-dark">{cart.coupon.code}</span>
+                                        <span className="text-success fw-semibold">
+                                            (-{currencySymbol}{Number(cart.discount_amount || 0).toLocaleString()})
+                                        </span>
                                     </div>
                                     <button
                                         type="button"
                                         onClick={handleRemoveCoupon}
-                                        className="btn btn-sm btn-link text-danger p-0 text-decoration-none"
+                                        className="btn btn-sm btn-link text-danger p-0 text-decoration-none font-size-11"
                                         title="Remove coupon"
                                     >
-                                        <i className="ri-close-line font-size-18" />
+                                        Remove
                                     </button>
                                 </div>
-                            ) : (
+                            ) : showDrawerPromo ? (
                                 <form onSubmit={handleApplyCoupon} className="d-flex flex-column gap-1">
                                     <div className="input-group input-group-sm">
                                         <input
                                             type="text"
                                             className="form-control text-uppercase font-size-12"
-                                            placeholder="PROMO CODE (e.g. SAVE15)"
+                                            placeholder="Promo code"
                                             value={couponInput}
                                             onChange={(e) => {
                                                 setCouponInput(e.target.value.toUpperCase());
                                                 setCouponLocalError(null);
                                             }}
                                             disabled={isApplyingCoupon}
-                                            style={{ letterSpacing: '0.5px' }}
                                         />
                                         <button
                                             type="submit"
                                             className="btn btn-dark fw-bold font-size-11 text-uppercase px-3"
                                             disabled={isApplyingCoupon || !couponInput.trim()}
                                         >
-                                            {isApplyingCoupon ? (
-                                                <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true" />
-                                            ) : (
-                                                'Apply'
-                                            )}
+                                            {isApplyingCoupon ? '...' : 'Apply'}
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setShowDrawerPromo(false)}
+                                            className="btn btn-outline-secondary px-2 font-size-12"
+                                            aria-label="Close promo"
+                                        >
+                                            <i className="ri-close-line" />
                                         </button>
                                     </div>
                                     {(couponLocalError || cart.coupon_error) && (
-                                        <span className="text-danger font-size-11 mt-1 d-block">
+                                        <span className="text-danger font-size-11">
                                             {couponLocalError || cart.coupon_error}
                                         </span>
                                     )}
                                 </form>
+                            ) : (
+                                <button
+                                    type="button"
+                                    onClick={() => setShowDrawerPromo(true)}
+                                    className="btn btn-sm btn-link text-muted p-0 font-size-12 text-decoration-none d-inline-flex align-items-center gap-1"
+                                >
+                                    <i className="ri-coupon-3-line" />
+                                    <span>Have a promo code?</span>
+                                </button>
                             )}
                         </div>
 
-                        {/* Order Subtotal Breakdown */}
-                        <div className="d-flex justify-content-between font-size-13 text-muted mb-1">
-                            <span>Subtotal</span>
-                            <span className="font-mono text-dark">
-                                {currencySymbol}{Number(cart.subtotal || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                        {/* Clean Total Row */}
+                        <div className="d-flex justify-content-between align-items-baseline py-2 border-top mb-2">
+                            <span className="fw-semibold text-dark font-size-14">
+                                Total ({cart?.count || 0} {cart?.count === 1 ? 'item' : 'items'})
+                            </span>
+                            <span className="fw-bold text-dark font-size-18">
+                                {currencySymbol}{Number(cart.grand_total || cart.subtotal || 0).toLocaleString()}
                             </span>
                         </div>
 
-                        {Number(cart.discount_amount || 0) > 0 && (
-                            <div className="d-flex justify-content-between font-size-13 text-success mb-1">
-                                <span>Coupon Savings</span>
-                                <span className="font-mono">
-                                    -{currencySymbol}{Number(cart.discount_amount).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                                </span>
-                            </div>
-                        )}
+                        <Link
+                            href="/checkout"
+                            className="btn btn-dark w-100 py-2.5 text-uppercase fw-bold font-size-13 tracking-wider d-flex align-items-center justify-content-center gap-2 rounded-2 shadow-xs"
+                            onClick={() => setIsCartOpen(false)}
+                        >
+                            <span>Proceed to Checkout</span>
+                            <i className="ri-arrow-right-line" />
+                        </Link>
 
-                        <div className="d-flex justify-content-between font-size-15 fw-bold mb-1 pt-2 border-top">
-                            <span className="text-uppercase text-dark font-size-12">Estimated Total</span>
-                            <span className="font-mono text-dark font-size-16">
-                                {currencySymbol}{Number(cart.grand_total || cart.subtotal || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                            </span>
-                        </div>
-
-                        <p className="font-size-11 text-muted mb-3">
-                            Taxes and shipping calculated at checkout.
-                        </p>
-
-                        <div className="d-flex flex-column gap-2">
-                            <Link
-                                href="/checkout"
-                                className="btn btn-dark w-100 py-3 text-uppercase fw-bold font-size-13 tracking-wider d-flex align-items-center justify-content-center gap-2 shadow-xs"
-                                onClick={() => setIsCartOpen(false)}
-                            >
-                                <span>Proceed to Checkout</span>
-                                <i className="ri-arrow-right-line" />
-                            </Link>
-
+                        <div className="d-flex justify-content-between align-items-center pt-2 font-size-12">
                             <Link
                                 href="/cart"
-                                className="btn btn-outline-dark w-100 py-2 text-uppercase fw-semibold font-size-12 tracking-wider d-flex align-items-center justify-content-center gap-1.5"
                                 onClick={() => setIsCartOpen(false)}
+                                className="text-dark fw-semibold text-decoration-underline"
                             >
-                                <i className="ri-shopping-cart-2-line font-size-14" />
-                                <span>View Full Cart</span>
+                                View Full Cart
                             </Link>
-
-                            <div className="d-flex justify-content-between align-items-center pt-2">
-                                <button
-                                    type="button"
-                                    onClick={handleClearCart}
-                                    className="btn btn-sm btn-link text-muted font-size-12 text-decoration-none p-0 hover-text-danger"
-                                >
-                                    Clear Cart
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={() => setIsCartOpen(false)}
-                                    className="btn btn-sm btn-link text-dark font-size-12 text-decoration-none p-0 fw-semibold"
-                                >
-                                    Continue Shopping
-                                </button>
-                            </div>
-                        </div>
-
-                        <div className="mt-3 pt-2 border-top text-center text-muted font-size-11 d-flex align-items-center justify-content-center gap-1">
-                            <i className="ri-shield-check-line text-warning font-size-14" />
-                            <span>100% Genuine • Fast Delivery in Bangladesh</span>
+                            <button
+                                type="button"
+                                onClick={handleClearCart}
+                                className="btn btn-sm btn-link text-muted font-size-12 text-decoration-none p-0 hover-text-danger"
+                            >
+                                Clear Cart
+                            </button>
                         </div>
                     </div>
                 )}
