@@ -732,7 +732,7 @@ export default function LandingPageTemplate({
                                                     >
                                                         <Check size={16} strokeWidth={2.8} />
                                                     </span>
-                                                    <span style={{ fontSize: '13px', fontWeight: 600 }}>{pt.text}</span>
+                                                    <span style={{ fontSize: '14px', fontWeight: 700, lineHeight: 1.5, color: '#111827' }}>{pt.text}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -779,7 +779,7 @@ export default function LandingPageTemplate({
                                                     >
                                                         {idx + 1}
                                                     </span>
-                                                    <span style={{ fontSize: '13px' }}>{st.text}</span>
+                                                                                                        <span style={{ fontSize: '14px', fontWeight: 700, lineHeight: 1.55, color: '#111827' }}>{st.text}</span>
                                                 </div>
                                             ))}
                                         </div>
@@ -974,7 +974,7 @@ export default function LandingPageTemplate({
                                                 >
                                                     <ThumbsUp size={14} />
                                                 </span>
-                                                <span style={{ fontSize: '13px', fontWeight: 500 }}>{pt.text}</span>
+                                                <span style={{ fontSize: '14px', fontWeight: 700, lineHeight: 1.5, color: '#111827' }}>{pt.text}</span>
                                             </div>
                                         ))}
                                     </div>
@@ -1021,7 +1021,7 @@ export default function LandingPageTemplate({
                                                 >
                                                     {idx + 1}
                                                 </span>
-                                                <span style={{ fontSize: '13px' }}>{st.text}</span>
+                                                                                                    <span style={{ fontSize: '14px', fontWeight: 700, lineHeight: 1.55, color: '#111827' }}>{st.text}</span>
                                             </div>
                                         ))}
                                     </div>
