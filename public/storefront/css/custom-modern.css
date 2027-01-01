@@ -1406,8 +1406,8 @@ header.oubd-header.scrolled,
 }
 
 .oubd-product-card {
-    background: #ffffff;
-    border: 1px solid #e9ecf0;
+    background: transparent;
+    border: none;
     border-radius: 10px;
     overflow: hidden;
     display: flex;
@@ -1416,17 +1416,17 @@ header.oubd-header.scrolled,
     position: relative;
     transform-style: preserve-3d;
     transform: perspective(900px) translate3d(0, 0, 0) rotateX(0deg);
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.04);
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    box-shadow: none;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform, box-shadow;
     text-decoration: none;
     color: inherit;
 }
 
 .oubd-product-card:hover {
-    border-color: #d0d7e2;
+    border-color: transparent;
     transform: perspective(900px) translate3d(0, -8px, 14px) rotateX(2.5deg);
-    box-shadow: 0 18px 34px -8px rgba(15, 23, 42, 0.16), 0 8px 14px -6px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 18px 34px -8px rgba(15, 23, 42, 0.14), 0 8px 14px -6px rgba(15, 23, 42, 0.06);
     color: inherit;
 }
 
@@ -1439,7 +1439,8 @@ header.oubd-header.scrolled,
     width: 100%;
     aspect-ratio: var(--sf-product-card-ratio, 1 / 1);
     overflow: hidden;
-    background-color: #f8f8f8;
+    border-radius: 10px;
+    background-color: transparent;
 }
 
 .oubd-product-img-wrap img {
@@ -1455,11 +1456,12 @@ header.oubd-header.scrolled,
     transform: scale(1.06);
 }
 
-/* Product Badges & Top-Right Action Cluster */
+/* Product Badges (Top-Left) */
+.oubd-card-top-left,
 .oubd-card-top-right {
     position: absolute;
     top: 10px;
-    right: 10px;
+    left: 10px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -1467,9 +1469,11 @@ header.oubd-header.scrolled,
     pointer-events: auto;
 }
 
+.oubd-card-top-left .oubd-badge,
 .oubd-card-top-right .oubd-badge {
     position: static;
     top: auto;
+    left: auto;
     right: auto;
     display: inline-flex;
     align-items: center;

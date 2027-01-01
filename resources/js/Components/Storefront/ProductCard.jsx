@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Link, router, usePage } from '@inertiajs/react';
+import React from 'react';
+import { Link } from '@inertiajs/react';
 import { sanitizeImageUrl } from '@/Utils/image';
 
 export default function ProductCard({
@@ -8,32 +8,6 @@ export default function ProductCard({
     isNew = true,
 }) {
     if (!product) return null;
-
-    const { wishlistProductIds = [] } = usePage().props;
-    const isInitiallyWishlisted = Array.isArray(wishlistProductIds) && wishlistProductIds.includes(product.id);
-    const [isWishlisted, setIsWishlisted] = useState(isInitiallyWishlisted);
-    const [isAnimateHeart, setIsAnimateHeart] = useState(false);
-
-    useEffect(() => {
-        setIsWishlisted(Array.isArray(wishlistProductIds) && wishlistProductIds.includes(product.id));
-    }, [wishlistProductIds, product.id]);
-
-    const handleToggleWishlist = (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-
-        const nextState = !isWishlisted;
-        setIsWishlisted(nextState);
-        setIsAnimateHeart(true);
-        setTimeout(() => setIsAnimateHeart(false), 500);
-
-        router.post('/wishlist/toggle', {
-            product_id: product.id,
-        }, {
-            preserveScroll: true,
-            preserveState: true,
-        });
-    };
 
     let rawImg = product.primary_image_url
         || product.primary_image?.image_url
@@ -62,30 +36,16 @@ export default function ProductCard({
     return (
         <div className="oubd-product-card">
             <div className="oubd-product-img-wrap">
-                {/* Brand Tag watermark */}
-                <span className="oubd-product-brand-tag">
-                    {product.brand?.name || 'LadyShope'}
-                </span>
-
-                {/* Top-Right Badges & Wishlist Action (Side-by-Side, Zero Overlap) */}
-                <div className="oubd-card-top-right">
-                    {hasDiscount && discountPercent ? (
-                        <span className="oubd-badge oubd-badge-discount">-{discountPercent}%</span>
-                    ) : isNew ? (
-                        <span className="oubd-badge oubd-badge-new">New</span>
-                    ) : null}
-
-                    {/* 1-Click Wishlist Heart Button */}
-                    <button
-                        type="button"
-                        onClick={handleToggleWishlist}
-                        className={`oubd-card-wishlist-btn ${isWishlisted ? 'active' : ''} ${isAnimateHeart ? 'heart-bump' : ''}`}
-                        title={isWishlisted ? "Remove from Wishlist" : "Save to Wishlist"}
-                        aria-label="Wishlist"
-                    >
-                        <i className={isWishlisted ? "ri-heart-fill text-danger" : "ri-heart-line text-dark"} />
-                    </button>
-                </div>
+                {/* Top-Left Discount / New Badge */}
+                {(hasDiscount && discountPercent) || isNew ? (
+                    <div className="oubd-card-top-left">
+                        {hasDiscount && discountPercent ? (
+                            <span className="oubd-badge oubd-badge-discount">-{discountPercent}%</span>
+                        ) : isNew ? (
+                            <span className="oubd-badge oubd-badge-new">New</span>
+                        ) : null}
+                    </div>
+                ) : null}
 
                 <Link href={product.slug ? `/products/${product.slug}` : '/shop'}>
                     <img
