@@ -7,6 +7,29 @@ import FrequentlyBoughtTogether from '@/Components/Storefront/FrequentlyBoughtTo
 import { sanitizeImageUrl } from '@/Utils/image';
 import { trackViewContent, trackAddToCart } from '@/Utils/pixel';
 
+const FLAG_REGEX = /([\u{1F1E6}-\u{1F1FF}]{2})/gu;
+
+function renderTextWithFlags(text) {
+    if (!text || typeof text !== 'string') return text;
+    const parts = text.split(FLAG_REGEX);
+    if (parts.length === 1) return text;
+    return parts.map((part, idx) => {
+        if (idx % 2 === 1 && [...part].length === 2) {
+            const cps = [...part].map((c) => c.codePointAt(0).toString(16));
+            return (
+                <img
+                    key={idx}
+                    src={`https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${cps[0]}-${cps[1]}.svg`}
+                    alt={part}
+                    className="d-inline-block align-text-bottom ms-1"
+                    style={{ width: '20px', height: '20px' }}
+                />
+            );
+        }
+        return part;
+    });
+}
+
 export default function ProductDetail({
     product,
     relatedProducts = [],
@@ -16,6 +39,7 @@ export default function ProductDetail({
     if (!product) return null;
 
     const currencySymbol = settings.currency_symbol || '৳';
+    const tkLabel = currencySymbol === '৳' ? 'Tk ' : currencySymbol;
 
     // Gallery images preparation safely sanitized against loopbacks
     const allImages = [];
@@ -585,39 +609,66 @@ export default function ProductDetail({
                                 {/* --- Product Info & Purchase Controls --- */}
                                 <div className="col-md-6 col-12">
                                     <div className="product-summary p-0 p-md-2">
-                                        {/* Title */}
-                                        <h1 className="fw-bold text-dark mb-1" style={{ fontSize: '24px', lineHeight: 1.3 }}>
-                                            {product.name}
-                                        </h1>
-
-                                        {/* by BRAND */}
-                                        {product.brand && (
-                                            <div className="font-size-13 text-muted mb-2.5">
-                                                by{' '}
-                                                <Link
-                                                    href={`/shop?brand=${product.brand.slug}`}
-                                                    className="text-decoration-none fw-semibold text-uppercase"
-                                                    style={{ color: '#2563eb' }}
+                                        {/* Save Amount Red Pill */}
+                                        {hasDiscount && originalPrice > currentPrice && (
+                                            <div className="mb-2">
+                                                <span
+                                                    className="d-inline-flex align-items-center rounded-pill text-white fw-semibold"
+                                                    style={{
+                                                        backgroundColor: '#c8372d',
+                                                        fontSize: '12px',
+                                                        padding: '4px 12px',
+                                                        lineHeight: 1.2,
+                                                    }}
                                                 >
-                                                    {product.brand.name}
-                                                </Link>
+                                                    Save {tkLabel}{Math.round(originalPrice - currentPrice).toLocaleString()}
+                                                </span>
                                             </div>
                                         )}
 
-                                        {/* Price + Save % + Quantity Stepper */}
-                                        <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-2">
+                                        {/* Title with Flag Emoji SVG Support */}
+                                        <h1 className="text-dark mb-2" style={{ fontSize: '21px', fontWeight: 500, lineHeight: 1.35 }}>
+                                            {renderTextWithFlags(product.name)}
+                                        </h1>
+
+                                        {/* Stock Status Pill (Purple In Stock Pill) */}
+                                        <div className="mb-2.5">
+                                            {isOutOfStock ? (
+                                                <span
+                                                    className="d-inline-flex align-items-center gap-1.5 rounded-pill text-white fw-semibold"
+                                                    style={{ backgroundColor: '#dc2626', fontSize: '12px', padding: '4px 12px', lineHeight: 1.2 }}
+                                                >
+                                                    <span className="rounded-circle bg-white" style={{ width: '6px', height: '6px' }} />
+                                                    Out of Stock
+                                                </span>
+                                            ) : isLowStock ? (
+                                                <span
+                                                    className="d-inline-flex align-items-center gap-1.5 rounded-pill text-white fw-semibold"
+                                                    style={{ backgroundColor: '#7c3aed', fontSize: '12px', padding: '4px 12px', lineHeight: 1.2 }}
+                                                >
+                                                    <span className="rounded-circle bg-white" style={{ width: '6px', height: '6px' }} />
+                                                    Only {currentStock} In Stock
+                                                </span>
+                                            ) : (
+                                                <span
+                                                    className="d-inline-flex align-items-center gap-1.5 rounded-pill text-white fw-semibold"
+                                                    style={{ backgroundColor: '#7c3aed', fontSize: '12px', padding: '4px 12px', lineHeight: 1.2 }}
+                                                >
+                                                    <span className="rounded-circle bg-white" style={{ width: '6px', height: '6px' }} />
+                                                    In Stock
+                                                </span>
+                                            )}
+                                        </div>
+
+                                        {/* Price (Tk) + Quantity Stepper */}
+                                        <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3 pb-3 border-bottom">
                                             <div className="d-flex align-items-baseline flex-wrap gap-2">
-                                                <span className="fw-bold" style={{ fontSize: '24px', color: '#dc2626' }}>
-                                                    {currencySymbol}{Number(currentPrice).toLocaleString()}
+                                                <span className="fw-bold" style={{ fontSize: '21px', color: '#c8372d' }}>
+                                                    {tkLabel}{Number(currentPrice).toLocaleString()}
                                                 </span>
                                                 {originalPrice && (
-                                                    <span className="text-muted text-decoration-line-through font-size-16">
-                                                        {currencySymbol}{Number(originalPrice).toLocaleString()}
-                                                    </span>
-                                                )}
-                                                {hasDiscount && discountPercent && (
-                                                    <span className="font-size-14 fw-medium text-dark">
-                                                        (Save <span className="text-danger fw-bold">{discountPercent}%</span>)
+                                                    <span className="text-muted text-decoration-line-through font-size-15">
+                                                        {tkLabel}{Number(originalPrice).toLocaleString()}
                                                     </span>
                                                 )}
                                             </div>
@@ -646,35 +697,6 @@ export default function ProductDetail({
                                                     <i className="ri-add-line font-size-14" />
                                                 </button>
                                             </div>
-                                        </div>
-
-                                        {/* Star Rating + Stock Status (Compact Single Row) */}
-                                        <div className="d-flex flex-wrap align-items-center gap-3 mb-3 pb-3 border-bottom">
-                                            <div className="d-flex align-items-center gap-1" style={{ color: '#f59e0b', fontSize: '15px' }}>
-                                                {[1, 2, 3, 4, 5].map((s) => (
-                                                    <i
-                                                        key={s}
-                                                        className={s <= Math.round(Number(product.rating || 5)) ? 'ri-star-fill' : 'ri-star-line'}
-                                                    />
-                                                ))}
-                                            </div>
-                                            <span className="text-muted">•</span>
-                                            {isOutOfStock ? (
-                                                <span className="d-inline-flex align-items-center gap-1.5 font-size-13 fw-bold text-danger">
-                                                    <i className="ri-close-circle-fill font-size-16" />
-                                                    Out of Stock
-                                                </span>
-                                            ) : isLowStock ? (
-                                                <span className="d-inline-flex align-items-center gap-1.5 font-size-13 fw-bold text-warning">
-                                                    <i className="ri-checkbox-circle-fill font-size-16" />
-                                                    Only {currentStock} In Stock
-                                                </span>
-                                            ) : (
-                                                <span className="d-inline-flex align-items-center gap-1.5 font-size-13 fw-bold" style={{ color: '#0b8253' }}>
-                                                    <i className="ri-checkbox-circle-fill font-size-16" />
-                                                    In Stock
-                                                </span>
-                                            )}
                                         </div>
 
                                         {/* Interactive Variant Selector */}
