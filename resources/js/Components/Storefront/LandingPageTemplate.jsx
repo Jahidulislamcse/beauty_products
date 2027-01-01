@@ -107,6 +107,9 @@ export default function LandingPageTemplate({
             {
                 label: product?.name || '1 পিস প্যাক',
                 quantity: 1,
+                regular_price: product?.sale_price && Number(product?.base_price) > Number(product?.sale_price)
+                    ? parseFloat(product.base_price)
+                    : null,
                 price: parseFloat(product?.sale_price || product?.base_price || 0),
                 badge: '',
                 free_delivery: false,
@@ -541,13 +544,25 @@ export default function LandingPageTemplate({
                             />
 
                             <div style={{ minWidth: 0 }}>
-                                <div style={{ fontWeight: 700, color: '#111827', fontSize: '14px' }}>
+                                <div style={{ fontWeight: 700, color: '#111827', fontSize: '14px', lineHeight: 1.35 }}>
                                     {pkg.label || 'প্যাকেজ'}
                                 </div>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '2px' }}>
-                                    <span style={{ fontWeight: 800, fontSize: '15px', color: accent }}>
+                                <div style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '8px', marginTop: '3px' }}>
+                                    <span style={{ fontWeight: 800, fontSize: '16px', color: accent }}>
                                         {currencySymbol}{Number(pkg.price || 0).toLocaleString()}
                                     </span>
+                                    {pkg.regular_price && Number(pkg.regular_price) > Number(pkg.price || 0) && (
+                                        <span
+                                            style={{
+                                                fontSize: '13px',
+                                                color: '#9ca3af',
+                                                textDecoration: 'line-through',
+                                                fontWeight: 500,
+                                            }}
+                                        >
+                                            {currencySymbol}{Number(pkg.regular_price).toLocaleString()}
+                                        </span>
+                                    )}
                                     {pkg.free_delivery && (
                                         <span
                                             style={{
@@ -576,6 +591,7 @@ export default function LandingPageTemplate({
             className={rootClass}
             style={{
                 '--lp-accent': accent,
+                fontFamily: "'Plus Jakarta Sans', 'Hind Siliguri', sans-serif",
                 backgroundColor: template === 'modern' ? '#f8fafc' : '#fafafa',
                 minHeight: isPreview ? 'auto' : '100vh',
                 paddingBottom: isPreview ? '24px' : '84px',
@@ -808,8 +824,16 @@ export default function LandingPageTemplate({
                                                             </span>
                                                             <div>
                                                                 <div style={{ fontWeight: 700, fontSize: '13px' }}>{rev.name}</div>
-                                                                <div style={{ color: '#f59e0b', fontSize: '11px' }}>
-                                                                    {'★'.repeat(rev.rating || 5)}
+                                                                <div style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', marginTop: '2px' }}>
+                                                                    {[1, 2, 3, 4, 5].map((s) => (
+                                                                        <Star
+                                                                            key={s}
+                                                                            size={15}
+                                                                            fill={s <= (rev.rating || 5) ? '#fbbf24' : 'none'}
+                                                                            color={s <= (rev.rating || 5) ? '#f59e0b' : '#d1d5db'}
+                                                                            strokeWidth={1.8}
+                                                                        />
+                                                                    ))}
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -1025,8 +1049,16 @@ export default function LandingPageTemplate({
                                                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
                                                     <div>
                                                         <div style={{ fontWeight: 700, fontSize: '13px' }}>{rev.name}</div>
-                                                        <div style={{ color: '#f59e0b', fontSize: '12px' }}>
-                                                            {'★'.repeat(rev.rating || 5)}
+                                                        <div style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', marginTop: '2px' }}>
+                                                            {[1, 2, 3, 4, 5].map((s) => (
+                                                                <Star
+                                                                    key={s}
+                                                                    size={15}
+                                                                    fill={s <= (rev.rating || 5) ? '#fbbf24' : 'none'}
+                                                                    color={s <= (rev.rating || 5) ? '#f59e0b' : '#d1d5db'}
+                                                                    strokeWidth={1.8}
+                                                                />
+                                                            ))}
                                                         </div>
                                                     </div>
                                                     <span style={{ fontSize: '10px', fontWeight: 700, color: '#0b8253', background: '#dcfce7', padding: '2px 8px', borderRadius: '99px' }}>

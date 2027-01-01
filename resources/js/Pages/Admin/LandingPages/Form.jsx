@@ -47,8 +47,8 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
         packages: Array.isArray(landingPage?.packages) && landingPage.packages.length > 0
             ? landingPage.packages
             : [
-                { label: '1 পিস প্যাক', quantity: 1, price: '', badge: '', free_delivery: false },
-                { label: '2 পিস কম্বো প্যাক', quantity: 2, price: '', badge: 'ফ্রি ডেলিভারি', free_delivery: true },
+                { label: '1 পিস প্যাক', quantity: 1, regular_price: '', price: '', badge: '', free_delivery: false },
+                { label: '2 পিস কম্বো প্যাক', quantity: 2, regular_price: '', price: '', badge: 'ফ্রি ডেলিভারি', free_delivery: true },
             ],
         why_heading: landingPage?.why_heading || '',
         why_points: Array.isArray(landingPage?.why_points) && landingPage.why_points.length > 0
@@ -76,8 +76,10 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
             }
             if (selected && prev.packages.length > 0 && !prev.packages[0].price) {
                 const unitPrice = Number(selected.sale_price || selected.base_price || 0);
+                const baseUnitPrice = Number(selected.base_price || unitPrice);
                 next.packages = prev.packages.map((pkg, i) => ({
                     ...pkg,
+                    regular_price: pkg.regular_price || (baseUnitPrice > unitPrice ? Math.round(baseUnitPrice * pkg.quantity) : ''),
                     price: pkg.price || (i === 0 ? unitPrice : Math.round(unitPrice * pkg.quantity * 0.9)),
                 }));
             }
@@ -95,7 +97,7 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
     const addPackage = () => {
         setData('packages', [
             ...data.packages,
-            { label: '', quantity: 1, price: '', badge: '', free_delivery: false },
+            { label: '', quantity: 1, regular_price: '', price: '', badge: '', free_delivery: false },
         ]);
     };
 
@@ -419,16 +421,16 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
                     <div className="space-y-3">
                         {data.packages.map((pkg, idx) => (
                             <div key={idx} className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end p-4 rounded-xl bg-navy-950 border border-slate-800">
-                                <div className="sm:col-span-4">
+                                <div className="sm:col-span-3">
                                     <FormInput
                                         label="Package Title"
                                         required
                                         value={pkg.label}
                                         onChange={(e) => updatePackage(idx, 'label', e.target.value)}
-                                        placeholder="e.g. 2 পিস স্ট্রেচ মার্ক রিমুভাল ক্রিম"
+                                        placeholder="e.g. 2 পিস 4KQ পরিক্রিম"
                                     />
                                 </div>
-                                <div className="sm:col-span-2">
+                                <div className="sm:col-span-1">
                                     <FormInput
                                         label="Qty"
                                         type="number"
@@ -440,7 +442,17 @@ export default function LandingPageForm({ landingPage = null, products = [] }) {
                                 </div>
                                 <div className="sm:col-span-2">
                                     <FormInput
-                                        label={`Price (${currencySymbol})`}
+                                        label={`Regular (${currencySymbol})`}
+                                        type="number"
+                                        min="0"
+                                        value={pkg.regular_price ?? ''}
+                                        onChange={(e) => updatePackage(idx, 'regular_price', e.target.value)}
+                                        placeholder="Optional"
+                                    />
+                                </div>
+                                <div className="sm:col-span-2">
+                                    <FormInput
+                                        label={`Discounted (${currencySymbol})`}
                                         type="number"
                                         min="0"
                                         required

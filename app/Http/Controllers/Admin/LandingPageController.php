@@ -126,6 +126,7 @@ class LandingPageController extends Controller
             'packages' => ['nullable', 'array'],
             'packages.*.label' => ['required', 'string', 'max:255'],
             'packages.*.quantity' => ['required', 'integer', 'min:1'],
+            'packages.*.regular_price' => ['nullable', 'numeric', 'min:0'],
             'packages.*.price' => ['required', 'numeric', 'min:0'],
             'packages.*.badge' => ['nullable', 'string', 'max:80'],
             'packages.*.free_delivery' => ['nullable', 'boolean'],
@@ -156,9 +157,14 @@ class LandingPageController extends Controller
         $validated['is_active'] = $request->boolean('is_active', true);
 
         $validated['packages'] = array_values(array_map(function ($pkg) {
+            $regularPrice = isset($pkg['regular_price']) && $pkg['regular_price'] !== '' && $pkg['regular_price'] !== null
+                ? round(max(0, (float) $pkg['regular_price']), 2)
+                : null;
+
             return [
                 'label' => trim((string) ($pkg['label'] ?? '')),
                 'quantity' => max(1, (int) ($pkg['quantity'] ?? 1)),
+                'regular_price' => $regularPrice,
                 'price' => round(max(0, (float) ($pkg['price'] ?? 0)), 2),
                 'badge' => trim((string) ($pkg['badge'] ?? '')),
                 'free_delivery' => filter_var($pkg['free_delivery'] ?? false, FILTER_VALIDATE_BOOLEAN),
